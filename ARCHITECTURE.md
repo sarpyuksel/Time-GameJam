@@ -605,7 +605,7 @@ Son SMS ("Mesai bitti. İstifa ettim...") **MP4'ün içindedir**, JSON'da yer al
 - `GameEventSO.logRaises`: Her kanal asset'inde açılabilir.
 - `Jam.Editor` menüsü: `Jam/Jump To Beat/...` (DebugForceBeat), `Jam/Validate Dialogue JSON`.
 - **`Jam/Setup/...` (v1.2, S-00):** klasörler, layer/sorting layer + Physics2D matrisi, EVT_*/State/CAS asset'leri, sahneler + build sırası, durum raporu. Hepsi Unity API'siyle çalışır (YAML elle düzenlenmez) ve idempotenttir. Kod: `Scripts/Editor/Setup/`.
-- Development build'de `F1`: beat HUD'u (`#if UNITY_EDITOR || DEVELOPMENT_BUILD`).
+- Development build'de `F1`: beat HUD'u (`#if UNITY_EDITOR || DEBUG`; Unity 6.6 DEVELOPMENT_BUILD sembolünü eskimiş sayıyor).
 
 ---
 

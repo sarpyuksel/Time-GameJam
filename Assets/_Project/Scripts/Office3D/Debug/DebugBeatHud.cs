@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 namespace Jam.Office3D.Diagnostics
 {
     /// <summary>
-    /// Yalnız Editor ve Development Build: F1 beat HUD'unu açar/kapatır, PageUp sonraki beat'e geçer (AdvanceTo).
+    /// Yalnız Editor ve Development Build (DEBUG): F1 beat HUD'unu açar/kapatır, PageUp sonraki beat'e geçer (AdvanceTo).
     /// IMGUI ile çizilir: RetroScreen dokusuna girmez, tam çözünürlükte keskin kalır. Release build'de hiçbir şey yapmaz.
     /// </summary>
     public sealed class DebugBeatHud : MonoBehaviour
@@ -17,7 +17,7 @@ namespace Jam.Office3D.Diagnostics
         [SerializeField] private Rect area = new Rect(12f, 12f, 360f, 84f);
         [SerializeField] private int fontSize = 18;
 
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_EDITOR || DEBUG
         private bool visible;
         private GUIStyle style;
 

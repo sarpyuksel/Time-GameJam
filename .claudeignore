@@ -1,0 +1,110 @@
+# ------------------------------------------------------------
+# .claudeignore — AI ajanlarının OKUMAYACAĞI yollar (gitignore sözdizimi)
+# Ana liste budur. Claude Code bu dosyayı kendiliğinden okumaz;
+# Claude Code'da gerçek engelleme .claude/settings.json içindeki deny kurallarıyla yapılır.
+# Antigravity'ye AGENTS.md üzerinden bu dosyaya uyması söylenir.
+# ------------------------------------------------------------
+
+# --- Unity'nin ürettiği klasörler ---
+Library/
+Temp/
+Obj/
+obj/
+Logs/
+UserSettings/
+MemoryCaptures/
+Recordings/
+Build/
+Builds/
+
+# --- IDE / çözüm dosyaları ---
+.vs/
+.idea/
+.vscode/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+
+# --- Unity serileştirilmiş varlıkları (AI düzenlemez, okuması da token yakar) ---
+*.meta
+*.unity
+*.prefab
+*.asset
+*.mat
+*.anim
+*.controller
+*.overrideController
+*.mask
+*.mixer
+*.lighting
+*.physicsMaterial2D
+*.physicMaterial
+*.shadergraph
+*.shadersubgraph
+*.spriteatlas
+*.spriteatlasv2
+*.terrainlayer
+*.renderTexture
+*.cubemap
+*.flare
+*.guiskin
+*.fontsettings
+ProjectSettings/
+Packages/packages-lock.json
+
+# --- İkili dosyalar (görsel, model, ses, video, font, arşiv) ---
+*.png
+*.jpg
+*.jpeg
+*.psd
+*.psb
+*.tga
+*.tif
+*.tiff
+*.exr
+*.hdr
+*.aseprite
+*.ase
+*.fbx
+*.obj
+*.blend
+*.blend1
+*.dae
+*.3ds
+*.max
+*.wav
+*.mp3
+*.ogg
+*.aif
+*.aiff
+*.flac
+*.mp4
+*.mov
+*.webm
+*.avi
+*.ttf
+*.otf
+*.unitypackage
+*.zip
+*.7z
+*.rar
+*.dll
+*.so
+*.dylib
+*.a
+*.pdb
+
+# --- Üçüncü parti paketler ---
+Assets/Plugins/
+Assets/ThirdParty/
+Assets/TextMesh Pro/
+Assets/Samples/
+
+# --- AI'ın OKUYABİLECEĞİ yerler (bilinçli olarak dışarıda bırakılmadı) ---
+# Assets/_Project/Scripts/**          (kod)
+# Assets/_Project/Data/Dialogue/*.json (diyalog şeması ve içeriği)
+# Assets/_Project/Settings/Input/*.inputactions (action isimleri okunabilir, DÜZENLENEMEZ)
+# CLAUDE.md, AGENTS.md, ARCHITECTURE.md, docs/**

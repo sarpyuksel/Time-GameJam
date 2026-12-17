@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./Library/**/*)",
+      "Read(./Temp/**/*)",
+      "Read(./Obj/**/*)",
+      "Read(./obj/**/*)",
+      "Read(./Logs/**/*)",
+      "Read(./UserSettings/**/*)",
+      "Read(./Build/**/*)",
+      "Read(./Builds/**/*)",
+      "Read(./ProjectSettings/**/*)",
+      "Read(./Assets/Plugins/**/*)",
+      "Read(./Assets/ThirdParty/**/*)",
+      "Read(./Assets/TextMesh Pro/**/*)",
+      "Read(./Assets/Samples/**/*)",
+      "Read(./**/*.meta)",
+      "Read(./**/*.unity)",
+      "Read(./**/*.prefab)",
+      "Read(./**/*.asset)",
+      "Read(./**/*.mat)",
+      "Read(./**/*.anim)",
+      "Read(./**/*.controller)",
+      "Read(./**/*.mixer)",
+      "Read(./**/*.shadergraph)",
+      "Read(./**/*.png)",
+      "Read(./**/*.psd)",
+      "Read(./**/*.fbx)",
+      "Read(./**/*.wav)",
+      "Read(./**/*.mp3)",
+      "Read(./**/*.ogg)",
+      "Read(./**/*.mp4)",
+      "Edit(./**/*.meta)",
+      "Edit(./**/*.unity)",
+      "Edit(./**/*.prefab)",
+      "Edit(./**/*.asset)",
+      "Edit(./**/*.inputactions)",
+      "Edit(./ProjectSettings/**/*)",
+      "Edit(./Assets/_Project/Scripts/Core/**/*)"
+    ]
+  }
+}

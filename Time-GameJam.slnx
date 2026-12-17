@@ -1,6 +1,7 @@
 ﻿<Solution>
   <Project Path="Jam.Core.csproj" />
   <Project Path="DOTween.Modules.csproj" />
+  <Project Path="Jam.Editor.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
 </Solution>

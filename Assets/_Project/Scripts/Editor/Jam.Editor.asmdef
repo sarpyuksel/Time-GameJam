@@ -2,7 +2,9 @@
     "name": "Jam.Editor",
     "rootNamespace": "Jam.Editor",
     "references": [
-        "Jam.Core"
+        "Jam.Core",
+        "Jam.Office3D",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [
         "Editor"

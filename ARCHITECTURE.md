@@ -1,4 +1,4 @@
-# ARCHITECTURE.md — Teknik Mimari (v1.2, 17 Aralık)
+# ARCHITECTURE.md — Teknik Mimari (v1.3, 18 Aralık)
 
 > Bu belge **sözleşmedir**: imzalar, sorumluluklar ve veri şemaları. Gövde (implementation) yoktur.
 > `Core` imzaları değişmeden önce Sarp'ın onayı gerekir. Versiyon notu en alttadır.
@@ -64,6 +64,7 @@ Assets/
 │  │  ├─ Music/ ├─ SFX/ ├─ Ambience/ ├─ Voice/ └─ Mixers/
 │  ├─ Data/
 │  │  └─ Dialogue/                 (Faruk) speakers.json, act1.json, act2.json, act3.json
+│  │  └─ Credits/                  (Mimari) credits_roll.txt — CREDITS.md'den Jam > Setup > 8 üretir; elle düzenleme
 │  ├─ Video/                       (Faruk) final_cinematic.mp4
 │  ├─ Prefabs/
 │  │  ├─ Environment/              (Faruk) ENV_Office, LVL_C1_Art, LVL_C2_Art, LVL_C3_Art
@@ -95,7 +96,7 @@ Assets/
 │     │  ├─ Flow/ ├─ UI/ ├─ Audio/ └─ Dialogue/
 │     └─ Editor/        Jam.Editor.asmdef       (yalnızca Editor platformu; herkes kendi dosyası)
 ├─ Plugins/Demigiant/              DOTween (yerinden OYNATMA)
-└─ ThirdParty/                     Asset Store sanat paketleri (Faruk, import'tan hemen sonra Unity içinden buraya sürükler)
+└─ ThirdParty/<PaketAdı>/          Onaylı CC0/CC-BY paketler + lisans dosyası (CLAUDE.md §8; satırı CREDITS.md'de). Asset Store YOK.
 ```
 
 > Brief'te Bilge'nin klasörü `Scripts/UI/` idi. Akış, ses ve diyalog da ona ait olduğu için hepsi tek asmdef'te toplansın diye `Scripts/Shell/` altında birleştirildi.
@@ -192,6 +193,7 @@ namespace Jam.Core.Events
 | `EVT_OfficeActiveChanged` | BoolEventSO | SceneFlowController | OfficeSceneRoot | `false` = ofisi askıya al |
 | `EVT_NewGameRequested` | GameEventSO | MainMenuController | SceneFlowController | Yeni oyun |
 | `EVT_GameFinished` | GameEventSO | FinalVideoController | SceneFlowController | Video bitti, menüye dön |
+| `EVT_CreditsRequested` | GameEventSO | SceneFlowController (final akışının sonu) | MainMenuController | Menü açıldı, jeneriği otomatik oynat (v1.3) |
 | `EVT_TimeWarp` | FloatEventSO | TimeAbility'ler, OfficeDirector | AudioManager, post-FX | Hedef pitch (1 = normal) |
 | `EVT_TimeFreezeToggled` | BoolEventSO | TimeFreezeAbility | Freezable | Kaset 1 |
 | `EVT_RewindToggled` | BoolEventSO | TimeRewindAbility | Rewindable | Kaset 2 (`true` = geri sarılıyor) |
@@ -613,3 +615,4 @@ Son SMS ("Mesai bitti. İstifa ettim...") **MP4'ün içindedir**, JSON'da yer al
 | v1 | 17.12 | İlk sözleşme |
 | v1.1 | 17.12 | Core-00 yazıldı (`core-v1`). UI canvas'ları 1920×1080 keskin (§10). `OfficeSceneRoot` ofis seslerini mute eder (§6.1). `AudioCueSO.PickPitch()` eklendi. `ConversationTypes` sabitleri eklendi. Her `ScriptableObject`/`MonoBehaviour` sınıfı kendi dosyasında (Unity kuralı). |
 | v1.2 | 17.12 | K3 sahipliği Sarp'a (`Cassette_3`, `Scripts/Cassettes2D/C3/`). Yeni kanallar `EVT_RewindEnergyChanged`, `EVT_OsdTextRequested`. TimeAbilityBase imzası genişledi (Core değil). BallThrower 2 top. `Jam/Setup` menüleri. Kaset tasarımı → `docs/CASSETTE_DESIGN.md`. |
+| v1.3 | 18.12 | Harici varlık kuralı (CLAUDE.md §8): CC0 > CC-BY, Asset Store yasak, `CREDITS.md` zorunlu. `ThirdParty/<PaketAdı>/` lisans dosyasıyla. `Data/Credits/credits_roll.txt` jenerik metni (B-07 `CreditsRoll` okur). Yeni kanal `EVT_CreditsRequested` (final video → menü → jenerik). Office_3D graybox `Jam > Setup > 9`. |

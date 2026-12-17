@@ -1,0 +1,30 @@
+<size=130%><b>Ekip</b></size>
+<b>Mimari, 3D Ofis, Kaset 3</b> — Sarp Yüksel
+<b>2D Kasetler, UI, Ses</b> — Bilge
+<b>Sanat, Metin, Video</b> — Faruk
+
+<size=130%><b>Yazılım ve Kod Paketleri</b></size>
+<b>Unity 6 (6000.6.12f1)</b> — Unity Technologies · Unity Editor Software Terms
+<size=70%>https://unity.com</size>
+<b>Universal Render Pipeline 17.6.0</b> — Unity Technologies · Unity Companion License
+<size=70%>https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.6</size>
+<b>Input System 1.20.2</b> — Unity Technologies · Unity Companion License
+<size=70%>https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20</size>
+<b>Cinemachine 6.6.0</b> — Unity Technologies · Unity Companion License
+<size=70%>https://docs.unity3d.com/Packages/com.unity.cinemachine@6.6</size>
+<b>uGUI 2.6.0 + TextMeshPro</b> — Unity Technologies · Unity Companion License
+<size=70%>https://docs.unity3d.com/Packages/com.unity.ugui@2.6</size>
+<b>2D Sprite + 2D Tilemap</b> — Unity Technologies · Unity Companion License
+<size=70%>https://docs.unity3d.com/Manual/2d-features.html</size>
+<b>DOTween (ücretsiz sürüm)</b> — Daniele Giardini — Demigiant · DOTween License (ücretsiz, ticari kullanım serbest; değiştirilmiş sürüm dağıtılamaz)
+<size=70%>https://dotween.demigiant.com</size>
+<b>Liberation Sans (TMP varsayılan fontu)</b> — Red Hat, Inc. · SIL Open Font License 1.1
+<size=70%>https://github.com/liberationfonts/liberation-fonts</size>
+<b>Unity .gitignore şablonu</b> — GitHub · CC0 1.0
+<size=70%>https://github.com/github/gitignore</size>
+
+<size=130%><b>Yapay Zekâ Araçları</b></size>
+<b>Claude (Claude Code)</b> — Anthropic · Anthropic kullanım koşulları
+<size=70%>https://claude.com/claude-code</size>
+<b>Antigravity</b> — Google · Google kullanım koşulları
+<size=70%>https://antigravity.google</size>

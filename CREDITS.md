@@ -1,0 +1,44 @@
+# CREDITS — Kaynakça
+
+> **Kural (CLAUDE.md §8):** Projeye giren her harici varlığın (model, sprite, tile, font, ses, müzik, kod paketi) satırı burada olmadan o varlık commit'lenmez.
+> Lisans önceliği **CC0 > CC-BY (atıfla)**. NC, ND, "kişisel kullanım", lisansı belirsiz, başka oyundan alınmış ve Unity Asset Store varlıkları **yasak**.
+> Lisans dosyası varlıkla birlikte `Assets/ThirdParty/<PaketAdı>/` altında durur.
+>
+> Bu dosya oyundaki jenerik ekranını da besler: değiştirdikten sonra **Jam > Setup > 8 - Jenerik Metnini Üret** çalıştır.
+> `## ` başlıkları jenerikte bölüm olur. Tablolarda "Projede nerede" ve "Eklenme tarihi" sütunları jeneriğe girmez.
+
+## Ekip
+
+| Rol | Kişi |
+|---|---|
+| Mimari, 3D Ofis, Kaset 3 | Sarp Yüksel |
+| 2D Kasetler, UI, Ses | Bilge |
+| Sanat, Metin, Video | Faruk |
+
+## Yazılım ve Kod Paketleri
+
+| Varlık | Yazar | Kaynak URL | Lisans | Projede nerede | Eklenme tarihi |
+|---|---|---|---|---|---|
+| Unity 6 (6000.6.12f1) | Unity Technologies | https://unity.com | Unity Editor Software Terms | Oyun motoru | 2026-12-17 |
+| Universal Render Pipeline 17.6.0 | Unity Technologies | https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.6 | Unity Companion License | `Packages/manifest.json`, `Settings/Rendering/` | 2026-12-17 |
+| Input System 1.20.2 | Unity Technologies | https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20 | Unity Companion License | `Packages/manifest.json`, `Settings/Input/` | 2026-12-17 |
+| Cinemachine 6.6.0 | Unity Technologies | https://docs.unity3d.com/Packages/com.unity.cinemachine@6.6 | Unity Companion License | `Packages/manifest.json` | 2026-12-17 |
+| uGUI 2.6.0 + TextMeshPro | Unity Technologies | https://docs.unity3d.com/Packages/com.unity.ugui@2.6 | Unity Companion License | `Packages/manifest.json`, `Assets/TextMesh Pro/` | 2026-12-18 |
+| 2D Sprite + 2D Tilemap | Unity Technologies | https://docs.unity3d.com/Manual/2d-features.html | Unity Companion License | `Packages/manifest.json` | 2026-12-18 |
+| DOTween (ücretsiz sürüm) | Daniele Giardini — Demigiant | https://dotween.demigiant.com | DOTween License (ücretsiz, ticari kullanım serbest; değiştirilmiş sürüm dağıtılamaz) | `Assets/Plugins/Demigiant/DOTween/` (lisans: `readme.txt` + sitedeki metin) | 2026-12-17 |
+| Liberation Sans (TMP varsayılan fontu) | Red Hat, Inc. | https://github.com/liberationfonts/liberation-fonts | SIL Open Font License 1.1 | `Assets/TextMesh Pro/Fonts/` (lisans: `LiberationSans - OFL.txt`) | 2026-12-18 |
+| Unity .gitignore şablonu | GitHub | https://github.com/github/gitignore | CC0 1.0 | `.gitignore` | 2026-12-17 |
+
+## Sanat, Ses ve Fontlar
+
+| Varlık | Yazar | Kaynak URL | Lisans | Projede nerede | Eklenme tarihi |
+|---|---|---|---|---|---|
+
+_Henüz harici sanat/ses/font yok. Adaylar ve onay durumu: `docs/ASSET_LIST.md`._
+
+## Yapay Zekâ Araçları
+
+| Varlık | Yazar | Kaynak URL | Lisans | Projede nerede | Eklenme tarihi |
+|---|---|---|---|---|---|
+| Claude (Claude Code) | Anthropic | https://claude.com/claude-code | Anthropic kullanım koşulları | Kod, Editor kurulum menüleri, belgeler ve iş emirleri yazımında yardımcı | 2026-12-17 |
+| Antigravity | Google | https://antigravity.google | Google kullanım koşulları | Bilge'nin kodlama iş emirlerinde yardımcı | 2026-12-17 |

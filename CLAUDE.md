@@ -72,3 +72,10 @@ Uzun açıklama, alternatif tasarım tartışması ve özür yazılmaz.
 - Herkes kendi dalında çalışır: `sarp/*`, `bilge/*`, `faruk/*`. `main`'e küçük ve sık merge yapılır.
 - Commit öncesi Unity'de Ctrl+S yapılır ve Console'da kırmızı hata olmaması kontrol edilir.
 - Başkasının sahnesi açıldıysa kaydetmeden kapatılır.
+
+## 8. Harici varlık ve kaynakça
+- Projeye giren her harici varlığın (model, sprite, tile, font, ses, müzik, kod paketi) kökteki `CREDITS.md`'de satırı olur: Varlık | Yazar | Kaynak URL | Lisans | Projede nerede | Eklenme tarihi. **Satırı olmayan varlık commit'lenmez.**
+- Lisans önceliği **CC0 > CC-BY (atıfla)**. NC, ND, "kişisel kullanım", lisansı belirsiz, başka oyunlardan alınmış ve **Unity Asset Store** varlıkları kullanılmaz (DOTween istisnadır, zaten projede).
+- Lisans varlığın kendi sayfasından doğrulanır. Varlık lisans dosyasıyla (LICENSE/License.txt) birlikte `Assets/ThirdParty/<PaketAdı>/` altına konur.
+- **İndirmeden önce Sarp'a sorulur:** ad, URL ve lisans gösterilir, onay beklenir. Aday ve onay listesi: `docs/ASSET_LIST.md`.
+- Oyunda yapay zekâ araçları (Claude, Antigravity) kullanıldığı `CREDITS.md`'de ayrı bölümde yazar. `CREDITS.md` değişince **Jam > Setup > 8 - Jenerik Metnini Üret** çalıştırılır (oyundaki jenerik ekranı onu okur).

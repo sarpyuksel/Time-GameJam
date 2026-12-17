@@ -17,6 +17,7 @@ namespace Jam.Editor.Setup
 
             Void("EVT_NewGameRequested", ref created);
             Void("EVT_GameFinished", ref created);
+            Void("EVT_CreditsRequested", ref created);
 
             var beatChanged = Make<StoryBeatEventSO>("EVT_BeatChanged", ref created);
 

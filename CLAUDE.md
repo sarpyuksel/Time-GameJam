@@ -23,8 +23,8 @@ Başkasının alanına yazma. Sahne ya da asset başkasınınsa açabilirsin ama
 | Alan | Sahibi |
 |---|---|
 | `Scripts/Core/`, `ScriptableObjects/Events/`, `ScriptableObjects/State/`, `ProjectSettings/` (layer, tag, sorting layer) | Mimari. Değişiklik için Sarp onayı gerekir. |
-| `Office_3D.unity`, `Sandbox_Sarp.unity`, `Scripts/Office3D/`, `Prefabs/Office3D/`, `Settings/Rendering/`, `Settings/Input/Controls_3D` | Sarp |
-| `_Boot.unity`, `MainMenu.unity`, `Cassette_1/2/3.unity`, `Test_UI.unity`, `Sandbox_Bilge.unity`, `Scripts/Cassettes2D/`, `Scripts/Shell/`, `Prefabs/UI\|Cassettes2D\|Systems/`, `Settings/Input/Controls_2D_UI`, `Audio/Mixers/` | Bilge |
+| `Office_3D.unity`, `Cassette_3.unity`, `Sandbox_Sarp.unity`, `Scripts/Office3D/`, `Scripts/Cassettes2D/C3/`, `Prefabs/Office3D/`, `Settings/Rendering/`, `Settings/Input/Controls_3D` | Sarp |
+| `_Boot.unity`, `MainMenu.unity`, `Cassette_1/2.unity`, `Test_UI.unity`, `Sandbox_Bilge.unity`, `Scripts/Cassettes2D/`, `Scripts/Shell/`, `Prefabs/UI\|Cassettes2D\|Systems/`, `Settings/Input/Controls_2D_UI`, `Audio/Mixers/` | Bilge |
 | `Art/`, `Prefabs/Environment/` (`ENV_*`, `LVL_*_Art`), `Data/Dialogue/*.json`, `Audio/` (klip dosyaları), `Video/`, `Sandbox_Faruk.unity` | Faruk |
 
 Faruk sahnelere doğrudan yerleşim yapmaz. Kendi prefab'ını günceller; sahnenin sahibi o prefab'ı sahneye bir kez koyar.

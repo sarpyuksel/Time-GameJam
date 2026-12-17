@@ -33,8 +33,12 @@
 
 | Varlık | Yazar | Kaynak URL | Lisans | Projede nerede | Eklenme tarihi |
 |---|---|---|---|---|---|
-
-_Henüz harici sanat/ses/font yok. Adaylar ve onay durumu: `docs/ASSET_LIST.md`._
+| Furniture Kit (3D, FBX) | Kenney | https://kenney.nl/assets/furniture-kit | CC0 1.0 | `Assets/ThirdParty/Kenney_FurnitureKit/` (lisans: `License.txt`) | 2026-12-18 |
+| 1-Bit Platformer Pack (16×16 tile, yer tutucu) | Kenney | https://kenney.nl/assets/1-bit-platformer-pack | CC0 1.0 | `Assets/ThirdParty/Kenney_1BitPlatformer/` (lisans: `License.txt`) | 2026-12-18 |
+| Interface Sounds | Kenney | https://kenney.nl/assets/interface-sounds | CC0 1.0 | `Assets/ThirdParty/Kenney_InterfaceSounds/` (lisans: `License.txt`) | 2026-12-18 |
+| Impact Sounds | Kenney | https://kenney.nl/assets/impact-sounds | CC0 1.0 | `Assets/ThirdParty/Kenney_ImpactSounds/` (lisans: `License.txt`) | 2026-12-18 |
+| VT323 (font) | Peter Hull | https://fonts.google.com/specimen/VT323 | SIL Open Font License 1.1 | `Assets/ThirdParty/GoogleFonts_VT323/` (lisans: `OFL.txt`) | 2026-12-18 |
+| Pixelify Sans (font) | Stefie Justprince | https://fonts.google.com/specimen/Pixelify+Sans | SIL Open Font License 1.1 | `Assets/ThirdParty/GoogleFonts_PixelifySans/` (lisans: `OFL.txt`) | 2026-12-18 |
 
 ## Yapay Zekâ Araçları
 

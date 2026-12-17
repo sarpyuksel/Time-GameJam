@@ -4,7 +4,7 @@
 > Bu listedeki hiçbir şey **Sarp onaylamadan indirilmez.** Onaylanınca: indir → `Assets/ThirdParty/<PaketAdı>/` (lisans dosyasıyla) → `CREDITS.md` satırı → commit.
 > Lisanslar 18.12.2026'da paketlerin kendi sayfasından doğrulandı. İndirirken sayfadaki lisans yazısına bir kez daha bak.
 
-Durum: ⏳ Öneri (onay bekliyor) · ✅ Onaylandı · ⬇️ İndirildi + CREDITS'te · ❌ Reddedildi
+Durum (18.12 01:40: M1, T1, F1, F2, A1, A2 onaylandı ve indirildi): ⏳ Öneri (onay bekliyor) · ✅ Onaylandı · ⬇️ İndirildi + CREDITS'te · ❌ Reddedildi
 
 ---
 
@@ -55,8 +55,8 @@ Her objenin **pivotu alt orta**, ölçeği 1, ön yüzü belirtilen yöne baksı
 
 | # | Paket | Yazar | URL | Lisans | Neden | Durum |
 |---|---|---|---|---|---|---|
-| M1 | Furniture Kit (140 model) | Kenney | https://kenney.nl/assets/furniture-kit | CC0 | Masa, sandalye, dolap, lamba, bitki, bilgisayar. Low-poly, PS1 görünüme uyar | ⏳ |
-| M2 | Furniture Pack (23 model, FBX/OBJ) | Quaternius | https://quaternius.com/packs/furniture.html | CC0 | M1'de eksik kalan büyük mobilyalar için yedek | ⏳ |
+| M1 | Furniture Kit (140 model) | Kenney | https://kenney.nl/assets/furniture-kit | CC0 | Masa, sandalye, dolap, lamba, bitki, bilgisayar. Low-poly, PS1 görünüme uyar | ⬇️ |
+| M2 | Furniture Pack (23 model, FBX/OBJ) | Quaternius | https://quaternius.com/packs/furniture.html | CC0 | M1'de eksik kalan büyük mobilyalar için yedek | — (şimdilik yok) |
 
 Otomat, asansör, kasetçalar ve dijital saat bu paketlerde büyük olasılıkla yok → Faruk küplerden basit model yapar (en hızlısı) ya da OpenGameArt'ta **CC0 filtresiyle** arar.
 **Önerim:** yalnız M1 ile başla. PS1 görünümünde 480×270'te detay zaten kaybolur; tek paket = tutarlı stil.
@@ -68,17 +68,17 @@ Kenney *Pixel Platformer* serisi **18×18**, bizim ızgaraya uymaz → listeye a
 
 | # | Paket | Yazar | URL | Lisans | Boyut | Hangi kaset | Durum |
 |---|---|---|---|---|---|---|---|
-| T1 | 1-Bit Platformer Pack (400) | Kenney | https://kenney.nl/assets/1-bit-platformer-pack | CC0 | 16×16 | Üç kaset için yer tutucu zemin/platform; tek renk, palete boyanabilir | ⏳ |
-| T2 | Tiny Dungeon (130) | Kenney | https://kenney.nl/assets/tiny-dungeon | CC0 | 16×16 | K3 Arkeoloji — Yıkık çağ (taş, kırık duvar) | ⏳ |
-| T3 | Tiny Town (130) | Kenney | https://kenney.nl/assets/tiny-town | CC0 | 16×16 | K3 Antik çağ dekor / K2 atölye dekor | ⏳ |
+| T1 | 1-Bit Platformer Pack (400) | Kenney | https://kenney.nl/assets/1-bit-platformer-pack | CC0 | 16×16 | Üç kaset için yer tutucu. **Beyaz + şeffaf** sheet alındı, `kenney_1bit_000..399` olarak dilimli (Jam > Setup > 12); SpriteRenderer/Tilemap rengiyle palete boyanır | ⬇️ |
+| T2 | Tiny Dungeon (130) | Kenney | https://kenney.nl/assets/tiny-dungeon | CC0 | 16×16 | K3 Arkeoloji — Yıkık çağ (taş, kırık duvar) | — (şimdilik yok) |
+| T3 | Tiny Town (130) | Kenney | https://kenney.nl/assets/tiny-town | CC0 | 16×16 | K3 Antik çağ dekor / K2 atölye dekor | — (şimdilik yok) |
 
 ## 4. Fontlar (Google Fonts, OFL; hepsinde `latin-ext` = ğ ş ı İ ç ö ü var)
 
 | # | Font | Yazar | URL | Lisans | Kullanım | Durum |
 |---|---|---|---|---|---|---|
-| F1 | VT323 | Peter Hull | https://fonts.google.com/specimen/VT323 | SIL OFL 1.1 | VHS OSD, saat, SMS — terminal/VHS havası | ⏳ |
-| F2 | Pixelify Sans | Stefie Justprince | https://fonts.google.com/specimen/Pixelify+Sans | SIL OFL 1.1 | Diyalog ve menü gövde metni (okunaklı piksel) | ⏳ |
-| F3 | Press Start 2P | CodeMan38 | https://fonts.google.com/specimen/Press+Start+2P | SIL OFL 1.1 | Yalnız başlıklar (küçük boyutta okunmaz) | ⏳ |
+| F1 | VT323 | Peter Hull | https://fonts.google.com/specimen/VT323 | SIL OFL 1.1 | VHS OSD, saat, SMS — terminal/VHS havası | ⬇️ |
+| F2 | Pixelify Sans | Stefie Justprince | https://fonts.google.com/specimen/Pixelify+Sans | SIL OFL 1.1 | Diyalog ve menü gövde metni (okunaklı piksel) | ⬇️ |
+| F3 | Press Start 2P | CodeMan38 | https://fonts.google.com/specimen/Press+Start+2P | SIL OFL 1.1 | Yalnız başlıklar (küçük boyutta okunmaz) | — (şimdilik yok) |
 
 **Önerim:** F1 + F2. Türkçe karakterler TMP font asset'i üretilirken "Character Set: Unicode Range" ile `20-7E,A0-17F` verilerek eklenir (B-02).
 
@@ -86,8 +86,8 @@ Kenney *Pixel Platformer* serisi **18×18**, bizim ızgaraya uymaz → listeye a
 
 | # | Paket | Yazar | URL | Lisans | Kullanım | Durum |
 |---|---|---|---|---|---|---|
-| A1 | Interface Sounds (100) | Kenney | https://kenney.nl/assets/interface-sounds | CC0 | Menü tıklama, SMS bildirimi, OSD | ⏳ |
-| A2 | Impact Sounds (130) | Kenney | https://kenney.nl/assets/impact-sounds | CC0 | Adım, top sekmesi, mühür, kapı | ⏳ |
+| A1 | Interface Sounds (100) | Kenney | https://kenney.nl/assets/interface-sounds | CC0 | Menü tıklama, SMS bildirimi, OSD | ⬇️ |
+| A2 | Impact Sounds (130) | Kenney | https://kenney.nl/assets/impact-sounds | CC0 | Adım, top sekmesi, mühür, kapı | ⬇️ |
 
 Floresan vızıltısı, asansör "ding", fısıltı, gece rüzgârı: **Freesound'da yalnız "Creative Commons 0" filtresiyle** ara. Her ses için tek tek URL + yazar bu tabloya eklenir ve onaya sunulur. **CC-BY** seçersen yazar adı CREDITS'e zorunlu.
 Müzik: OpenGameArt'ta CC0 filtresi. Bulunan her parça ayrı satır.

@@ -37,6 +37,8 @@ namespace Jam.Editor.Setup
                 "CAS_1..3 asset'leri", "Jam > Setup > 4");
             problems += Check(sb, EditorBuildSettings.scenes.Length > 0 && EditorBuildSettings.scenes[0].path.EndsWith("/_Boot.unity"),
                 "Build sırası (_Boot = 0)", "Jam > Setup > 5");
+            problems += Check(sb, SetupRenderer2D.IsInstalled(),
+                "URP Renderer List'te Cassette_Renderer2D", "Jam > Setup > 11");
 
             sb.Insert(0, problems == 0 ? "✔ SORUN YOK. " : $"✖ {problems} SORUN. ");
             if (problems == 0) Debug.Log(sb.ToString());

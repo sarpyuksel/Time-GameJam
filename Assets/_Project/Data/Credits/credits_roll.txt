@@ -23,6 +23,20 @@
 <b>Unity .gitignore şablonu</b> — GitHub · CC0 1.0
 <size=70%>https://github.com/github/gitignore</size>
 
+<size=130%><b>Sanat, Ses ve Fontlar</b></size>
+<b>Furniture Kit (3D, FBX)</b> — Kenney · CC0 1.0
+<size=70%>https://kenney.nl/assets/furniture-kit</size>
+<b>1-Bit Platformer Pack (16×16 tile, yer tutucu)</b> — Kenney · CC0 1.0
+<size=70%>https://kenney.nl/assets/1-bit-platformer-pack</size>
+<b>Interface Sounds</b> — Kenney · CC0 1.0
+<size=70%>https://kenney.nl/assets/interface-sounds</size>
+<b>Impact Sounds</b> — Kenney · CC0 1.0
+<size=70%>https://kenney.nl/assets/impact-sounds</size>
+<b>VT323 (font)</b> — Peter Hull · SIL Open Font License 1.1
+<size=70%>https://fonts.google.com/specimen/VT323</size>
+<b>Pixelify Sans (font)</b> — Stefie Justprince · SIL Open Font License 1.1
+<size=70%>https://fonts.google.com/specimen/Pixelify+Sans</size>
+
 <size=130%><b>Yapay Zekâ Araçları</b></size>
 <b>Claude (Claude Code)</b> — Anthropic · Anthropic kullanım koşulları
 <size=70%>https://claude.com/claude-code</size>

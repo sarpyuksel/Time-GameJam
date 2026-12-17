@@ -63,9 +63,9 @@ namespace Jam.Editor.Office3D
         /// <summary>Hikâye objeleri. Interactable olanlar "Interactable" layer'ında.</summary>
         public static readonly Box[] Props =
         {
-            // Asansör kapıları AÇIK konumda (kapalı: x = ±0.3). Açılma animasyonu S-03'te.
-            new Box("GB_ElevatorDoor_L",   V(-0.9f, 1.05f, -10.12f), V(0.6f, 2.1f, 0.05f)),
-            new Box("GB_ElevatorDoor_R",   V(0.9f, 1.05f, -10.12f),  V(0.6f, 2.1f, 0.05f)),
+            // Asansör kapıları KAPALI konumda; ElevatorDoors (S-03) A1_Coworker'da ±0.6 kaydırıp açar (açık: x = ±0.9).
+            new Box("GB_ElevatorDoor_L",   V(-0.3f, 1.05f, -10.12f), V(0.6f, 2.1f, 0.05f)),
+            new Box("GB_ElevatorDoor_R",   V(0.3f, 1.05f, -10.12f),  V(0.6f, 2.1f, 0.05f)),
             // Oyuncunun masası (üst yüzey 0.75 m)
             new Box("GB_Desk",             V(0f, 0.375f, 2.5f),    V(1.6f, 0.75f, 0.8f)),
             new Box("GB_Monitor",          V(0f, 0.95f, 2.8f),     V(0.55f, 0.4f, 0.05f)),
@@ -92,7 +92,7 @@ namespace Jam.Editor.Office3D
             ("CoworkerSpot",       V(0f, 0f, -5f)),
             ("GhostSpot_Corridor", V(0f, 0f, -9.3f)),
             ("GhostSpot_Door",     V(4.3f, 0f, 3f)),
-            ("Cassette1Spot",      V(0.55f, 0.9f, 2.2f)),
+            ("Cassette1Spot",      V(0.2f, 0.765f, 2.35f)),
         };
 
         /// <summary>Tavan floresanları (geçici nokta ışıklar; BeatLightPreset S-02'de devralır).</summary>

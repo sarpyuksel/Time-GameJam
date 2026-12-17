@@ -9,7 +9,8 @@ namespace Jam.Editor.Office3D
 {
     /// <summary>
     /// ARCHITECTURE §9'daki Controls_3D input asset'ini Input System API'siyle üretir
-    /// (Player3D: Move/Look/Interact + Debug: ToggleHud/NextBeat). Dosya varsa dokunmaz.
+    /// (Player3D: Move/Look/Interact + Debug: ToggleHud/NextBeat/AdvanceDialogue).
+    /// Dosya varsa yalnız eksik action'ları ekler; mevcut action ID'leri (ve InputActionReference'lar) korunur.
     /// </summary>
     internal static class SetupControls3D
     {
@@ -20,7 +21,7 @@ namespace Jam.Editor.Office3D
         {
             if (File.Exists(AssetPath))
             {
-                JamSetupUtil.Log($"{AssetPath} zaten var; dokunulmadı.");
+                AddMissingActions();
                 return;
             }
 
@@ -38,12 +39,37 @@ namespace Jam.Editor.Office3D
             InputActionMap debug = asset.AddActionMap("Debug");
             debug.AddAction("ToggleHud", InputActionType.Button, "<Keyboard>/f1");
             debug.AddAction("NextBeat", InputActionType.Button, "<Keyboard>/pageUp");
+            AddAdvanceDialogue(debug);
 
             JamSetupUtil.EnsureFolder(Path.GetDirectoryName(AssetPath)?.Replace('\\', '/'));
             File.WriteAllText(AssetPath, asset.ToJson());
             Object.DestroyImmediate(asset);
             AssetDatabase.ImportAsset(AssetPath);
             JamSetupUtil.Log($"Oluşturuldu: {AssetPath}");
+        }
+
+        /// <summary>S-03: DialogueStub için Space/E ile ilerleme (B-02 gelince Bilge'nin UI haritası devralır).</summary>
+        private static void AddAdvanceDialogue(InputActionMap debug)
+        {
+            debug.AddAction("AdvanceDialogue", InputActionType.Button, "<Keyboard>/space")
+                .AddBinding("<Keyboard>/e");
+        }
+
+        private static void AddMissingActions()
+        {
+            InputActionAsset asset = InputActionAsset.FromJson(File.ReadAllText(AssetPath));
+            InputActionMap debug = asset.FindActionMap("Debug");
+            if (debug == null || debug.FindAction("AdvanceDialogue") != null)
+            {
+                Object.DestroyImmediate(asset);
+                JamSetupUtil.Log($"{AssetPath} güncel; dokunulmadı.");
+                return;
+            }
+            AddAdvanceDialogue(debug);
+            File.WriteAllText(AssetPath, asset.ToJson());
+            Object.DestroyImmediate(asset);
+            AssetDatabase.ImportAsset(AssetPath);
+            JamSetupUtil.Log($"{AssetPath}: Debug/AdvanceDialogue eklendi (Space, E).");
         }
 
         /// <summary>"Player3D/Move" gibi bir action'ın InputActionReference alt asset'i.</summary>

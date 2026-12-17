@@ -77,9 +77,7 @@ namespace Jam.Editor.Setup
         {
             try
             {
-                Type menus = AppDomain.CurrentDomain.GetAssemblies()
-                    .Select(a => a.GetType("UnityEditor.Rendering.Universal.Renderer2DMenus", false))
-                    .FirstOrDefault(t => t != null);
+                Type menus = Type.GetType("UnityEditor.Rendering.Universal.Renderer2DMenus, Unity.RenderPipelines.Universal.Editor", false);
                 MethodInfo create = menus?.GetMethod("CreateRendererAsset", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
                 if (create == null) return false;
 

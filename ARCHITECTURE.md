@@ -1,4 +1,4 @@
-# ARCHITECTURE.md — Teknik Mimari (v1, 17 Aralık)
+# ARCHITECTURE.md — Teknik Mimari (v1.2, 17 Aralık)
 
 > Bu belge **sözleşmedir**: imzalar, sorumluluklar ve veri şemaları. Gövde (implementation) yoktur.
 > `Core` imzaları değişmeden önce Sarp'ın onayı gerekir. Versiyon notu en alttadır.
@@ -38,7 +38,7 @@
 | 0 | `_Boot` | Bilge | Kalıcı sistemler. **Tek EventSystem burada.** |
 | 1 | `MainMenu` | Bilge | Menü, credits |
 | 2 | `Office_3D` | Sarp | Kasete girilince **unload edilmez**, askıya alınır |
-| 3–5 | `Cassette_1/2/3` | Bilge | Additive yüklenir, bitince unload edilir |
+| 3–5 | `Cassette_1/2/3` | Bilge (1, 2) · **Sarp (3)** | Additive yüklenir, bitince unload edilir |
 | — | `Sandbox/Sandbox_Sarp`, `Sandbox_Bilge`, `Sandbox_Faruk`, `Test_UI` | kişisel | Build'e girmez |
 
 **Kurallar**
@@ -89,7 +89,8 @@ Assets/
 │     ├─ Office3D/      Jam.Office3D.asmdef     (Sarp)
 │     │  ├─ Player/ ├─ Interactables/ ├─ Director/ ├─ Ghost/ ├─ Rendering/ └─ Debug/
 │     ├─ Cassettes2D/   Jam.Cassettes2D.asmdef  (Bilge)
-│     │  ├─ Player/ ├─ Abilities/ ├─ World/ └─ Flow/
+│     │  ├─ Player/ ├─ Abilities/ ├─ World/{C1,C2} └─ Flow/   (Bilge)
+│     │  └─ C3/                    K3 Arkeoloji (Sarp)
 │     ├─ Shell/         Jam.Shell.asmdef        (Bilge)
 │     │  ├─ Flow/ ├─ UI/ ├─ Audio/ └─ Dialogue/
 │     └─ Editor/        Jam.Editor.asmdef       (yalnızca Editor platformu; herkes kendi dosyası)
@@ -197,6 +198,8 @@ namespace Jam.Core.Events
 | `EVT_EraChanged` | BoolEventSO | EraShiftAbility | EraVariant | Kaset 3 (`true` = Antik) |
 | `EVT_PlaySfx` | AudioCueEventSO | herkes (2D/UI sesleri) | AudioManager | Konumsuz SFX |
 | `EVT_PlayMusic` | AudioCueEventSO | SceneFlow, OfficeDirector | AudioManager | `null` = müziği kıs |
+| `EVT_RewindEnergyChanged` *(v1.2)* | FloatEventSO | RewindEnergy (K2) | RewindEnergyHud | Terebentin oranı 0..1 |
+| `EVT_OsdTextRequested` *(v1.2)* | StringEventSO | Room, PlayerRespawner (kasetler) | OsdView | VHS köşe yazısı (oda adı, "◀◀ REW"); metin Inspector'dan |
 
 ### 5.3 Durum — `Core/State/`
 
@@ -409,14 +412,17 @@ namespace Jam.Cassettes2D
         // CoyoteTime, JumpBufferTime, GroundMask, GroundCheckDistance
     }
 
-    /// Kasete özel zaman yeteneği. Player prefab'ına kasete göre TEK BİR TANE eklenir.
+    /// Kasete özel zaman yeteneği. Player prefab'ına kasete göre TEK BİR TANE eklenir. (v1.2: tam imza B-04'te)
     public abstract class TimeAbilityBase : MonoBehaviour
     {
-        // [SerializeField] InputActionReference action; FloatEventSO timeWarp; InputLockSO inputLock;
-        public abstract string DisplayName { get; }      // HUD
-        public bool IsActive { get; }
+        // [SerializeField] InputActionReference action; InputLockSO inputLock; FloatEventSO timeWarp;
+        // CinemachineImpulseSource impulse; AudioCueEventSO playSfx; string displayName;
+        public string DisplayName { get; }               // HUD (Inspector'dan)
+        public bool IsActive { get; protected set; }
         protected abstract void OnPressed();
         protected virtual void OnReleased() { }
+        protected void PlayFeedback(float warpPitch, AudioCueSO sfx);   // EVT_TimeWarp + impulse + ses
+        protected void ResetWarp();                                     // EVT_TimeWarp(1)
     }
     // TimeFreezeAbility   (Kaset 1, [F])   → EVT_TimeFreezeToggled
     // TimeRewindAbility   (Kaset 2, [R] basılı tut) → EVT_RewindToggled
@@ -426,14 +432,17 @@ namespace Jam.Cassettes2D
 
 | Dünya bileşeni | Sorumluluk |
 |---|---|
-| `BallThrower` (K1) | Topu fareyle ya da yönle atar (tek aktif top) |
+| `BallThrower` (K1) | Topu fareyle ya da J ile 45° atar. **En fazla 2 top** (v1.2); 3. atış en eskiyi yok eder |
 | `Freezable` (K1) | Donunca: `bodyType = Kinematic`, hız sıfır, layer Ground2D. Çözülünce eski haline döner. |
 | `Rewindable` (K2) | Ring buffer (`pos`, `rot`, `active`, `customFloat`) kaydeder, geri sarılırken oynatır. Islak boya: `customFloat` = erime oranı. |
 | `DissolvingPlatform` (K2) | Basılınca erir; durumunu `Rewindable`'a `customFloat` olarak verir |
 | `EraVariant` (K3) | `ancientRoot` / `ruinedRoot` arasında geçiş yapar |
-| `KillZone` / `Checkpoint` | Düşünce son checkpoint'e `Teleport` |
+| `KillZone` / `Checkpoint` / `PlayerRespawner` / `Room` | Tehlike = <1 sn'de son checkpoint + oda reset (`IRoomResettable`). Room: Cinemachine oda kamerası + OSD oda adı (v1.2, B-04) |
 | `CassetteGoal` | Ödül alınınca: input kilitlenir → 2D hayalet onay animasyonu → EVT_CassetteCompleted |
-| `BasketHoop` (K1) | Skor sayacı `00:01` → başarı → `CassetteGoal` aktifleşir |
+| `BasketHoop` + `ShotClock` (K1) | Şut saati 00:24'ten sayar; basket → saat `00:01`'de donar → `CassetteGoal.Activate()` |
+| `EraShiftAbility` / `EraVariant` (K3, **Sarp**) | `Scripts/Cassettes2D/C3/`, S-05. Oynanış: `docs/CASSETTE_DESIGN.md` §5 |
+
+> **Kaset oynanış tasarımı (v1.2):** Her kaset 3 oda (Öğret → Kombine → Zirve). Ayrıntı ve ölçüler `docs/CASSETTE_DESIGN.md`, iş emirleri `docs/work-orders/`.
 
 ### 6.3 `Jam.Shell` (Bilge)
 
@@ -593,6 +602,7 @@ Son SMS ("Mesai bitti. İstifa ettim...") **MP4'ün içindedir**, JSON'da yer al
 - `TimelineStateSO.EditorStartBeat`: Office doğrudan açılınca bu beat'ten başlar. Örneğin Kaset 2 dönüşünü test etmek için `A2_C2_Return` seçilir.
 - `GameEventSO.logRaises`: Her kanal asset'inde açılabilir.
 - `Jam.Editor` menüsü: `Jam/Jump To Beat/...` (DebugForceBeat), `Jam/Validate Dialogue JSON`.
+- **`Jam/Setup/...` (v1.2, S-00):** klasörler, layer/sorting layer + Physics2D matrisi, EVT_*/State/CAS asset'leri, sahneler + build sırası, durum raporu. Hepsi Unity API'siyle çalışır (YAML elle düzenlenmez) ve idempotenttir. Kod: `Scripts/Editor/Setup/`.
 - Development build'de `F1`: beat HUD'u (`#if UNITY_EDITOR || DEVELOPMENT_BUILD`).
 
 ---
@@ -602,3 +612,4 @@ Son SMS ("Mesai bitti. İstifa ettim...") **MP4'ün içindedir**, JSON'da yer al
 |---|---|---|
 | v1 | 17.12 | İlk sözleşme |
 | v1.1 | 17.12 | Core-00 yazıldı (`core-v1`). UI canvas'ları 1920×1080 keskin (§10). `OfficeSceneRoot` ofis seslerini mute eder (§6.1). `AudioCueSO.PickPitch()` eklendi. `ConversationTypes` sabitleri eklendi. Her `ScriptableObject`/`MonoBehaviour` sınıfı kendi dosyasında (Unity kuralı). |
+| v1.2 | 17.12 | K3 sahipliği Sarp'a (`Cassette_3`, `Scripts/Cassettes2D/C3/`). Yeni kanallar `EVT_RewindEnergyChanged`, `EVT_OsdTextRequested`. TimeAbilityBase imzası genişledi (Core değil). BallThrower 2 top. `Jam/Setup` menüleri. Kaset tasarımı → `docs/CASSETTE_DESIGN.md`. |

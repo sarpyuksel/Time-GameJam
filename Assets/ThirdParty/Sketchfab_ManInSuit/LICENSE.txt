@@ -1,0 +1,8 @@
+"Man in Suit (Low Poly)" by ikillchris
+Source: https://sketchfab.com/3d-models/man-in-suit-low-poly-789d9f3519a346cf88b19a28e65ed76a
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+(Lisans model sayfasından doğrulandı: 2026-12-18)
+
+Attribution (atıf) zorunludur: oyunun jeneriğinde ve CREDITS.md'de yazar adı, eser adı, kaynak linki ve lisans yer alır.
+Değişiklikler: Unity'ye .fbx olarak içe aktarıldı; ölçek, materyal ve doku ayarları oyuna (PS1 görünümü) göre değiştirilebilir.

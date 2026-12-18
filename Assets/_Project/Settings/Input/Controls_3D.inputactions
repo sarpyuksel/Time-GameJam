@@ -196,6 +196,17 @@
                     "action": "AdvanceDialogue",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c81a5117-25f0-4766-b00c-8da8d3b0bec1",
+                    "path": "<Keyboard>/n",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "NextBeat",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         }

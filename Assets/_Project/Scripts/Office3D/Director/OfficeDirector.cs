@@ -2,6 +2,7 @@ using System.Collections;
 using Jam.Core.Events;
 using Jam.Core.State;
 using Jam.Office3D.Interactables;
+using Jam.Office3D.Sequences;
 using UnityEngine;
 
 namespace Jam.Office3D.Director
@@ -10,7 +11,7 @@ namespace Jam.Office3D.Director
     /// Perde 1 yönetmeni (ARCHITECTURE §6.1, §7.3). AdvanceTo çağırabilen 1. yönetmen.
     /// A1_Elevator: SMS → kapılar açılır → A1_Coworker: (DialogueTrigger) a1_coworker biter → A1_Chores (saat 01:29)
     /// → 3 görev (serbest sıra) ve iç sesleri biter → A2_C1_Ready + a1_cassette1_appears.
-    /// Dönüş sekansları (A2_Cn_Return) S-04+.
+    /// Dönüş beat'inde (A2_Cn_Return) eşleşen ReturnSequence oynar; bitince nextBeat'e geçer.
     /// </summary>
     public sealed class OfficeDirector : MonoBehaviour
     {
@@ -24,10 +25,12 @@ namespace Jam.Office3D.Director
         [SerializeField] private StringEventSO dialogueFinished;
         [SerializeField] private ElevatorDoors elevatorDoors;
         [SerializeField] private ChoreInteractable[] chores;
+        [SerializeField] private ReturnSequence[] returnSequences;
         [SerializeField] private float smsDelay = 1.5f;
 
         private bool smsRequested;
         private Coroutine smsRoutine;
+        private ReturnSequence playingReturn;
 
         private void Awake()
         {
@@ -37,6 +40,7 @@ namespace Jam.Office3D.Director
             if (dialogueFinished == null) Debug.LogError($"{name}: dialogueFinished atanmamış", this);
             if (elevatorDoors == null) Debug.LogError($"{name}: elevatorDoors atanmamış", this);
             if (chores == null || chores.Length == 0) Debug.LogError($"{name}: chores atanmamış", this);
+            if (returnSequences == null || returnSequences.Length == 0) Debug.LogError($"{name}: returnSequences atanmamış", this);
         }
 
         private void OnEnable()
@@ -54,6 +58,8 @@ namespace Jam.Office3D.Director
             foreach (ChoreInteractable chore in chores) if (chore != null) chore.Completed.RemoveListener(OnChoreCompleted);
             if (smsRoutine != null) StopCoroutine(smsRoutine);
             smsRoutine = null;
+            if (playingReturn != null) playingReturn.Stop();
+            playingReturn = null;
         }
 
         private void OnBeatChanged(StoryBeat beat) => ApplyBeat(beat, false);
@@ -70,6 +76,25 @@ namespace Jam.Office3D.Director
             {
                 foreach (ChoreInteractable chore in chores) if (chore != null && !chore.IsDone) chore.MarkDone(0f);
             }
+            TryPlayReturn(beat);
+        }
+
+        private void TryPlayReturn(StoryBeat beat)
+        {
+            if (playingReturn != null || returnSequences == null) return;
+            foreach (ReturnSequence sequence in returnSequences)
+            {
+                if (sequence == null || sequence.ReturnBeat != beat) continue;
+                playingReturn = sequence;
+                sequence.Play(OnReturnFinished);
+                return;
+            }
+        }
+
+        private void OnReturnFinished(ReturnSequence sequence)
+        {
+            playingReturn = null;
+            if (timeline.CurrentBeat == sequence.ReturnBeat) timeline.AdvanceTo(sequence.NextBeat);
         }
 
         private IEnumerator RequestSmsAfterDelay()

@@ -38,7 +38,7 @@ namespace Jam.Editor.Office3D
 
             InputActionMap debug = asset.AddActionMap("Debug");
             debug.AddAction("ToggleHud", InputActionType.Button, "<Keyboard>/f1");
-            debug.AddAction("NextBeat", InputActionType.Button, "<Keyboard>/pageUp");
+            AddNextBeat(debug);
             AddAdvanceDialogue(debug);
 
             JamSetupUtil.EnsureFolder(Path.GetDirectoryName(AssetPath)?.Replace('\\', '/'));
@@ -55,21 +55,40 @@ namespace Jam.Editor.Office3D
                 .AddBinding("<Keyboard>/e");
         }
 
+        /// <summary>Debug beat ilerletme: N (kolay) + PageUp (eski).</summary>
+        private static void AddNextBeat(InputActionMap debug)
+        {
+            debug.AddAction("NextBeat", InputActionType.Button, "<Keyboard>/n").AddBinding("<Keyboard>/pageUp");
+        }
+
         private static void AddMissingActions()
         {
             InputActionAsset asset = InputActionAsset.FromJson(File.ReadAllText(AssetPath));
             InputActionMap debug = asset.FindActionMap("Debug");
-            if (debug == null || debug.FindAction("AdvanceDialogue") != null)
+            bool changed = false;
+            if (debug != null)
             {
-                Object.DestroyImmediate(asset);
-                JamSetupUtil.Log($"{AssetPath} güncel; dokunulmadı.");
-                return;
+                InputAction next = debug.FindAction("NextBeat");
+                if (next != null && !next.bindings.Any(b => b.path == "<Keyboard>/n"))
+                {
+                    next.AddBinding("<Keyboard>/n");
+                    changed = true;
+                    JamSetupUtil.Log("Debug/NextBeat'e N tuşu eklendi.");
+                }
+                if (debug.FindAction("AdvanceDialogue") == null)
+                {
+                    AddAdvanceDialogue(debug);
+                    changed = true;
+                    JamSetupUtil.Log("Debug/AdvanceDialogue eklendi (Space, E).");
+                }
             }
-            AddAdvanceDialogue(debug);
-            File.WriteAllText(AssetPath, asset.ToJson());
+            if (changed)
+            {
+                File.WriteAllText(AssetPath, asset.ToJson());
+                AssetDatabase.ImportAsset(AssetPath);
+            }
+            else JamSetupUtil.Log($"{AssetPath} güncel; dokunulmadı.");
             Object.DestroyImmediate(asset);
-            AssetDatabase.ImportAsset(AssetPath);
-            JamSetupUtil.Log($"{AssetPath}: Debug/AdvanceDialogue eklendi (Space, E).");
         }
 
         /// <summary>"Player3D/Move" gibi bir action'ın InputActionReference alt asset'i.</summary>

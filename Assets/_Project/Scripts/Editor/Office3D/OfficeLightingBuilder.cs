@@ -39,6 +39,7 @@ namespace Jam.Editor.Office3D
             new Step(StoryBeat.A2_C3_Return, new Color(1f, 0.78f, 0.55f), 1.1f,  1f),
         };
 
+        private const string ExcludedLight = "GB_Light_Elevator";
         private static readonly Vector3 CassetteSize = new Vector3(0.12f, 0.03f, 0.08f);
 
         public static void Ensure(Transform officeRoot, TimelineStateSO timeline, StoryBeatEventSO beatChanged)
@@ -47,8 +48,9 @@ namespace Jam.Editor.Office3D
             EnsureVolume(lighting.transform, "OfficeVolume_Base", OfficeVolumeProfiles.BasePath, 0f, 1f);
             Volume warm = EnsureVolume(lighting.transform, "OfficeVolume_Warm", OfficeVolumeProfiles.WarmPath, 1f, 0f);
 
+            // Asansör ışığı yeşilimsi ve titrek kalır (ART_DIRECTION §3, Jam > Setup > 14): beat renginden muaf.
             Light[] lights = officeRoot.Find("Lights") != null
-                ? officeRoot.Find("Lights").GetComponentsInChildren<Light>(true)
+                ? System.Array.FindAll(officeRoot.Find("Lights").GetComponentsInChildren<Light>(true), l => l.name != ExcludedLight)
                 : new Light[0];
 
             var preset = PlayerRigBuilder.GetOrAdd<BeatLightPreset>(lighting);

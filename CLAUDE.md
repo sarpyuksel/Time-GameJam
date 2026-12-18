@@ -29,6 +29,8 @@ Başkasının alanına yazma. Sahne ya da asset başkasınınsa açabilirsin ama
 
 Faruk sahnelere doğrudan yerleşim yapmaz. Kendi prefab'ını günceller; sahnenin sahibi o prefab'ı sahneye bir kez koyar.
 
+**ENV_Office:** İlk giydirme geçişi Sarp'ın oturumudur (**Jam > Setup > 14 - Ofisi Giydir**, `Prefabs/Environment/ENV_Office.prefab` üretir). Sonrası Faruk'undur: prefab'ı ve `Settings/Rendering/PS1/Materials` tonlarını Faruk düzenler. Menü 14'ü yeniden çalıştırırken "Yeniden üret" yerine "Yalnız bağla" seçilir, yoksa Faruk'un değişiklikleri gider.
+
 ## 3. Kod standardı
 - Namespace'ler: `Jam.Core`, `Jam.Office3D`, `Jam.Cassettes2D`, `Jam.Shell`. Tip ve üye isimleri İngilizce olur, yorumlar Türkçe olabilir.
 - Alanlar `[SerializeField] private` olur, public alan kullanılmaz. Config SO'larında `[field: SerializeField] public float X { get; private set; }` kullanılır. Tek istisna JSON DTO'larıdır (`JsonUtility` public alan ister).

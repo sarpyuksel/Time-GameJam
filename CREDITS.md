@@ -39,6 +39,14 @@
 | Impact Sounds | Kenney | https://kenney.nl/assets/impact-sounds | CC0 1.0 | `Assets/ThirdParty/Kenney_ImpactSounds/` (lisans: `License.txt`) | 2026-12-18 |
 | VT323 (font) | Peter Hull | https://fonts.google.com/specimen/VT323 | SIL Open Font License 1.1 | `Assets/ThirdParty/GoogleFonts_VT323/` (lisans: `OFL.txt`) | 2026-12-18 |
 | Pixelify Sans (font) | Stefie Justprince | https://fonts.google.com/specimen/Pixelify+Sans | SIL Open Font License 1.1 | `Assets/ThirdParty/GoogleFonts_PixelifySans/` (lisans: `OFL.txt`) | 2026-12-18 |
+| Carpet016 (doku, ofis halısı) | ambientCG (Lennart Demes) | https://ambientcg.com/view?id=Carpet016 | CC0 1.0 | `Assets/ThirdParty/AmbientCG_OfficeTextures/T_Carpet016.png` (lisans: `LICENSE.txt`) | 2026-12-18 |
+| PaintedPlaster017 (doku, duvar) | ambientCG (Lennart Demes) | https://ambientcg.com/view?id=PaintedPlaster017 | CC0 1.0 | `Assets/ThirdParty/AmbientCG_OfficeTextures/T_PaintedPlaster017.png` (lisans: `LICENSE.txt`) | 2026-12-18 |
+| OfficeCeiling001 (doku, tavan karosu) | ambientCG (Lennart Demes) | https://ambientcg.com/view?id=OfficeCeiling001 | CC0 1.0 | `Assets/ThirdParty/AmbientCG_OfficeTextures/T_OfficeCeiling001.png` (lisans: `LICENSE.txt`) | 2026-12-18 |
+| Wood049 (doku, masa ahşabı) | ambientCG (Lennart Demes) | https://ambientcg.com/view?id=Wood049 | CC0 1.0 | `Assets/ThirdParty/AmbientCG_OfficeTextures/T_Wood049.png` (lisans: `LICENSE.txt`) | 2026-12-18 |
+| Tiles101 (doku, asansör önü fayans) | ambientCG (Lennart Demes) | https://ambientcg.com/view?id=Tiles101 | CC0 1.0 | `Assets/ThirdParty/AmbientCG_OfficeTextures/T_Tiles101.png` (lisans: `LICENSE.txt`) | 2026-12-18 |
+| MetalPlates006 (doku, asansör paneli) | ambientCG (Lennart Demes) | https://ambientcg.com/view?id=MetalPlates006 | CC0 1.0 | `Assets/ThirdParty/AmbientCG_OfficeTextures/T_MetalPlates006.png` (lisans: `LICENSE.txt`) | 2026-12-18 |
+| metal_plate (doku, otomat/metal) | Rob Tuytel / Poly Haven | https://polyhaven.com/a/metal_plate | CC0 1.0 | `Assets/ThirdParty/PolyHaven_OfficeTextures/T_MetalPlate.png` (lisans: `LICENSE.txt`) | 2026-12-18 |
+| marble_01 (doku, asansör önü mermer) | Rob Tuytel / Poly Haven | https://polyhaven.com/a/marble_01 | CC0 1.0 | `Assets/ThirdParty/PolyHaven_OfficeTextures/T_Marble01.png` (lisans: `LICENSE.txt`) | 2026-12-18 |
 
 ## Yapay Zekâ Araçları
 

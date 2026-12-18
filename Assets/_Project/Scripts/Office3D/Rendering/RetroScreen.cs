@@ -6,16 +6,26 @@ namespace Jam.Office3D.Rendering
     /// <summary>
     /// Ofis kamerasını düşük çözünürlüklü, Point filtreli bir RenderTexture'a çizer ve tam ekran RawImage'da gösterir
     /// (PS1 görünümü). UI bu dokuya girmez: kendi Overlay canvas'larında keskin kalır (ARCHITECTURE §10).
-    /// RenderTexture çalışma zamanında oluşturulur; asset gerekmez.
+    /// RenderTexture çalışma zamanında oluşturulur; asset gerekmez. Çözünürlük Inspector'daki preset ile seçilir
+    /// (480×270 en sert PS1, 640×360 okunabilirlik için varsayılan); Play'de değiştirince bileşeni kapatıp aç.
     /// </summary>
     public sealed class RetroScreen : MonoBehaviour
     {
         [SerializeField] private Camera sourceCamera;
         [SerializeField] private RawImage screen;
+        [SerializeField] private RetroResolution preset = RetroResolution.Res640x360;
+        [Tooltip("Yalnız preset = Custom iken kullanılır.")]
         [SerializeField] private Vector2Int resolution = new Vector2Int(480, 270);
         [SerializeField] private int depthBits = 24;
 
         private RenderTexture target;
+
+        private Vector2Int Resolution => preset switch
+        {
+            RetroResolution.Res480x270 => new Vector2Int(480, 270),
+            RetroResolution.Res640x360 => new Vector2Int(640, 360),
+            _ => new Vector2Int(Mathf.Max(16, resolution.x), Mathf.Max(9, resolution.y)),
+        };
 
         private void Awake()
         {
@@ -27,7 +37,8 @@ namespace Jam.Office3D.Rendering
         {
             if (sourceCamera == null || screen == null) return;
 
-            target = new RenderTexture(resolution.x, resolution.y, depthBits)
+            Vector2Int size = Resolution;
+            target = new RenderTexture(size.x, size.y, depthBits)
             {
                 name = "RT_Retro",
                 filterMode = FilterMode.Point,

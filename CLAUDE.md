@@ -23,11 +23,13 @@ Başkasının alanına yazma. Sahne ya da asset başkasınınsa açabilirsin ama
 | Alan | Sahibi |
 |---|---|
 | `Scripts/Core/`, `ScriptableObjects/Events/`, `ScriptableObjects/State/`, `ProjectSettings/` (layer, tag, sorting layer) | Mimari. Değişiklik için Sarp onayı gerekir. |
-| `Office_3D.unity`, `Sandbox_Sarp.unity`, `Scripts/Office3D/`, `Prefabs/Office3D/`, `Settings/Rendering/`, `Settings/Input/Controls_3D` | Sarp |
-| `_Boot.unity`, `MainMenu.unity`, `Cassette_1/2/3.unity`, `Test_UI.unity`, `Sandbox_Bilge.unity`, `Scripts/Cassettes2D/`, `Scripts/Shell/`, `Prefabs/UI\|Cassettes2D\|Systems/`, `Settings/Input/Controls_2D_UI`, `Audio/Mixers/` | Bilge |
+| `Office_3D.unity`, `Cassette_3.unity`, `Sandbox_Sarp.unity`, `Scripts/Office3D/`, `Scripts/Cassettes2D/C3/`, `Prefabs/Office3D/`, `Settings/Rendering/`, `Settings/Input/Controls_3D` | Sarp |
+| `_Boot.unity`, `MainMenu.unity`, `Cassette_1/2.unity`, `Test_UI.unity`, `Sandbox_Bilge.unity`, `Scripts/Cassettes2D/`, `Scripts/Shell/`, `Prefabs/UI\|Cassettes2D\|Systems/`, `Settings/Input/Controls_2D_UI`, `Audio/Mixers/` | Bilge |
 | `Art/`, `Prefabs/Environment/` (`ENV_*`, `LVL_*_Art`), `Data/Dialogue/*.json`, `Audio/` (klip dosyaları), `Video/`, `Sandbox_Faruk.unity` | Faruk |
 
 Faruk sahnelere doğrudan yerleşim yapmaz. Kendi prefab'ını günceller; sahnenin sahibi o prefab'ı sahneye bir kez koyar.
+
+**ENV_Office:** İlk giydirme geçişi Sarp'ın oturumudur (**Jam > Setup > 14 - Ofisi Giydir**, `Prefabs/Environment/ENV_Office.prefab` üretir). Sonrası Faruk'undur: prefab'ı ve `Settings/Rendering/PS1/Materials` tonlarını Faruk düzenler. Menü 14'ü yeniden çalıştırırken "Yeniden üret" yerine "Yalnız bağla" seçilir, yoksa Faruk'un değişiklikleri gider.
 
 ## 3. Kod standardı
 - Namespace'ler: `Jam.Core`, `Jam.Office3D`, `Jam.Cassettes2D`, `Jam.Shell`. Tip ve üye isimleri İngilizce olur, yorumlar Türkçe olabilir.
@@ -72,3 +74,10 @@ Uzun açıklama, alternatif tasarım tartışması ve özür yazılmaz.
 - Herkes kendi dalında çalışır: `sarp/*`, `bilge/*`, `faruk/*`. `main`'e küçük ve sık merge yapılır.
 - Commit öncesi Unity'de Ctrl+S yapılır ve Console'da kırmızı hata olmaması kontrol edilir.
 - Başkasının sahnesi açıldıysa kaydetmeden kapatılır.
+
+## 8. Harici varlık ve kaynakça
+- Projeye giren her harici varlığın (model, sprite, tile, font, ses, müzik, kod paketi) kökteki `CREDITS.md`'de satırı olur: Varlık | Yazar | Kaynak URL | Lisans | Projede nerede | Eklenme tarihi. **Satırı olmayan varlık commit'lenmez.**
+- Lisans önceliği **CC0 > CC-BY (atıfla)**. NC, ND, "kişisel kullanım", lisansı belirsiz, başka oyunlardan alınmış ve **Unity Asset Store** varlıkları kullanılmaz (DOTween istisnadır, zaten projede).
+- Lisans varlığın kendi sayfasından doğrulanır. Varlık lisans dosyasıyla (LICENSE/License.txt) birlikte `Assets/ThirdParty/<PaketAdı>/` altına konur.
+- **İndirmeden önce Sarp'a sorulur:** ad, URL ve lisans gösterilir, onay beklenir. Aday ve onay listesi: `docs/ASSET_LIST.md`.
+- Oyunda yapay zekâ araçları (Claude, Antigravity) kullanıldığı `CREDITS.md`'de ayrı bölümde yazar. `CREDITS.md` değişince **Jam > Setup > 8 - Jenerik Metnini Üret** çalıştırılır (oyundaki jenerik ekranı onu okur).

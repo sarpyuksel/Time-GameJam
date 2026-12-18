@@ -1,0 +1,7 @@
+Poly Haven — CC0 (Public Domain)
+https://polyhaven.com/license  (kontrol: 2026-12-18)
+Full text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+metal_plate (Rob Tuytel)  https://polyhaven.com/a/metal_plate  -> T_MetalPlate.png
+marble_01  (Rob Tuytel)  https://polyhaven.com/a/marble_01    -> T_Marble01.png
+1k Diffuse JPG indirildi, 128x128 PNG'ye küçültüldü.

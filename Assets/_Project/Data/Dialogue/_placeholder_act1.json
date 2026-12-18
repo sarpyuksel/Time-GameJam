@@ -1,0 +1,68 @@
+{
+  "_note": "PLACEHOLDER — Sarp/Claude geçici metni (STORYBOARD Perde 1 özetleri). Faruk'un speakers.json + act1.json dosyaları gelince bu dosya silinecek; silmeden önce Sarp'a sor.",
+  "version": 1,
+  "speakers": [
+    { "id": "player",     "displayName": "Ben",   "color": "#E8D9B5" },
+    { "id": "girlfriend", "displayName": "Ela",   "color": "#F2A07B" },
+    { "id": "coworker",   "displayName": "Murat", "color": "#9FB4C7" }
+  ],
+  "conversations": [
+    {
+      "id": "a1_elevator_sms",
+      "type": "sms",
+      "contact": "girlfriend",
+      "clock": "23:47",
+      "lines": [
+        { "speaker": "player",     "text": "[PLACEHOLDER] Yine mesaideyim, özür dilerim. Çiçekçiler kapanmıştır ama söz, hafta sonu sana en güzel çiçekleri alacağım.", "delay": 0.0 },
+        { "speaker": "girlfriend", "text": "[PLACEHOLDER] Pahalı hediyeler istemiyorum. Gözlerin parlayarak hayallerinden bahsettiğin eski seni özlüyorum.", "delay": 1.5 }
+      ]
+    },
+    {
+      "id": "a1_coworker",
+      "type": "dialogue",
+      "contact": "",
+      "clock": "",
+      "lines": [
+        { "speaker": "coworker", "text": "[PLACEHOLDER] Hâlâ burada mısın? Bu tablolar insanı bitiriyor.", "delay": 0.0 },
+        { "speaker": "player",   "text": "[PLACEHOLDER] Çocukken başka şeyler hayal ederdim. Ama faturalar ödenmeli.", "delay": 0.0 },
+        { "speaker": "coworker", "text": "[PLACEHOLDER] Hepimiz öyle. Çok geçe kalma.", "delay": 0.0 }
+      ]
+    },
+    {
+      "id": "a1_chore_vending",
+      "type": "dialogue",
+      "contact": "",
+      "clock": "",
+      "lines": [
+        { "speaker": "player", "text": "[PLACEHOLDER] Yine aynı içecek. Yine aynı gece.", "delay": 0.0 }
+      ]
+    },
+    {
+      "id": "a1_chore_stamp",
+      "type": "dialogue",
+      "contact": "",
+      "clock": "",
+      "lines": [
+        { "speaker": "player", "text": "[PLACEHOLDER] Mühür, imza, mühür... Bunun için mi büyüdüm?", "delay": 0.0 }
+      ]
+    },
+    {
+      "id": "a1_chore_phone",
+      "type": "dialogue",
+      "contact": "",
+      "clock": "",
+      "lines": [
+        { "speaker": "player", "text": "[PLACEHOLDER] Alo? ...Kimse yok. Sadece hışırtı.", "delay": 0.0 }
+      ]
+    },
+    {
+      "id": "a1_cassette1_appears",
+      "type": "dialogue",
+      "contact": "",
+      "clock": "",
+      "lines": [
+        { "speaker": "player", "text": "[PLACEHOLDER] Bu kaset... az önce burada değildi. Üstünde bir top çizimi var.", "delay": 0.0 }
+      ]
+    }
+  ]
+}

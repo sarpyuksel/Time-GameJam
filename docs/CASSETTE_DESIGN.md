@@ -195,26 +195,47 @@ LVL_C3_Art
 | **İtilebilir taş blok** (`O`) | 32×32 | — | İki çağda aynı sprite, Yıkık'ta yosunlu varyant |
 | **Basınç plakası** (`L`) | 32×8 | basılı 1 | Antik'te |
 | Gizli geçit (kapalı/açık) | 32×48 | açılma 4 | Açılınca iki çağda da açık kalır |
-| **Bekçi heykeli** (`Z`) Antik | 32×48 | bekle 1, ezme 4 | Ritmik olarak yere vurur; altından geçen ölür |
+| **Kazma** (oyuncunun elinde) | 16×16 | savurma 3 | Oyuncu sprite'ına bağlı, yatay + aşağı savurma |
+| **Kazılabilir toprak/kaya** (`D`) | 16×16 | çatlak 3 (sağlam→çatlak→kırık) | Antik'te sert (3 vuruş), Yıkık'ta gevrek (1 vuruş). **Fosil saklayanla saklamayan AYNI görünür** (spoiler yok) |
+| Kırılma efekti | 16×16 | 4 | Toprak parçacığı; fosil bulunca farklı parıltı (altın) |
+| **Fosil** (toplanabilir, 6 adet) | 16×16 | parıltı 3 | 6 farklı siluet: kabuk, diş, kanat, omurga, yaprak izi, pençe |
+| **Fosil Muhafızı** Antik (`M`) | 32×48 | bekle 2, nişan 3, ateş 2 | Taş zırhlı iskelet. Silahı: taş-ok atan arbalet/sapan. Nişan alırken gözü parlar (0.5 sn uyarı) |
+| Muhafız Yıkık = **kemik yığını** | 32×16 | — | Aynı yerde yerde yatan iskelet. Üstüne çıkılan platform. Dokunmak zararsız |
+| Muhafız mermisi | 8×8 | uçuş 2 | Antik'e aittir: çağ değişince yok olur |
+| **Fosil kapısı** (kapalı/açık) | 48×64 | açılma 5 | Üstünde 6 fosil yuvası; toplanan yuvalar dolu görünür |
+| Bekçi heykeli (`Z`) Antik *(KESİLEBİLİR)* | 32×48 | bekle 1, ezme 4 | Ritmik olarak yere vurur; altından geçen ölür |
 | Bekçi enkazı Yıkık | 32×16 | — | Üstüne çıkılan platform |
-| Taş sarkaç Antik / kırık Yıkık | 16×48 / 16×16 | — | Pivot üst orta |
+| Taş sarkaç Antik / kırık Yıkık *(KESİLEBİLİR)* | 16×48 / 16×16 | — | Pivot üst orta |
+| Çöken zemin (sağlam/titreyen/düşen) | tile | 3 | Yalnız Antik'te var |
 | Çağ geçiş efekti | — | — | Kod beyaz flaş + toz partikülü verir; toz sprite'ı 4×4 px 3 kare çizebilirsin |
 | Ödül sunağı | 32×32 | — | Kehribar kolye üstünde parlar |
 
-### Odalar
-**Oda 1 — "Duvar ve Köprü" (Öğret)** · 60×17 tile
-- Önce **5 tile antik duvar** (`TM_Ground_Ancient`): Antik'te aşılmaz → `[Q]` → Yıkık'ta moloz, üstünden geç. *(Altında çukur yok.)*
-- Sonra **kopuk köprü** (`TM_Ground_Ruined`'de ortası yok, `TM_Ground_Ancient`'te tam): Yıkık'ta çukur → `[Q]` → Antik'te geç.
-- Not: köprünün üstündeyken Yıkık'a geçersen düşersin — bu bilinçli öğretimdir, altta **güvenli** zemin olsun.
+### Yeni oynanış (v1.3) — K3 daha uzun ve derin
+**Kazma:** Oyuncu `[E]` / sol tık ile bakılan yöne (ya da `S` basılıyken aşağı) kazma savurur. Kazılabilir toprak/kaya vuruş sayısı kadar dayanır. Antik'te sert, Yıkık'ta gevrek: aynı duvara hangi çağda vurduğun maliyeti değiştirir.
+**Gizli fosiller:** Haritada **6 fosil** gömülü, **hiçbir işaret yok**. Kazılabilir duvarların bir kısmı fosil saklar; fosil saklayan duvara vurunca farklı bir "tink" sesi ve küçük parıltı çıkar (adil ipucu: yalnız yakında duyulur). Her odada 2 fosil. **Kutsal Oda'ya girmek için 4/6 fosil yeter**; kalanı bonus ve merak.
+**Muhafızlar:** Fosillerin koruyucusu. **Antik'te** silahlı ve canlı (nişan alır, 0.5 sn parlar, ok atar; ok değerse ölürsün), **Yıkık'ta** aynı noktada ölü kemik yığını (zararsız platform). Antik'e geçince ve bir ok uçuyorsa ok yok olur: çağ değiştirmek hem kaçış hem tehlike. Oyuncuyu **öldüremezsin**, silahın kazma; muhafıza vurmak işe yaramaz. Kalkan: taş blok oku keser.
 
-**Oda 2 — "Blok" (Kombine, KESİLEBİLİR)** · 60×24 tile
-- Antik'te taş bloğu (`O`) **basınç plakasına** (`L`) it → gizli geçit açılır, Yıkık'ta da açık kalır.
-- Yıkık'ta bloğun altında zemin yoksa blok düşer → alt katta basamak olur.
+### Odalar (4 oda, toplam hedef 8–10 dk)
+**Oda 1 — "Giriş Galerisi" (Öğret)** · 100×17 tile
+- Tutorial bölgeleri sırayla: (a) **5 tile antik duvar** → `[Q]` → Yıkık'ta moloz, geç. (b) **Kopuk köprü** → `[Q]` → Antik'te geç (altta güvenli zemin). (c) **Kazma öğretisi:** yolu kapatan 1 tile gevrek (Yıkık) toprak duvarı; Antik'te 3 vuruş, Yıkık'ta 1 vuruş: oyuncu fark edince "çağ = maliyet" mantığını öğrenir. (d) Duvarın arkasında **ölü kemik** (Yıkık) görsel olarak ileriyi haber verir; Antik'e geçince iskelet **ayakta, silahsız bekler** (bu odada ateş etmez).
+- **Fosil 1:** (c)'deki toprak duvarın yanındaki, yoldan sapan dar nişte, görünüşte aynı toprakla örtülü. **Fosil 2:** (b) köprünün altındaki güvenli zeminde, sol uçtaki duvarın içinde.
+- Çukur yok, ölüm yok (ilk muhafız silahsız).
 
-**Oda 3 — "Bekçi Koridoru" (Zirve)** · 90×17 tile
-- Antik'te ritmik ezen **bekçi heykelleri** (`Z`) + Yıkık'ta **çöken zemin** (zemin parçaları yalnız Antik'te var).
-- Ritmik çağ değiştirerek ilerle: heykelin altından geçerken Yıkık (heykel enkaz = platform), çöken zeminin üstünde Antik.
-- Sonda sunakta **kehribar içinde çiçek kolye** → ödül + 2D hayalet.
+**Oda 2 — "Kazı Alanı" (Kombine)** · 100×30 tile (dikey)
+- Aşağı kazma (`S`+vuruş) ile katmanlı zemin: üst kat → alt kat. Antik'te zemin sert (3 vuruş), Yıkık'ta 1 vuruş: hızlı inmek için Yıkık'a geç.
+- **Blok + basınç plakası:** blok Antik'in orta platformunda; plakaya it, gizli geçit açılır (iki çağda açık). Yıkık'ta platform kayboluyorsa blok **alt kata düşer**: oradaki **ikinci plaka** yolunu açar (iki çözüm yolu; biri kazarak).
+- **Fosil 3:** alt katta, blok düşünce açılan nişte (kazıyla). **Fosil 4:** üst katın sağında, görünüşte sağlam zemin altında.
+- İlk **silahlı muhafız** (tek, ateşi yavaş, siper var).
+
+**Oda 3 — "Muhafız Koridoru" (Zirve)** · 120×17 tile
+- 3–4 Antik muhafız çapraz ateş eder; Yıkık'ta kemik yığınları platform. **Ritim:** Antik'te yürü (ok yağıyor) → ok yaklaşınca `[Q]` ile Yıkık'a geç (ok yok olur, muhafızlar kemik) → kemik platformlara zıpla → Antik'e dön.
+- **Çöken zemin** (yalnız Antik'te) ve **taş blok kalkan**: bloğu siper olarak ilerlet.
+- *(Zaman kalırsa: ezen bekçi heykelleri, taş sarkaç.)*
+- **Fosil 5:** bir kemik yığınının içinde (Yıkık'ta kazılır). **Fosil 6:** koridorun sonunda duvarın içinde; kazarken muhafız ateşine açık kalırsın.
+
+**Oda 4 — "Kutsal Oda" (Final)** · 100×24 tile
+- Girişte **fosil kapısı** (`4/6`): yetmezse kapı kapalı, oyuncu geri dönüp kalan yerleri arar (`EVT_OsdTextRequested` ile "FOSİL x/6").
+- İçeride kısa final parkuru: Antik ↔ Yıkık çağ geçişiyle kapalı köprüler, tek bir ateş eden muhafız, bir kazı duvarı, sonda **sunak: kehribar içinde çiçek kolye** → ödül + 2D hayalet.
 
 ---
 

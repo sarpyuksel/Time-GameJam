@@ -1,0 +1,8 @@
+"Office Props Pack" by crazyshroomz
+Source: https://sketchfab.com/3d-models/office-props-pack-260ff7a37a674505903708a0dc513e7e
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+(Lisans model sayfasından doğrulandı: 2026-12-18)
+
+Attribution (atıf) zorunludur: oyunun jeneriğinde ve CREDITS.md'de yazar adı, eser adı, kaynak linki ve lisans yer alır.
+Değişiklikler: Unity'ye .obj olarak içe aktarıldı; ölçek, materyal ve doku ayarları oyuna (PS1 görünümü) göre değiştirilebilir.

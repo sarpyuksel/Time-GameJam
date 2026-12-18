@@ -36,6 +36,26 @@
 <size=70%>https://fonts.google.com/specimen/VT323</size>
 <b>Pixelify Sans (font)</b> — Stefie Justprince · SIL Open Font License 1.1
 <size=70%>https://fonts.google.com/specimen/Pixelify+Sans</size>
+<b>Carpet016 (doku, ofis halısı)</b> — ambientCG (Lennart Demes) · CC0 1.0
+<size=70%>https://ambientcg.com/view?id=Carpet016</size>
+<b>PaintedPlaster017 (doku, duvar)</b> — ambientCG (Lennart Demes) · CC0 1.0
+<size=70%>https://ambientcg.com/view?id=PaintedPlaster017</size>
+<b>OfficeCeiling001 (doku, tavan karosu)</b> — ambientCG (Lennart Demes) · CC0 1.0
+<size=70%>https://ambientcg.com/view?id=OfficeCeiling001</size>
+<b>Wood049 (doku, masa ahşabı)</b> — ambientCG (Lennart Demes) · CC0 1.0
+<size=70%>https://ambientcg.com/view?id=Wood049</size>
+<b>Tiles101 (doku, asansör önü fayans)</b> — ambientCG (Lennart Demes) · CC0 1.0
+<size=70%>https://ambientcg.com/view?id=Tiles101</size>
+<b>MetalPlates006 (doku, asansör paneli)</b> — ambientCG (Lennart Demes) · CC0 1.0
+<size=70%>https://ambientcg.com/view?id=MetalPlates006</size>
+<b>metal_plate (doku, otomat/metal)</b> — Rob Tuytel / Poly Haven · CC0 1.0
+<size=70%>https://polyhaven.com/a/metal_plate</size>
+<b>marble_01 (doku, asansör önü mermer)</b> — Rob Tuytel / Poly Haven · CC0 1.0
+<size=70%>https://polyhaven.com/a/marble_01</size>
+<b>Office Props Pack (3D, OBJ)</b> — crazyshroomz (Sketchfab) · CC BY 4.0 (atıf zorunlu)
+<size=70%>https://sketchfab.com/3d-models/office-props-pack-260ff7a37a674505903708a0dc513e7e</size>
+<b>Man in Suit (Low Poly) (3D, FBX)</b> — ikillchris (Sketchfab) · CC BY 4.0 (atıf zorunlu)
+<size=70%>https://sketchfab.com/3d-models/man-in-suit-low-poly-789d9f3519a346cf88b19a28e65ed76a</size>
 
 <size=130%><b>Yapay Zekâ Araçları</b></size>
 <b>Claude (Claude Code)</b> — Anthropic · Anthropic kullanım koşulları

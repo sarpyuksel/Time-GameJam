@@ -47,6 +47,8 @@
 | MetalPlates006 (doku, asansör paneli) | ambientCG (Lennart Demes) | https://ambientcg.com/view?id=MetalPlates006 | CC0 1.0 | `Assets/ThirdParty/AmbientCG_OfficeTextures/T_MetalPlates006.png` (lisans: `LICENSE.txt`) | 2026-12-18 |
 | metal_plate (doku, otomat/metal) | Rob Tuytel / Poly Haven | https://polyhaven.com/a/metal_plate | CC0 1.0 | `Assets/ThirdParty/PolyHaven_OfficeTextures/T_MetalPlate.png` (lisans: `LICENSE.txt`) | 2026-12-18 |
 | marble_01 (doku, asansör önü mermer) | Rob Tuytel / Poly Haven | https://polyhaven.com/a/marble_01 | CC0 1.0 | `Assets/ThirdParty/PolyHaven_OfficeTextures/T_Marble01.png` (lisans: `LICENSE.txt`) | 2026-12-18 |
+| Office Props Pack (3D, OBJ) | crazyshroomz (Sketchfab) | https://sketchfab.com/3d-models/office-props-pack-260ff7a37a674505903708a0dc513e7e | CC BY 4.0 (atıf zorunlu) | `Assets/ThirdParty/Sketchfab_OfficePropsPack/` — `Office_3D` ofis eşyaları ve dekor (lisans: `LICENSE.txt`) | 2026-12-18 |
+| Man in Suit (Low Poly) (3D, FBX) | ikillchris (Sketchfab) | https://sketchfab.com/3d-models/man-in-suit-low-poly-789d9f3519a346cf88b19a28e65ed76a | CC BY 4.0 (atıf zorunlu) | `Assets/ThirdParty/Sketchfab_ManInSuit/` — `Office_3D` FPS oyuncu gövde modeli (lisans: `LICENSE.txt`) | 2026-12-18 |
 
 ## Yapay Zekâ Araçları
 

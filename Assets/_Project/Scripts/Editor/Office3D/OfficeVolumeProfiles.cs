@@ -44,6 +44,42 @@ namespace Jam.Editor.Office3D
             AssetDatabase.SaveAssets();
         }
 
+        /// <summary>
+        /// Ofis sanat geçişi (ART_DIRECTION §3.3, Jam > Setup > 14): Bloom 0.9/0.7, soğuk Lift, Vignette 0.3, hafif Film Grain
+        /// ve çok hafif Chromatic Aberration; sıcak profilde kehribar Gain. Her çalıştırmada bu değerleri yeniden yazar.
+        /// </summary>
+        public static void ApplyArtPass()
+        {
+            Ensure();
+            var baseProfile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(BasePath);
+            var bloom = Get<Bloom>(baseProfile);
+            bloom.threshold.Override(0.9f);
+            bloom.scatter.Override(0.7f);
+            bloom.intensity.Override(0.6f);
+            var lgg = Get<LiftGammaGain>(baseProfile);
+            lgg.lift.Override(new Vector4(0.94f, 0.98f, 1.08f, -0.03f));
+            lgg.gain.Override(new Vector4(0.96f, 1f, 1.06f, 0f));
+            Get<Vignette>(baseProfile).intensity.Override(0.3f);
+            var grain = Get<FilmGrain>(baseProfile);
+            grain.type.Override(FilmGrainLookup.Thin1);
+            grain.intensity.Override(0.25f);
+            grain.response.Override(0.8f);
+            Get<ChromaticAberration>(baseProfile).intensity.Override(0.06f);
+
+            var warmProfile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(WarmPath);
+            var warmLgg = Get<LiftGammaGain>(warmProfile);
+            warmLgg.lift.Override(new Vector4(1.04f, 1f, 0.94f, 0.02f));
+            warmLgg.gain.Override(new Vector4(1.14f, 1.02f, 0.84f, 0.05f));
+            Get<Bloom>(warmProfile).scatter.Override(0.7f);
+
+            EditorUtility.SetDirty(baseProfile);
+            EditorUtility.SetDirty(warmProfile);
+            AssetDatabase.SaveAssets();
+        }
+
+        private static T Get<T>(VolumeProfile profile) where T : VolumeComponent =>
+            profile.TryGet(out T existing) ? existing : Add<T>(profile);
+
         private static VolumeProfile Create(string path)
         {
             JamSetupUtil.EnsureFolder(System.IO.Path.GetDirectoryName(path)?.Replace('\\', '/'));

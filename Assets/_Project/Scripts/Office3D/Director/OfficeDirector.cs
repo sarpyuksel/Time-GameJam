@@ -8,9 +8,8 @@ using UnityEngine;
 namespace Jam.Office3D.Director
 {
     /// <summary>
-    /// Perde 1 yönetmeni (ARCHITECTURE §6.1, §7.3). AdvanceTo çağırabilen 1. yönetmen.
-    /// A1_Elevator: SMS → kapılar açılır → A1_Coworker: (DialogueTrigger) a1_coworker biter → A1_Chores (saat 01:29)
-    /// → 3 görev (serbest sıra) ve iç sesleri biter → A2_C1_Ready + a1_cassette1_appears.
+    /// Perde 1 yönetmeni (ARCHITECTURE §6.1, §7.3). A1_Elevator: SMS → kapılar açılır → A1_Coworker → A1_Chores (01:29)
+    /// → 3 görev → (S-07) Act1Exit: çıkış denemesi + kilitlenme (asansör kapanır) → A2_C1_Ready + a1_cassette1_appears.
     /// Dönüş beat'inde (A2_Cn_Return) eşleşen ReturnSequence oynar; bitince nextBeat'e geçer.
     /// </summary>
     public sealed class OfficeDirector : MonoBehaviour
@@ -26,6 +25,7 @@ namespace Jam.Office3D.Director
         [SerializeField] private ElevatorDoors elevatorDoors;
         [SerializeField] private ChoreInteractable[] chores;
         [SerializeField] private ReturnSequence[] returnSequences;
+        [SerializeField] private Act1Exit act1Exit;
         [SerializeField] private float smsDelay = 1.5f;
 
         private bool smsRequested;
@@ -57,9 +57,8 @@ namespace Jam.Office3D.Director
             if (dialogueFinished != null) dialogueFinished.Raised -= OnDialogueFinished;
             foreach (ChoreInteractable chore in chores) if (chore != null) chore.Completed.RemoveListener(OnChoreCompleted);
             if (smsRoutine != null) StopCoroutine(smsRoutine);
-            smsRoutine = null;
             if (playingReturn != null) playingReturn.Stop();
-            playingReturn = null;
+            smsRoutine = null; playingReturn = null;
         }
 
         private void OnBeatChanged(StoryBeat beat) => ApplyBeat(beat, false);
@@ -71,7 +70,8 @@ namespace Jam.Office3D.Director
             {
                 smsRoutine = StartCoroutine(RequestSmsAfterDelay());
             }
-            if (beat >= StoryBeat.A1_Coworker && elevatorDoors != null) elevatorDoors.Open(instant);
+            if (elevatorDoors != null && beat >= StoryBeat.A1_Coworker && beat <= StoryBeat.A1_Chores) elevatorDoors.Open(instant);
+            else if (elevatorDoors != null && beat > StoryBeat.A1_Chores) elevatorDoors.Close(instant);
             if (beat > StoryBeat.A1_Chores)
             {
                 foreach (ChoreInteractable chore in chores) if (chore != null && !chore.IsDone) chore.MarkDone(0f);
@@ -124,9 +124,16 @@ namespace Jam.Office3D.Director
             }
             else if (beat == StoryBeat.A1_Chores && IsChoreConversation(id) && AllChoresDone())
             {
-                timeline.AdvanceTo(StoryBeat.A2_C1_Ready);
-                dialogueRequested.Raise(Cassette1Appears);
+                if (act1Exit != null) act1Exit.Begin(EnterAct2);
+                else EnterAct2();
             }
+        }
+
+        private void EnterAct2()
+        {
+            if (timeline.CurrentBeat != StoryBeat.A1_Chores) return;
+            timeline.AdvanceTo(StoryBeat.A2_C1_Ready);
+            dialogueRequested.Raise(Cassette1Appears);
         }
 
         private bool IsChoreConversation(string id)
@@ -135,10 +142,6 @@ namespace Jam.Office3D.Director
             return false;
         }
 
-        private bool AllChoresDone()
-        {
-            foreach (ChoreInteractable chore in chores) if (chore != null && !chore.IsDone) return false;
-            return true;
-        }
+        private bool AllChoresDone() => System.Array.TrueForAll(chores, chore => chore == null || chore.IsDone);
     }
 }

@@ -54,6 +54,7 @@
      - **Çalan ofis telefonuna bakma** → İç ses (`a1_chore_phone`).
   3. **Hayalet Teması (Korku):** Görevler sırasında floresan lamba anlık titrer, arkadan hafif adım sesleri gelir ve koridorun ucunda soluk/yarı saydam bir siluet 1 saniyeliğine görünüp kaybolur. Karakter ürker.
   4. 3 görev bitince masadaki kasetçaların yanında **1. Kaset** belirir (`a1_cassette1_appears`). Oyuncu `[E]` ile kaseti takar.
+  5. **(v2, S-07)** Kasetten önce: oyuncu eve gitmek ister, ofis kapısını dener → asansör çarparak kapanır, ışıklar söner, kapının yanında **3 kırmızı kilit lambası** yanar. Her kaset bir lambayı yeşile çevirir. Ayrıntı: `docs/STORY_REVISION.md` §A.
 
 ---
 
@@ -107,6 +108,8 @@
 ---
 
 ## 4. Perde 3: Yüzleşme, Birleşme ve İstifa (Final)
+
+> **v2:** 3D Final Chapter önerisi (patron yüzleşmesi, akan saat, sokakta kavuşma) `docs/STORY_REVISION.md` §B'de. Pazar 12:00 kararına kadar aşağıdaki plan geçerli.
 
 ### Sahne 7 — Kapıdaki Yüzleşme (3D Oynanış)
 - **StoryBeat:** `A3_Confrontation` → `A3_Ending`

@@ -1,4 +1,4 @@
-# ARCHITECTURE.md — Teknik Mimari (v1.4, 18 Aralık)
+# ARCHITECTURE.md — Teknik Mimari (v1.5, 19 Aralık)
 
 > Bu belge **sözleşmedir**: imzalar, sorumluluklar ve veri şemaları. Gövde (implementation) yoktur.
 > `Core` imzaları değişmeden önce Sarp'ın onayı gerekir. Versiyon notu en alttadır.
@@ -620,3 +620,4 @@ Son SMS ("Mesai bitti. İstifa ettim...") **MP4'ün içindedir**, JSON'da yer al
 | v1.2 | 17.12 | K3 sahipliği Sarp'a (`Cassette_3`, `Scripts/Cassettes2D/C3/`). Yeni kanallar `EVT_RewindEnergyChanged`, `EVT_OsdTextRequested`. TimeAbilityBase imzası genişledi (Core değil). BallThrower 2 top. `Jam/Setup` menüleri. Kaset tasarımı → `docs/CASSETTE_DESIGN.md`. |
 | v1.3 | 18.12 | Harici varlık kuralı (CLAUDE.md §8): CC0 > CC-BY, Asset Store yasak, `CREDITS.md` zorunlu. `ThirdParty/<PaketAdı>/` lisans dosyasıyla. `Data/Credits/credits_roll.txt` jenerik metni (B-07 `CreditsRoll` okur). Yeni kanal `EVT_CreditsRequested` (final video → menü → jenerik). Office_3D graybox `Jam > Setup > 9`. |
 | v1.4 | 18.12 | K3 genişledi (4 oda, ~8–10 dk): kazma + 4 gizli fosil (HUD çubuğu) + safari teması (ağaç/çalı/kaya/diken) + Antik'te silahlı/Yıkık'ta kemik muhafızlar. Yeni kanal `EVT_FossilCollected` (IntEventSO, mevcut tipten asset: Core değişikliği yok). Tasarım `docs/CASSETTE_DESIGN.md` §5, iş emri `docs/work-orders/S-05c.md`. |
+| v1.5 | 19.12 | S-07 açılış kilitlenmesi: `Act1Exit`, `ExitDoorInteractable`, `LockPanel`, `LockdownEffect`, `LockUnlockEffect`; `ElevatorDoors.Close`; `OfficeDirector.act1Exit` (boşsa eski akış). Beat eklenmedi. 3D final önerisi ve Core talebi (`A3_Boss/Descent/Street`) `docs/STORY_REVISION.md` §B — onay bekliyor. |

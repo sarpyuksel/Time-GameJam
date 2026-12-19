@@ -5,7 +5,9 @@
         "Jam.Core",
         "Unity.InputSystem",
         "Unity.Cinemachine",
-        "DOTween.Modules"
+        "DOTween.Modules",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

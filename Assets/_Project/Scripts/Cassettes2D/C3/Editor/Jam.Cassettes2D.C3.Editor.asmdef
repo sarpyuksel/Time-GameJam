@@ -1,0 +1,20 @@
+{
+    "name": "Jam.Cassettes2D.C3.Editor",
+    "rootNamespace": "Jam.Cassettes2D.C3.Editor",
+    "references": [
+        "Jam.Core",
+        "Jam.Cassettes2D",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

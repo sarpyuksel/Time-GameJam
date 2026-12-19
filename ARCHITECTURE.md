@@ -1,4 +1,4 @@
-# ARCHITECTURE.md — Teknik Mimari (v1.3, 18 Aralık)
+# ARCHITECTURE.md — Teknik Mimari (v1.4, 18 Aralık)
 
 > Bu belge **sözleşmedir**: imzalar, sorumluluklar ve veri şemaları. Gövde (implementation) yoktur.
 > `Core` imzaları değişmeden önce Sarp'ın onayı gerekir. Versiyon notu en alttadır.
@@ -197,7 +197,8 @@ namespace Jam.Core.Events
 | `EVT_TimeWarp` | FloatEventSO | TimeAbility'ler, OfficeDirector | AudioManager, post-FX | Hedef pitch (1 = normal) |
 | `EVT_TimeFreezeToggled` | BoolEventSO | TimeFreezeAbility | Freezable | Kaset 1 |
 | `EVT_RewindToggled` | BoolEventSO | TimeRewindAbility | Rewindable | Kaset 2 (`true` = geri sarılıyor) |
-| `EVT_EraChanged` | BoolEventSO | EraShiftAbility | EraVariant | Kaset 3 (`true` = Antik) |
+| `EVT_EraChanged` | BoolEventSO | EraShiftAbility | EraVariant, DiggableWall | Kaset 3 (`true` = Antik) |
+| `EVT_FossilCollected` *(v1.4)* | IntEventSO | FossilTracker | FossilGate, FossilBarHud | Kaset 3: bulunan fosilin indeksi (0..3) |
 | `EVT_PlaySfx` | AudioCueEventSO | herkes (2D/UI sesleri) | AudioManager | Konumsuz SFX |
 | `EVT_PlayMusic` | AudioCueEventSO | SceneFlow, OfficeDirector | AudioManager | `null` = müziği kıs |
 | `EVT_RewindEnergyChanged` *(v1.2)* | FloatEventSO | RewindEnergy (K2) | RewindEnergyHud | Terebentin oranı 0..1 |
@@ -443,6 +444,8 @@ namespace Jam.Cassettes2D
 | `CassetteGoal` | Ödül alınınca: input kilitlenir → 2D hayalet onay animasyonu → EVT_CassetteCompleted |
 | `BasketHoop` + `ShotClock` (K1) | Şut saati 00:24'ten sayar; basket → saat `00:01`'de donar → `CassetteGoal.Activate()` |
 | `EraShiftAbility` / `EraVariant` (K3, **Sarp**) | `Scripts/Cassettes2D/C3/`, S-05. Oynanış: `docs/CASSETTE_DESIGN.md` §5 |
+| `PickaxeTool` / `DiggableWall` / `FossilPickup` / `FossilTracker` / `FossilGate` (K3, **Sarp**, v1.4) | Kazma, çağa göre dayanıklı kazılabilir duvar (Antik 3 / Yıkık 1 vuruş), gizli fosil (4 adet, hepsi sunak kapısını açar), `FossilBarHud` köşe çubuğu (gölge → fosil). Zaman mekaniği değildir; K3'ün ek mekaniği. |
+| `FossilGuardian` / `GuardianBolt` / `C3PlayerHitReceiver` (K3, **Sarp**, v1.4) | Antik'te ok atan muhafız (havuz mermisi), Yıkık'ta aynı yerde zararsız kemik yığını. Çağ değişince uçan ok yok olur. |
 
 > **Kaset oynanış tasarımı (v1.2):** Her kaset 3 oda (Öğret → Kombine → Zirve). Ayrıntı ve ölçüler `docs/CASSETTE_DESIGN.md`, iş emirleri `docs/work-orders/`.
 
@@ -616,3 +619,4 @@ Son SMS ("Mesai bitti. İstifa ettim...") **MP4'ün içindedir**, JSON'da yer al
 | v1.1 | 17.12 | Core-00 yazıldı (`core-v1`). UI canvas'ları 1920×1080 keskin (§10). `OfficeSceneRoot` ofis seslerini mute eder (§6.1). `AudioCueSO.PickPitch()` eklendi. `ConversationTypes` sabitleri eklendi. Her `ScriptableObject`/`MonoBehaviour` sınıfı kendi dosyasında (Unity kuralı). |
 | v1.2 | 17.12 | K3 sahipliği Sarp'a (`Cassette_3`, `Scripts/Cassettes2D/C3/`). Yeni kanallar `EVT_RewindEnergyChanged`, `EVT_OsdTextRequested`. TimeAbilityBase imzası genişledi (Core değil). BallThrower 2 top. `Jam/Setup` menüleri. Kaset tasarımı → `docs/CASSETTE_DESIGN.md`. |
 | v1.3 | 18.12 | Harici varlık kuralı (CLAUDE.md §8): CC0 > CC-BY, Asset Store yasak, `CREDITS.md` zorunlu. `ThirdParty/<PaketAdı>/` lisans dosyasıyla. `Data/Credits/credits_roll.txt` jenerik metni (B-07 `CreditsRoll` okur). Yeni kanal `EVT_CreditsRequested` (final video → menü → jenerik). Office_3D graybox `Jam > Setup > 9`. |
+| v1.4 | 18.12 | K3 genişledi (4 oda, ~8–10 dk): kazma + 4 gizli fosil (HUD çubuğu) + safari teması (ağaç/çalı/kaya/diken) + Antik'te silahlı/Yıkık'ta kemik muhafızlar. Yeni kanal `EVT_FossilCollected` (IntEventSO, mevcut tipten asset: Core değişikliği yok). Tasarım `docs/CASSETTE_DESIGN.md` §5, iş emri `docs/work-orders/S-05c.md`. |

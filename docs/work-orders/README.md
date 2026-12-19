@@ -12,6 +12,9 @@ Akış: dal aç → iş emri → Inspector kurulumu → test → commit/push →
 | B-05 | Bilge | Ct akşam | K1 rakipler + pota + şut saati + sahne | B-04 | [B-05.md](B-05.md) |
 | B-06 | Bilge | Pz sabah | K2 geri sarma + boya dünyası | B-04 | [B-06.md](B-06.md) |
 | B-07 | Bilge | Pz akşam | Ana menü + Pause + ses ayarı + jenerik | B-03 | [B-07.md](B-07.md) |
+| S-05a | Sarp (Antigravity) | Cu–Ct | K3 çekirdek: çağ sistemi + blok/plaka + oda iskeleti (B-04'ten bağımsız) | — | [S-05.md](S-05.md) |
+| S-05c | Sarp (Antigravity) | Ct | K3 genişletme v2: kazma + 4 gizli fosil + fosil çubuğu + muhafızlar + safari haritası (4 oda) | S-05a | [S-05c.md](S-05c.md) |
+| S-05b | Sarp (Antigravity) | Ct–Pz | K3 entegrasyon: gerçek oyuncu, Room/Checkpoint/Respawner, CassetteGoal, kasetten çıkış | **B-04 + B-01 merge** | [S-05b.md](S-05b.md) |
 
 Sarp'ın işleri (S-00…S-06) bu oturumda Claude Code ile yürütülür; plan: [../TESLIM_PLANI.md](../TESLIM_PLANI.md).
 **K3 (Arkeoloji) Sarp'ındır (S-05)**; Bilge'nin B-04 ortak API'sine (TimeAbilityBase, Room, PlayerRespawner, CassetteGoal) dayanır.

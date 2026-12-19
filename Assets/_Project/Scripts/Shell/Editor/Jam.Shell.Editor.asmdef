@@ -1,0 +1,22 @@
+{
+    "name": "Jam.Shell.Editor",
+    "rootNamespace": "Jam.Shell.Setup",
+    "references": [
+        "Jam.Core",
+        "Jam.Shell",
+        "Unity.InputSystem",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

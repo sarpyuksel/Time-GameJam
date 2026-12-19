@@ -16,19 +16,27 @@ namespace Jam.Cassettes2D.Setup
     internal static class SetupSandboxBilge
     {
         private const string ScenePath = K1SetupUtil.Root + "/Scenes/Sandbox/Sandbox_Bilge.unity";
+        private const string CassetteScenePath = K1SetupUtil.Root + "/Scenes/Cassette_1.unity";
         private const string RootName = "K1_Test";
         private const float Foot = 0.77f; // düşman merkezi = zemin üstü + bu
 
         [MenuItem(K1SetupUtil.Menu + "Test Sahnesini Kur (Sandbox_Bilge)", priority = 1)]
-        public static void Run()
+        public static void Run() => Build(ScenePath);
+
+        /// <summary>Aynı bölümü oyunun asıl sahnesine kurar: ofisten kaset takılınca yüklenen sahne budur (B-05 §8).</summary>
+        [MenuItem(K1SetupUtil.Menu + "Oyun Sahnesine Kur (Cassette_1)", priority = 2)]
+        public static void RunCassetteScene() => Build(CassetteScenePath);
+
+        private static void Build(string scenePath)
         {
+            if (EditorApplication.isPlayingOrWillChangePlaymode) { K1SetupUtil.Error("Önce Play'den çık."); return; }
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
 
             SetupControls2D.Run();
 
             // Asset'ler sahne AÇILDIKTAN SONRA yüklenir: OpenScene kullanılmayan asset'leri bellekten atar,
             // önceden tutulan referanslar boşa düşer (ilk sürümde Ball Prefab bu yüzden boş kaldı).
-            Scene scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            Scene scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
             Player2DConfigSO config = SetupK1Assets.EnsureConfig();
             Ball ball = SetupK1Assets.EnsureBall();
             if (config == null || ball == null) { K1SetupUtil.Error("Player2DConfig ya da PF_Ball yüklenemedi; kurulum durdu."); return; }
@@ -99,7 +107,7 @@ namespace Jam.Cassettes2D.Setup
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
             Selection.activeGameObject = player.gameObject;
-            K1SetupUtil.Log("Sandbox_Bilge hazır. Play: A/D yürü, W/↑ zıpla, Space ya da sol tık BASILI TUT → nişan (fare), BIRAK → at, Q dondur / çöz.");
+            K1SetupUtil.Log($"{scene.name} hazır. Play: A/D yürü, W/↑ zıpla, Space ya da sol tık BASILI TUT → nişan (fare), BIRAK → at, Q dondur / çöz.");
         }
 
         private static Room BuildRoom(Transform root, string roomName, float minX, float maxX, float top, string title,

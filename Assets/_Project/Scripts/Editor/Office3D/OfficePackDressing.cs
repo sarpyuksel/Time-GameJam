@@ -38,13 +38,16 @@ namespace Jam.Editor.Office3D
             {
                 Transform props = root.transform.Find("Props");
                 int swapped = 0;
+                var cleared = new HashSet<string>();
                 foreach (L.Item item in L.Swaps)
                 {
                     Transform holder = props != null ? props.Find(item.Name) : null;
                     if (holder == null) { JamSetupUtil.Error($"Props/{item.Name} yok, atlandı."); continue; }
                     Transform visual = holder.Find(OfficeDressingBuilder.VisualName);
                     if (visual == null) visual = OfficeDressingBuilder.Group(holder, OfficeDressingBuilder.VisualName);
-                    for (int i = visual.childCount - 1; i >= 0; i--) Object.DestroyImmediate(visual.GetChild(i).gameObject);
+                    // Aynı tutucuya birden çok parça gidebilir (Papers): Visual'ı sadece ilkinde temizle.
+                    if (cleared.Add(item.Name))
+                        for (int i = visual.childCount - 1; i >= 0; i--) Object.DestroyImmediate(visual.GetChild(i).gameObject);
                     GameObject placed = Place(visual, item, meshes, materials);
                     if (placed == null) continue;
                     if (item.Collider || holder.GetComponent<BoxCollider>() != null) FitCollider(holder, placed);
@@ -64,13 +67,17 @@ namespace Jam.Editor.Office3D
                 }
                 if (props != null) foreach (string name in L.GlowingMonitors) AddScreenGlow(props.Find($"{name}/{OfficeDressingBuilder.VisualName}"));
 
+                int panels = OfficePackCubicles.Dress(root.transform, meshes, materials);
+                OfficePackCubicles.RestorePapers(props);
+
                 PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
-                JamSetupUtil.Log($"Ofis paketi yerleşti: {swapped} model değişti, {added} parça eklendi → {PrefabPath}");
+                JamSetupUtil.Log($"Ofis paketi yerleşti: {swapped} model değişti, {added} parça + {panels} bölme eklendi → {PrefabPath}");
             }
             finally
             {
                 PrefabUtility.UnloadPrefabContents(root);
             }
+            OfficePackCubicles.RewireChores();
         }
 
         /// <summary>FBX'teki her mesh parçası: ad → (yerel dönüş + ölçek taşıyan) Transform.</summary>
@@ -82,7 +89,7 @@ namespace Jam.Editor.Office3D
         }
 
         /// <summary>Kök (konum + yaw + ölçek) → altında FBX'teki dönüş/ölçekle mesh. Kök pivotu = modelin alt-orta noktası.</summary>
-        private static GameObject Place(Transform parent, L.Item item, Dictionary<string, Transform> meshes, Material[] atlases)
+        internal static GameObject Place(Transform parent, L.Item item, Dictionary<string, Transform> meshes, Material[] atlases)
         {
             if (!meshes.TryGetValue(item.Mesh, out Transform source))
             {

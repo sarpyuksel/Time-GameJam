@@ -42,6 +42,9 @@ namespace Jam.Editor.Office3D
             new View("6_koridor", new Vector3(0f, 1.6f, -2.6f), new Vector3(0f, 1.4f, -10f)),
             new View("7_masa3_4", new Vector3(1.2f, 1.5f, 2.2f), new Vector3(3.2f, 0.8f, 2.5f)),
             new View("8_raf", new Vector3(-2.6f, 1.4f, 3.6f), new Vector3(-2.6f, 0.75f, 5.9f), 60f),
+            new View("9_kapi", new Vector3(2.2f, 1.5f, 2.9f), new Vector3(5f, 1.1f, 3f), 65f),
+            new View("10_pencere", new Vector3(-1.8f, 1.5f, 1.3f), new Vector3(-5f, 1.1f, 1.3f), 75f),
+            new View("11_telefon", new Vector3(-3f, 1.3f, -0.4f), new Vector3(-3f, 0.8f, 0.6f), 60f),
         };
 
         [MenuItem("Jam/Ofis/Ofis Görüntüleri (Temp)", priority = 2)]

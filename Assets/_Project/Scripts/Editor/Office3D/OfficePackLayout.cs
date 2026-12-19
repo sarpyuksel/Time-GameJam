@@ -62,6 +62,12 @@ namespace Jam.Editor.Office3D
             new Item("Bookcase", "SM_Rack_Type_1_001",  V(-2.6f, 0f, 5.8f),    FaceMinusZ, default, true),
             new Item("Box1",     "SM_ArchiveBox_001",   V(-4.5f, 0f, -1.45f),  FacePlusX + 10f, default, true),
             new Item("Box2",     "SM_ArchiveBox_001",   V(-4.45f, 0.23f, -1.4f), FacePlusX - 15f),
+            new Item("CoatRack", "SM_Valet_001",        V(4.5f, 0f, -1.5f),    FaceMinusX, default, true),
+            // Papers (mühürleme) Sarp'ın beyaz kâğıt yığını olarak kalır: paketteki siyah top kâğıt okunmuyor.
+            // Görevli nesneler: tutucu ve etkileşim kutusu yerinde kalır, sadece görünüş değişir (solma bağlantısı yeniden kurulur).
+            new Item("Phone",    "SM_Landline_Phone",   V(-3f, Top, 0.5f),      FaceMinusZ),
+            // Kapı modeli pivotu ortada (y) ve menteşe kenarında (z): 2.1 m × 1.06 m kapı boşluğuna (z 2.47..3.53) oturtulur.
+            new Item("OfficeDoor", "SM_Door_Type_1_001", V(4.99f, 1.05f, 3.53f), FaceMinusX, V(1f, 1.066f, 0.95f)),
         };
 
         /// <summary>ENV_Office/PackDressing altına eklenen yeni parçalar.</summary>
@@ -78,7 +84,7 @@ namespace Jam.Editor.Office3D
             new Item("Keyboard2",       "SM_Keyboard_001",        V(-3.4f, Top, 0.28f),  FaceMinusZ + 10f, KeyboardScale),
             new Item("Binder2",         "SM_Binder_001",          V(-2.35f, Top, 0.78f), FaceMinusZ),
             new Item("Stapler2",        "SM_Stapler_001",         V(-2.55f, Top, 0.3f),  FaceMinusZ + 25f),
-            new Item("Calendar2",       "SM_Tent_Calendar_001",   V(-3.65f, Top, 0.25f), FaceMinusZ - 20f),
+            new Item("Calendar2",       "SM_Tent_Calendar_001",   V(-2.8f, Top, 0.75f),  FaceMinusZ - 15f),
             new Item("PcCase2",         "SM_Computer_Case_001",   V(-2.45f, 0f, 0.7f),   FaceMinusZ, default, true),
             // Masa 3
             new Item("Keyboard3",       "SM_Keyboard_001",        V(3f, Top, 0.28f),     FaceMinusZ, KeyboardScale),
@@ -103,6 +109,12 @@ namespace Jam.Editor.Office3D
             new Item("ShelfBox2",       "SM_ArchiveBox_001",      V(-1.775f, Shelf0, ShelfZ), FaceMinusZ),
             new Item("ShelfBox3",       "SM_ArchiveBox_001",      V(-3.425f, Shelf2, ShelfZ),  FaceMinusZ),
             new Item("ShelfPaper",      "SM_Paper_Pack_001",      V(-2.32f, Shelf1, ShelfZ),  FaceMinusZ),
+            // Mühürleme görevinin yanına mühür + ıstampa
+            new Item("InkPad",          "SM_Ink_Pad_001",         V(-0.68f, Top, 2.3f),  FaceMinusZ + 6f),
+            new Item("Stamp",           "SM_Stamp_001",           V(-0.68f, Top, 2.47f), FaceMinusZ),
+            // Pencere pervazı (sol duvar, pencere altı y = 0.9)
+            new Item("Windowsill1",     "SM_Windowsill_Type_1_001", V(-5f, 0.9f, 0.34f), FacePlusX),
+            new Item("Windowsill2",     "SM_Windowsill_Type_1_001", V(-5f, 0.9f, 2.46f), FacePlusX),
             // Sağ duvar: beyaz tahta, klima, su sebili, ışık anahtarı (kapının yanında)
             new Item("Whiteboard",      "SM_Whiteboard_001",      V(4.99f, 1.0f, 0f),    FaceMinusX),
             new Item("AirCon",          "SM_Air_Con_001",         V(4.87f, 2.45f, 0f),   FaceMinusX),
@@ -124,6 +136,11 @@ namespace Jam.Editor.Office3D
             new Item("Vent_Corridor",   "SM_Ventilation_001",     V(0f, 2.78f, -7.25f),  FaceMinusX),
             new Item("CCTV_Corridor",   "SM_CCTV_Camera_001",     V(1.12f, 2.5f, -9.6f), FaceMinusZ),
         };
+
+        /// <summary>Cubicle bölmeleri: kutu duvarların görünüşü kapanır (collider kalır), yerine paket bölmesi.</summary>
+        public const string PartitionMesh = "SM_Office_Partition_001";
+        public const float PartitionHeight = 1.5f, PartitionLength = 2f, CubicleHeight = 1.3f;
+        public static readonly string[] CubicleBoxes = { "Back", "BackTrim", "SideL", "SideR", "SideTrimL", "SideTrimR" };
 
         /// <summary>CRT ekranlarına eklenen hafif parlayan yüz (karanlık ofiste ekran ışığı). CRT yerel uzayı: ön -X.</summary>
         public static readonly string[] GlowingMonitors = { "Monitor", "Monitor2", "Monitor3", "Monitor4" };

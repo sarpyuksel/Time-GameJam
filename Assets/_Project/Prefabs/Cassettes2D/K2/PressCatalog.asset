@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61bc70a42b6854d428e64cd45c7d358c, type: 3}
+  m_Name: PressCatalog
+  m_EditorClassIdentifier: Jam.Cassettes2D::Jam.Cassettes2D.PressCatalogSO
+  inks:
+  - displayName: "K\u0131rm\u0131z\u0131"
+    color: {r: 0.84313726, g: 0.21960784, b: 0.23137255, a: 1}
+  - displayName: Turuncu
+    color: {r: 0.9372549, g: 0.49019608, b: 0.16470589, a: 1}
+  - displayName: "Alt\u0131n"
+    color: {r: 0.8862745, g: 0.7058824, b: 0.22745098, a: 1}
+  - displayName: Yaprak
+    color: {r: 0.18431373, g: 0.6156863, b: 0.38431373, a: 1}
+  - displayName: Kobalt
+    color: {r: 0.18431373, g: 0.43529412, b: 0.8784314, a: 1}
+  - displayName: Mor
+    color: {r: 0.48235294, g: 0.28627452, b: 0.7882353, a: 1}
+  - displayName: Kara
+    color: {r: 0.13725491, g: 0.14901961, b: 0.18039216, a: 1}
+  stencils:
+  - displayName: Daire
+    sprite: {fileID: 21300000, guid: 0736b1a90e5817f4580a9ff3425c87bb, type: 3}
+  - displayName: Halka
+    sprite: {fileID: 21300000, guid: 9bceadf60d31b1a418df2939c581a4f9, type: 3}
+  - displayName: Kare
+    sprite: {fileID: 21300000, guid: 3cf4aa6f1f37f6041ae4a56ea18fc22f, type: 3}
+  - displayName: Karo
+    sprite: {fileID: 21300000, guid: 256fcad956a9d9a4ba6916573a774b9e, type: 3}
+  - displayName: "Y\u0131ld\u0131z"
+    sprite: {fileID: 21300000, guid: 0cc66966238fa4042986539ebf4e8b58, type: 3}
+  - displayName: "\xDC\xE7gen"
+    sprite: {fileID: 21300000, guid: ce1af7555d24377469e7574ab6e5568c, type: 3}
+  - displayName: "Art\u0131"
+    sprite: {fileID: 21300000, guid: 8aa290287e099b74099f01037e752d9a, type: 3}
+  - displayName: "\u015Eerit"
+    sprite: {fileID: 21300000, guid: d976211f3230da94394cb31e4099976d, type: 3}
+  rounds:
+  - title: Kolay
+    subtitle: "\xDC\xE7 katman. Resmi 5 saniyede ezberle!"
+    inkCount: 7
+    stencilCount: 5
+    orderSeconds: 25
+    memorySeconds: 5
+    passCount: 2
+    ghostEveryOrder: 0
+    orders:
+    - displayName: "\u0130lk Resim"
+      layers:
+      - stencil: 0
+        ink: 3
+      - stencil: 1
+        ink: 0
+      - stencil: 4
+        ink: 2
+    - displayName: "Alt\u0131n Y\u0131ld\u0131z"
+      layers:
+      - stencil: 2
+        ink: 5
+      - stencil: 0
+        ink: 1
+      - stencil: 4
+        ink: 2
+  - title: Orta
+    subtitle: "D\xF6rt katman. Yeni kal\u0131p: \xDC\xE7gen."
+    inkCount: 7
+    stencilCount: 6
+    orderSeconds: 28
+    memorySeconds: 5
+    passCount: 2
+    ghostEveryOrder: 0
+    orders:
+    - displayName: "Gece Y\u0131ld\u0131z\u0131"
+      layers:
+      - stencil: 0
+        ink: 4
+      - stencil: 1
+        ink: 2
+      - stencil: 4
+        ink: 0
+      - stencil: 0
+        ink: 6
+    - displayName: "Katl\u0131 Yaprak"
+      layers:
+      - stencil: 2
+        ink: 3
+      - stencil: 5
+        ink: 1
+      - stencil: 3
+        ink: 5
+      - stencil: 1
+        ink: 2
+  - title: Zor
+    subtitle: "Be\u015F katman. T\xFCm kal\u0131plar."
+    inkCount: 7
+    stencilCount: 8
+    orderSeconds: 32
+    memorySeconds: 5
+    passCount: 1
+    ghostEveryOrder: 0
+    orders:
+    - displayName: "\xC7i\xE7ek Portresi"
+      layers:
+      - stencil: 0
+        ink: 4
+      - stencil: 4
+        ink: 0
+      - stencil: 1
+        ink: 2
+      - stencil: 0
+        ink: 1
+      - stencil: 4
+        ink: 2
+  layerScales:
+  - 0.96
+  - 0.74
+  - 0.56
+  - 0.4
+  - 0.26

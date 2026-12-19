@@ -6,7 +6,7 @@ using U = Jam.Shell.Setup.ShellSetupUtil;
 namespace Jam.Shell.Setup
 {
     /// <summary>
-    /// B-03 kabul testleri (yalnız Play'de): kasete giriş/dönüş, zaman bükülmesi, OSD, art arda iki geçiş.
+    /// B-03/B-07 kabul testleri (yalnız Play'de): kasete giriş/dönüş, final → jenerik, zaman bükülmesi, OSD, art arda iki geçiş.
     /// Ofisteki kaset objesi ya da kasetin sonu yerine olayları elle tetikler.
     /// </summary>
     internal static class TestFlowMenu
@@ -25,6 +25,12 @@ namespace Jam.Shell.Setup
         {
             Raise("EVT_CassetteEnterRequested");
             Raise("EVT_CassetteEnterRequested");
+        }
+
+        [MenuItem(Menu + "Akış: Oyun bitti (final → menü → jenerik)", priority = 103)]
+        private static void Finish()
+        {
+            if (SetupTestUi.InPlayMode()) U.Evt<GameEventSO>("EVT_GameFinished")?.Raise();
         }
 
         [MenuItem(Menu + "Ses: Zaman yavaşla (0.6)", priority = 120)]

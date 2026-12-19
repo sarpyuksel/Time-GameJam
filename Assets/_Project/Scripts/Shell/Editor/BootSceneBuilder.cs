@@ -15,7 +15,7 @@ namespace Jam.Shell.Setup
 {
     /// <summary>
     /// _Boot sahnesini kurar (B-03): GameBootstrap, SceneFlowController, AudioManager, tek EventSystem ve
-    /// UIRoot (PF_DialogueUI 100, PF_OsdUI 100, PF_VhsTransition 200). Sahne bizim; her çalıştırmada sıfırdan kurulur.
+    /// UIRoot (PF_DialogueUI 100, PF_OsdUI 100, PF_VhsTransition 200, PF_PauseMenu 300). Sahne bizim; her çalıştırmada sıfırdan kurulur.
     /// Bitince açık olan sahneye geri döner.
     /// </summary>
     internal static class BootSceneBuilder
@@ -38,7 +38,7 @@ namespace Jam.Shell.Setup
         /// <summary>Prefab'ları ve _Boot sahnesini kurar. Çağıran, açık sahnelerin kaydedildiğinden emin olmalı.</summary>
         public static bool Build()
         {
-            if (!DialogueUiBuilder.Build() || !VhsUiBuilder.Build()) return false;
+            if (!DialogueUiBuilder.Build() || !VhsUiBuilder.Build() || !PauseUiBuilder.Build()) return false;
 
             Scene scene = EditorSceneManager.OpenScene(BootPath, OpenSceneMode.Single);
             foreach (GameObject old in scene.GetRootGameObjects()) Object.DestroyImmediate(old);
@@ -51,6 +51,7 @@ namespace Jam.Shell.Setup
             Instantiate(DialogueUiBuilder.PrefabPath, ui);
             Instantiate(VhsUiBuilder.OsdPath, ui);
             var vhs = Instantiate(VhsUiBuilder.VhsPath, ui).GetComponent<VhsTransition>();
+            Instantiate(PauseUiBuilder.PrefabPath, ui);
 
             var bootstrap = new GameObject("GameBootstrap").AddComponent<GameBootstrap>();
             var flow = new GameObject("SceneFlow").AddComponent<SceneFlowController>();
@@ -81,6 +82,8 @@ namespace Jam.Shell.Setup
             U.Set(audio, "timeWarp", U.Evt<FloatEventSO>("EVT_TimeWarp"));
             U.Set(audio, "dialogueRequested", U.Evt<StringEventSO>("EVT_DialogueRequested"));
             U.Set(audio, "dialogueFinished", U.Evt<StringEventSO>("EVT_DialogueFinished"));
+            U.Set(audio, "musicVolume", MenuKit.EnsureFloatEvent(MenuKit.MusicVolumeEvent));
+            U.Set(audio, "sfxVolume", MenuKit.EnsureFloatEvent(MenuKit.SfxVolumeEvent));
             if (mixer == null) U.Log("Audio/Mixers altında mikser yok: AudioManager sesleri doğrudan ayarlayacak (pitch, kısma çalışır).");
 
             var eventSystem = new GameObject("EventSystem");

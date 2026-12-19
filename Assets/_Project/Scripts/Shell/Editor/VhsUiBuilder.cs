@@ -22,15 +22,14 @@ namespace Jam.Shell.Setup
         {
             TMP_FontAsset hud = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(U.Fonts + "/FNT_VT323 SDF.asset");
             if (hud == null) { U.Error("FNT_VT323 yok: önce Diyalog UI Prefab'ını Kur çalışmalı."); return false; }
-            Save(BuildVhs(hud), VhsPath);
-            Save(BuildOsd(hud), OsdPath);
+            MenuKit.SavePrefab(BuildVhs(hud), VhsPath);
+            MenuKit.SavePrefab(BuildOsd(hud), OsdPath);
             return true;
         }
 
         private static GameObject BuildVhs(TMP_FontAsset font)
         {
-            GameObject root = Canvas("PF_VhsTransition", 200);
-            root.AddComponent<GraphicRaycaster>(); // geçişte tıklamaları yutsun (blocksRaycasts ile)
+            GameObject root = MenuKit.Canvas("PF_VhsTransition", 200, true); // geçişte tıklamaları yutsun (blocksRaycasts ile)
             var group = root.AddComponent<CanvasGroup>();
             group.alpha = 0f;
             group.blocksRaycasts = false;
@@ -66,7 +65,7 @@ namespace Jam.Shell.Setup
 
         private static GameObject BuildOsd(TMP_FontAsset font)
         {
-            GameObject root = Canvas("PF_OsdUI", 100);
+            GameObject root = MenuKit.Canvas("PF_OsdUI", 100, false);
             RectTransform box = Rect(root.transform, "Osd", new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, 1), new Vector2(70, -50), new Vector2(900, 80));
             var group = box.gameObject.AddComponent<CanvasGroup>();
             group.alpha = 0f;
@@ -78,26 +77,6 @@ namespace Jam.Shell.Setup
             U.Set(view, "label", label);
             U.Set(view, "group", group);
             return root;
-        }
-
-        private static GameObject Canvas(string name, int sortOrder)
-        {
-            var root = new GameObject(name, typeof(RectTransform));
-            root.layer = LayerMask.NameToLayer("UI");
-            var canvas = root.AddComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = sortOrder;
-            var scaler = root.AddComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920, 1080);
-            scaler.matchWidthOrHeight = 0.5f;
-            return root;
-        }
-
-        private static void Save(GameObject root, string path)
-        {
-            try { PrefabUtility.SaveAsPrefabAsset(root, path); }
-            finally { Object.DestroyImmediate(root); }
         }
     }
 }

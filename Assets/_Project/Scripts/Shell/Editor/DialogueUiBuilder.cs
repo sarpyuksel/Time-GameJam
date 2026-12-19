@@ -63,6 +63,7 @@ namespace Jam.Shell.Setup
                 U.Set(service, "dialogueRequested", U.Evt<StringEventSO>("EVT_DialogueRequested"));
                 U.Set(service, "dialogueFinished", U.Evt<StringEventSO>("EVT_DialogueFinished"));
                 U.Set(service, "inputLock", U.Load<InputLockSO>(U.InputLockPath));
+                U.Set(service, "beatChanged", U.Evt<StoryBeatEventSO>("EVT_BeatChanged"));
                 U.Set(service, "playSfx", U.Evt<AudioCueEventSO>("EVT_PlaySfx"));
                 U.SetArray(service, "views", dialogue, sms);
 

@@ -1,0 +1,25 @@
+# Blender 5.2.3 LTS MTL File: 'Office_Asset_Pack.blend'
+# www.blender.org
+
+newmtl M_Office_2
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd C:/Users/Admin/Documents/Blender/1/Office_Asset_Pack/Textures_2k/T_Office_2_Basecolor_2k.png
+map_Ns C:/Users/Admin/Documents/Blender/1/Office_Asset_Pack/Textures_2k/T_Office_2_Roughness_2k.png
+map_refl C:/Users/Admin/Documents/Blender/1/Office_Asset_Pack/Textures_2k/T_Office_2_Metallic_2k.png
+map_Bump -bm 1.000000 C:/Users/Admin/Documents/Blender/1/Office_Asset_Pack/Textures_2k/T_Office_2_Normal_2k.png
+
+newmtl M_Ofiice_1
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd C:/Users/Admin/Documents/Blender/1/Office_Asset_Pack/Textures_2k/T_Office_1_Basecolor_2k.png
+map_Ns C:/Users/Admin/Documents/Blender/1/Office_Asset_Pack/Textures_2k/T_Office_1_Roughness_2k.png
+map_Bump -bm 1.000000 C:/Users/Admin/Documents/Blender/1/Office_Asset_Pack/Textures_2k/T_Office_1_Normal_2k.png

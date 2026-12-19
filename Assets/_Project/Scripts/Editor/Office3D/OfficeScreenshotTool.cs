@@ -38,8 +38,19 @@ namespace Jam.Editor.Office3D
         {
             new Shot("office_1_elevator.png", StoryBeat.A1_Coworker, new Vector3(0f, 0.05f, -7.8f), 180f, 2f),
             new Shot("office_2_corridor.png", StoryBeat.A1_Coworker, new Vector3(0f, 0.05f, -9.6f), 0f, 2f),
+            new Shot("office_2b_corridor_ghost.png", StoryBeat.A1_Coworker, new Vector3(0f, 0.05f, -11f), 0f, 3f),
             new Shot("office_3_desk_cold.png", StoryBeat.A1_Chores, new Vector3(-0.6f, 0.05f, 0.9f), 20f, 18f),
             new Shot("office_4_desk_warm.png", StoryBeat.A2_C3_Return, new Vector3(-0.6f, 0.05f, 0.9f), 20f, 18f),
+            new Shot("office_5_window_city.png", StoryBeat.A1_Chores, new Vector3(-6.4f, 0.05f, 3.1f), -90f, 8f),
+            new Shot("office_6_room_wide.png", StoryBeat.A1_Chores, new Vector3(7f, 0.05f, -1.5f), -45f, 10f),
+            new Shot("office_7_room_back.png", StoryBeat.A1_Chores, new Vector3(-7f, 0.05f, 9.2f), 135f, 10f),
+            new Shot("office_8_cassette1_sill.png", StoryBeat.A2_C1_Ready, new Vector3(-6.9f, 0.05f, 2.35f), -90f, 30f),
+            new Shot("office_9_cassette2_table.png", StoryBeat.A2_C2_Ready, new Vector3(4.6f, 0.05f, 7.1f), 45f, 38f),
+            new Shot("office_10_cassette3_box.png", StoryBeat.A2_C3_Ready, new Vector3(-6.6f, 0.05f, -0.6f), -135f, 42f),
+            new Shot("office_11_elevator_inside.png", StoryBeat.A1_Elevator, new Vector3(0f, 0.05f, -11.7f), 0f, -6f),
+            new Shot("office_12_pillar_clock.png", StoryBeat.A1_Chores, new Vector3(1.6f, 0.05f, 2.4f), -12f, -3f),
+            new Shot("office_13_vending.png", StoryBeat.A1_Chores, new Vector3(-5.2f, 0.05f, 8.7f), -90f, 5f),
+            new Shot("office_14_door_ghost.png", StoryBeat.A3_Confrontation, new Vector3(5f, 0.05f, 2.2f), 70f, 3f),
         };
 
         private static int index;

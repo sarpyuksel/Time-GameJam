@@ -18,7 +18,7 @@ namespace Jam.Editor.Office3D
 
         private const string AmbientCG = "Assets/ThirdParty/AmbientCG_OfficeTextures/";
         private const string PolyHaven = "Assets/ThirdParty/PolyHaven_OfficeTextures/";
-        private const int MaxTextureSize = 128;
+        private const int MaxTextureSize = 2048; // gerçekçi görünüm: kaynak boyutu korunur (eskiden 128, PS1)
 
         internal readonly struct Spec
         {
@@ -87,14 +87,15 @@ namespace Jam.Editor.Office3D
         {
             if (AssetImporter.GetAtPath(path) is TextureImporter importer)
             {
-                bool dirty = importer.filterMode != FilterMode.Point || importer.mipmapEnabled
+                bool dirty = importer.filterMode != FilterMode.Trilinear || !importer.mipmapEnabled
                              || importer.maxTextureSize != MaxTextureSize
                              || importer.textureCompression != TextureImporterCompression.Uncompressed
                              || importer.wrapMode != TextureWrapMode.Repeat;
                 if (dirty)
                 {
-                    importer.filterMode = FilterMode.Point;
-                    importer.mipmapEnabled = false;
+                    importer.filterMode = FilterMode.Trilinear;
+                    importer.anisoLevel = 4;
+                    importer.mipmapEnabled = true;
                     importer.maxTextureSize = MaxTextureSize;
                     importer.textureCompression = TextureImporterCompression.Uncompressed;
                     importer.wrapMode = TextureWrapMode.Repeat;

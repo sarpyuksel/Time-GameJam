@@ -34,11 +34,11 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _ColorLevels: 32
+    - _ColorLevels: 256
     - _Cull: 2
-    - _DitherStrength: 0.6
+    - _DitherStrength: 0
     - _FogAmount: 1
-    - _SnapStrength: 1
+    - _SnapStrength: 0
     - _Unlit: 0
     - _WorldTiling: 0.5
     - _WorldUV: 1

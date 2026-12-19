@@ -16,7 +16,7 @@ namespace Jam.Editor.Office3D
     {
         public const string Folder = "Assets/ThirdParty/Oxygen_OfficePack";
         private const string ModelPath = Folder + "/Office_Asset_Pack.fbx";
-        private const int AtlasSize = 512;
+        private const int AtlasSize = 2048;
         private static readonly Quaternion FrontFix = Quaternion.Euler(0f, 90f, 0f); // yerel -X → +Z
 
         private static Dictionary<string, Part> cache;
@@ -35,12 +35,13 @@ namespace Jam.Editor.Office3D
             Material m = L.Ensure(key, new L.Spec(null, Color.white));
             string tex = $"{Folder}/T_Office_{index}_Basecolor_2k.png";
             if (AssetImporter.GetAtPath(tex) is TextureImporter imp &&
-                (imp.maxTextureSize != AtlasSize || imp.filterMode != FilterMode.Point || imp.mipmapEnabled))
+                (imp.maxTextureSize != AtlasSize || imp.filterMode != FilterMode.Trilinear || !imp.mipmapEnabled))
             {
                 imp.maxTextureSize = AtlasSize;
-                imp.filterMode = FilterMode.Point;
-                imp.mipmapEnabled = false;
-                imp.textureCompression = TextureImporterCompression.Uncompressed;
+                imp.filterMode = FilterMode.Trilinear;
+                imp.anisoLevel = 4;
+                imp.mipmapEnabled = true;
+                imp.textureCompression = TextureImporterCompression.CompressedHQ;
                 imp.SaveAndReimport();
             }
             m.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(tex));

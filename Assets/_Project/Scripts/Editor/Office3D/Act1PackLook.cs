@@ -22,19 +22,48 @@ namespace Jam.Editor.Office3D
             ("ElevatorPanel", new Color(0.8f, 0.8f, 0.78f)),
             ("Partition", new Color(0.55f, 0.57f, 0.6f)),
         };
-        private static readonly Color RoomAmbient = new Color(0.36f, 0.37f, 0.4f);
-        private static readonly Color ElevatorAmbient = new Color(0.2f, 0.17f, 0.14f);
+        private static readonly Color RoomAmbient = new Color(0.25f, 0.26f, 0.28f);
+        private static readonly Color ElevatorAmbient = new Color(0.15f, 0.13f, 0.11f);
         private static readonly Color ElevatorLight = new Color(1f, 0.82f, 0.6f);
-        private const float ElevatorIntensity = 2.2f;
+        private const float ElevatorIntensity = 1.7f;
         private static readonly Color Fog = new Color(0.07f, 0.075f, 0.08f);
 
         public static void Retint()
         {
             Grade();
+            Smooth();
             foreach (var (key, tint) in Tints)
             {
                 Material m = OfficeMaterials.Get(key);
                 m.SetColor("_BaseColor", tint);
+                EditorUtility.SetDirty(m);
+            }
+        }
+
+        // Oyun ekranı 480×270 yerine 1920×1080 çizilir (iri piksel görünümü kalkar). RetroScreen Inspector'dan geri alınabilir.
+        private static void Sharpen(Transform sceneRoot)
+        {
+            var scene = sceneRoot.gameObject.scene;
+            foreach (GameObject root in scene.GetRootGameObjects())
+            foreach (RetroScreen screen in root.GetComponentsInChildren<RetroScreen>(true))
+            {
+                var so = new SerializedObject(screen);
+                so.FindProperty("preset").enumValueIndex = (int)RetroResolution.Custom;
+                so.FindProperty("resolution").vector2IntValue = new Vector2Int(1920, 1080);
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
+        }
+
+        // PS1 titreme/renk basamağı/desen kapatılır: tüm Jam/PS1_Lit malzemeleri yumuşak, gerçekçi çizilir.
+        private static void Smooth()
+        {
+            foreach (string guid in AssetDatabase.FindAssets("t:Material", new[] { "Assets/_Project" }))
+            {
+                var m = AssetDatabase.LoadAssetAtPath<Material>(AssetDatabase.GUIDToAssetPath(guid));
+                if (m == null || m.shader == null || m.shader.name != "Jam/PS1_Lit") continue;
+                m.SetFloat("_SnapStrength", 0f);
+                m.SetFloat("_DitherStrength", 0f);
+                m.SetFloat("_ColorLevels", 256f);
                 EditorUtility.SetDirty(m);
             }
         }
@@ -48,18 +77,20 @@ namespace Jam.Editor.Office3D
             {
                 color.colorFilter.Override(new Color(0.96f, 0.99f, 1f));
                 color.saturation.Override(-12f);
-                color.postExposure.Override(0.35f);
+                color.postExposure.Override(0f);
             }
             if (profile.TryGet(out LiftGammaGain lgg))
             {
                 lgg.lift.Override(new Vector4(0.99f, 1f, 1.01f, 0f));
                 lgg.gain.Override(new Vector4(1f, 1.01f, 1.02f, 0.05f));
             }
+            if (profile.TryGet(out FilmGrain grain)) grain.intensity.Override(0.08f);
             EditorUtility.SetDirty(profile);
         }
 
         public static void Scene(Transform sceneRoot, Transform officeRoot)
         {
+            Sharpen(sceneRoot);
             Light elevator = officeRoot.Find("Lights/GB_Light_Elevator")?.GetComponent<Light>();
             if (elevator != null)
             {

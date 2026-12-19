@@ -7,7 +7,9 @@ namespace Jam.Shell
     /// <summary>Diyalog/SMS görünümlerinin ortak "ilerle" tuşu yardımcıları (UI/Advance: Space, E, sol tık).</summary>
     internal static class AdvanceInput
     {
-        public static bool Pressed(InputActionReference action) => action != null && action.action.WasPressedThisFrame();
+        /// <summary>Pause açıkken (timeScale 0) basışlar diyaloğu ilerletmez.</summary>
+        public static bool Pressed(InputActionReference action) =>
+            action != null && Time.timeScale > 0f && action.action.WasPressedThisFrame();
 
         /// <summary>
         /// Tuşa basılana (ya da autoAfter &gt; 0 ise o kadar saniye geçene) kadar bekler.

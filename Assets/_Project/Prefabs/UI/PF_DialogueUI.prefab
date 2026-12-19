@@ -2418,6 +2418,7 @@ MonoBehaviour:
   dialogueRequested: {fileID: 11400000, guid: 8d81a7423bca4ed4ca785e94c069d55e, type: 2}
   dialogueFinished: {fileID: 11400000, guid: 0cc6bd7a7b2f93844be95a5c05d09757, type: 2}
   inputLock: {fileID: 11400000, guid: a8abee1c44bdfa64c82d35c3468a4867, type: 2}
+  beatChanged: {fileID: 11400000, guid: 30e55487c78575f41987b5723f4c194d, type: 2}
   views:
   - {fileID: 6253600222563443685}
   - {fileID: 3881753585938788857}

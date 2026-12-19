@@ -11,6 +11,7 @@ namespace Jam.Shell
     /// Diyalog/SMS yöneticisi (B-02). EVT_DialogueRequested(id) gelince konuşmayı türüne uygun görünüme verir,
     /// oynarken input'u kilitler, bitince EVT_DialogueFinished(id) yayınlar. Oynarken gelen istekler sıraya girer.
     /// Bilinmeyen id ya da uygun görünüm yok → LogError ve anında Finished (akış kilitlenmesin).
+    /// Hikâye sıfırlanınca (beat None: ana menüye dönüş) yarım konuşma ve sıra iptal edilir, her biri için Finished yayınlanır.
     /// </summary>
     public sealed class DialogueService : MonoBehaviour
     {
@@ -18,6 +19,7 @@ namespace Jam.Shell
         [SerializeField] private StringEventSO dialogueRequested;
         [SerializeField] private StringEventSO dialogueFinished;
         [SerializeField] private InputLockSO inputLock;
+        [SerializeField] private StoryBeatEventSO beatChanged;
         [Tooltip("IConversationView uygulayan bileşenler (DialogueView, SmsView).")]
         [SerializeField] private MonoBehaviour[] views;
         [Tooltip("Opsiyonel: her konuşma açılırken çalan ses.")]
@@ -30,6 +32,7 @@ namespace Jam.Shell
         private Coroutine running;
         private IConversationView currentView;
         private bool isPlaying;
+        private string currentId;
 
         public bool IsPlaying => isPlaying;
 
@@ -53,18 +56,35 @@ namespace Jam.Shell
         private void OnEnable()
         {
             if (dialogueRequested != null) dialogueRequested.Raised += OnRequested;
+            if (beatChanged != null) beatChanged.Raised += OnBeatChanged;
         }
 
         private void OnDisable()
         {
             if (dialogueRequested != null) dialogueRequested.Raised -= OnRequested;
+            if (beatChanged != null) beatChanged.Raised -= OnBeatChanged;
+            Abort(false);
+        }
+
+        private void OnBeatChanged(StoryBeat beat)
+        {
+            if (beat == StoryBeat.None) Abort(true);
+        }
+
+        /// <summary>Oynayan konuşmayı durdurur, sırayı boşaltır. notify: her iptal edilen id için Finished (müzik kısma sayacı vb.).</summary>
+        private void Abort(bool notify)
+        {
             if (running != null) StopCoroutine(running);
             currentView?.HideImmediate();
             if (isPlaying && inputLock != null) inputLock.Release(this);
+            string aborted = isPlaying ? currentId : null;
             running = null;
             currentView = null;
+            currentId = null;
             isPlaying = false;
-            queue.Clear();
+            if (!notify) { queue.Clear(); return; }
+            if (aborted != null) Finish(aborted);
+            while (queue.Count > 0) Finish(queue.Dequeue());
         }
 
         private void OnRequested(string id)
@@ -95,6 +115,7 @@ namespace Jam.Shell
 
             isPlaying = true; // coroutine ilk karede bitse bile durum doğru kalsın diye önce
             currentView = view;
+            currentId = id;
             if (inputLock != null) inputLock.Acquire(this);
             if (openSfx != null && playSfx != null) playSfx.Raise(openSfx);
             running = StartCoroutine(Run(id, conversation, view));
@@ -107,6 +128,7 @@ namespace Jam.Shell
             if (inputLock != null) inputLock.Release(this);
             running = null;
             currentView = null;
+            currentId = null;
             isPlaying = false;
             Finish(id);
             PlayNextFromQueue();

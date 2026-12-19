@@ -49,6 +49,7 @@
 | marble_01 (doku, asansör önü mermer) | Rob Tuytel / Poly Haven | https://polyhaven.com/a/marble_01 | CC0 1.0 | `Assets/ThirdParty/PolyHaven_OfficeTextures/T_Marble01.png` (lisans: `LICENSE.txt`) | 2026-12-18 |
 | Office Props Pack (3D, OBJ) | crazyshroomz (Sketchfab) | https://sketchfab.com/3d-models/office-props-pack-260ff7a37a674505903708a0dc513e7e | CC BY 4.0 (atıf zorunlu) | `Assets/ThirdParty/Sketchfab_OfficePropsPack/` — `Office_3D` ofis eşyaları ve dekor (lisans: `LICENSE.txt`) | 2026-12-18 |
 | Man in Suit (Low Poly) (3D, FBX) | ikillchris (Sketchfab) | https://sketchfab.com/3d-models/man-in-suit-low-poly-789d9f3519a346cf88b19a28e65ed76a | CC BY 4.0 (atıf zorunlu) | `Assets/ThirdParty/Sketchfab_ManInSuit/` — `Office_3D` FPS oyuncu gövde modeli (lisans: `LICENSE.txt`) | 2026-12-18 |
+| Big Oak Tree FREE (3D, ağaç) | ALP8310 / Objective Environment (Unity Asset Store) | https://assetstore.unity.com/packages/3d/vegetation/trees/big-oak-tree-free-273449 | Unity Asset Store Standart EULA (ücretsiz). **Kural istisnası, Sarp onayı bekliyor; repoya girmez, herkes kendi hesabından içe aktarır.** | `Assets/ALP_Assets/Big Oak Tree FREE/` — `Cassette_4` bahçe çevresindeki meşe ormanı (URP kopya malzemeleri `Prefabs/Cassettes2D/C4/Generated`) | 2026-12-19 |
 
 ## Yapay Zekâ Araçları
 

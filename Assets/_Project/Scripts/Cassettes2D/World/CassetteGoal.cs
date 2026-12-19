@@ -23,6 +23,14 @@ namespace Jam.Cassettes2D
         [SerializeField] private bool startActive = true;
         [SerializeField] private float popDuration = 0.35f;
         [SerializeField] private AudioCueSO collectSfx;
+        [Tooltip("Opsiyonel: ödül alınınca çalan kutlama sesi (alkış, düdük).")]
+        [SerializeField] private AudioCueSO celebrationSfx;
+        [Tooltip("Opsiyonel: ödül alınınca patlayan konfeti (Play On Awake kapalı).")]
+        [SerializeField] private ParticleSystem[] celebration;
+        [Tooltip("Opsiyonel: kaset sonu ekranı (hayaletin sözleri + İlerle). Kapanınca kaset biter.")]
+        [SerializeField] private CassetteEndScreen endScreen;
+        [Tooltip("Hayalet belirip başını salladıktan kaç sn sonra kaset sonu ekranı açılır.")]
+        [SerializeField] private float endScreenDelay = 1.2f;
         [SerializeField] private AudioCueEventSO playSfx;
 
         private bool active;
@@ -86,13 +94,28 @@ namespace Jam.Cassettes2D
             if (rewardVisual != null)
                 rewardVisual.transform.DOPunchScale(Vector3.one * 0.4f, popDuration, 6, 0.6f).SetLink(rewardVisual);
             if (collectSfx != null && playSfx != null) playSfx.Raise(collectSfx);
+            Celebrate();
 
-            if (ghost != null) yield return ghost.PlayApproval().WaitForCompletion();
-            else yield return new WaitForSeconds(popDuration);
+            Tween approval = ghost != null ? ghost.PlayApproval() : null;
+            if (endScreen != null)
+            {
+                yield return new WaitForSeconds(endScreenDelay); // hayalet belirip başını sallasın, sonra konuşsun
+                yield return endScreen.Show(cassette);
+            }
+            if (approval != null && approval.IsActive()) yield return approval.WaitForCompletion();
+            else if (approval == null && endScreen == null) yield return new WaitForSeconds(popDuration);
 
             if (inputLock != null) inputLock.Release(this);
             collectRoutine = null;
             if (cassetteCompleted != null) cassetteCompleted.Raise(cassette);
+        }
+
+        private void Celebrate()
+        {
+            if (celebrationSfx != null && playSfx != null) playSfx.Raise(celebrationSfx);
+            if (celebration == null) return;
+            for (int i = 0; i < celebration.Length; i++)
+                if (celebration[i] != null) celebration[i].Play(true);
         }
     }
 }

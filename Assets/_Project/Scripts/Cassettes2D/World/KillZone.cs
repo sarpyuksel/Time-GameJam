@@ -23,7 +23,7 @@ namespace Jam.Cassettes2D
             }
 
             Rigidbody2D rb = other.attachedRigidbody;
-            if (rb != null && rb.TryGetComponent(out Ball ball) && !ball.IsFrozen) ball.Despawn();
+            if (rb != null && rb.TryGetComponent(out Ball ball) && !ball.IsFrozen && !ball.IsReturning) ball.Despawn();
         }
     }
 }

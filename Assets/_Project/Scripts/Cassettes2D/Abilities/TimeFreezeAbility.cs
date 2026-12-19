@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using DG.Tweening;
 using Jam.Core.Data;
 using Jam.Core.Events;
@@ -14,6 +15,8 @@ namespace Jam.Cassettes2D
     {
         [SerializeField] private BallThrower thrower;
         [SerializeField] private BoolEventSO timeFreezeToggled;
+        [Tooltip("Açık: çözülen toplar oyuncuya geri uçar. Kapalı: kaldıkları hızla yollarına devam eder.")]
+        [SerializeField] private bool recallOnUnfreeze = true;
         [SerializeField] private float warpPitch = 0.85f;
         [SerializeField] private float unfreezeWarpPitch = 1.1f;
         [Tooltip("Pitch kaymasının sürdüğü süre (sn), sonra normale döner.")]
@@ -41,7 +44,7 @@ namespace Jam.Cassettes2D
             if (thrower == null || timeFreezeToggled == null) return;
 
             Ball last = thrower.LastThrown;
-            if (last != null && !last.Freezable.IsFrozen)
+            if (last != null && !last.IsFrozen && !last.IsReturning)
             {
                 last.Freezable.Freeze();
                 timeFreezeToggled.Raise(true);
@@ -50,7 +53,13 @@ namespace Jam.Cassettes2D
             }
             else if (AnyFrozen())
             {
-                timeFreezeToggled.Raise(false); // Freezable'lar dinler ve kaldıkları hızla devam eder
+                var frozen = new List<Ball>();
+                foreach (Ball b in thrower.Balls)
+                    if (b != null && b.IsFrozen) frozen.Add(b);
+
+                timeFreezeToggled.Raise(false); // Freezable'lar dinler ve çözülür
+                if (recallOnUnfreeze)
+                    foreach (Ball b in frozen) thrower.Recall(b); // çözülen top oyuncuya geri uçar
                 PlayFeedback(unfreezeWarpPitch, unfreezeSfx);
                 IsActive = false;
             }

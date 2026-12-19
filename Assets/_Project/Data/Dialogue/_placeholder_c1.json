@@ -1,0 +1,19 @@
+{
+  "_note": "PLACEHOLDER — Kaset 1 sonu hayalet repliği. Bilge metni verince [PLACEHOLDER] satırları değişecek. Faruk act2.json'u yazınca bu konuşma oraya taşınır ve bu dosya silinir; silmeden önce Bilge'ye sor.",
+  "version": 1,
+  "speakers": [
+    { "id": "ghost", "displayName": "???", "color": "#B3D9FF" }
+  ],
+  "conversations": [
+    {
+      "id": "c1_ghost_end",
+      "type": "dialogue",
+      "contact": "",
+      "clock": "",
+      "lines": [
+        { "speaker": "ghost", "text": "[PLACEHOLDER] Hayaletin ilk repliği buraya gelecek.", "delay": 0.0 },
+        { "speaker": "ghost", "text": "[PLACEHOLDER] İkinci replik (gerekirse).", "delay": 0.0 }
+      ]
+    }
+  ]
+}

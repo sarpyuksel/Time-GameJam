@@ -20,9 +20,13 @@ namespace Jam.Cassettes2D
         [SerializeField] private float glowPeriod = 0.35f;
         [Tooltip("Donunca geçilecek layer (Ground2D = 7).")]
         [SerializeField] private int frozenLayer = 7;
+        [Tooltip("Yalnız donukken açık olan collider'lar (K1: topun üstünde düz, geniş basamak). Layer'ları Ground2D olmalı.")]
+        [SerializeField] private Collider2D[] frozenOnlyColliders;
         [Tooltip("Opsiyonel: donukken döngüde çalan saat tik sesi. AudioSource bu objede olmalı.")]
         [SerializeField] private AudioSource tickSource;
         [SerializeField] private AudioCueSO tickSfx;
+        [Tooltip("Opsiyonel: donunca/çözülünce patlayan efekt (buz kıvılcımı + halka).")]
+        [SerializeField] private FxBurst freezeFx;
 
         private Rigidbody2D body;
         private int originalLayer;
@@ -40,6 +44,7 @@ namespace Jam.Cassettes2D
             if (visual != null) originalColor = visual.color;
             if (timeFreezeToggled == null) Debug.LogError($"{name}: EVT_TimeFreezeToggled atanmamış", this);
             if (visual == null) Debug.LogError($"{name}: visual SpriteRenderer atanmamış", this);
+            SetFrozenOnlyColliders(false);
         }
 
         private void OnEnable()
@@ -64,6 +69,7 @@ namespace Jam.Cassettes2D
             body.angularVelocity = 0f;
             body.bodyType = RigidbodyType2D.Kinematic;
             gameObject.layer = frozenLayer;
+            SetFrozenOnlyColliders(true);
             IsFrozen = true;
 
             if (visual != null)
@@ -73,6 +79,7 @@ namespace Jam.Cassettes2D
                 glowTween = visual.DOColor(frozenGlow, glowPeriod).SetLoops(-1, LoopType.Yoyo).SetLink(gameObject);
             }
             PlayTick(true);
+            if (freezeFx != null) freezeFx.Play(transform.position);
         }
 
         public void Unfreeze()
@@ -81,6 +88,7 @@ namespace Jam.Cassettes2D
 
             body.bodyType = RigidbodyType2D.Dynamic;
             gameObject.layer = originalLayer;
+            SetFrozenOnlyColliders(false);
             body.linearVelocity = savedVelocity;
             body.angularVelocity = savedAngularVelocity;
             IsFrozen = false;
@@ -88,6 +96,14 @@ namespace Jam.Cassettes2D
             glowTween?.Kill();
             if (visual != null) visual.color = originalColor;
             PlayTick(false);
+            if (freezeFx != null) freezeFx.Play(transform.position);
+        }
+
+        private void SetFrozenOnlyColliders(bool on)
+        {
+            if (frozenOnlyColliders == null) return;
+            for (int i = 0; i < frozenOnlyColliders.Length; i++)
+                if (frozenOnlyColliders[i] != null) frozenOnlyColliders[i].enabled = on;
         }
 
         private void OnFreezeToggled(bool frozen)

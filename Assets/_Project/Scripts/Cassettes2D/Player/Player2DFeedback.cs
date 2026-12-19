@@ -17,6 +17,10 @@ namespace Jam.Cassettes2D
         [SerializeField] private Vector3 landSquash = new Vector3(1.25f, 0.8f, 1f);
         [SerializeField] private float stretchDuration = 0.08f;
         [SerializeField] private float recoverDuration = 0.14f;
+        [Tooltip("Opsiyonel: zıplarken ve inerken ayaklardan çıkan toz (sahnede paylaşılan FX_Dust).")]
+        [SerializeField] private FxBurst dust;
+        [Tooltip("Ayakların merkeze göre konumu (kapsül 1.5 boy → -0.75).")]
+        [SerializeField] private float feetOffset = -0.75f;
 
         private void Awake()
         {
@@ -48,9 +52,14 @@ namespace Jam.Cassettes2D
                 spriteRenderer.flipX = controller.Facing < 0;
         }
 
-        private void OnJumped() => Squash(jumpStretch);
+        private void OnJumped() { Squash(jumpStretch); Dust(); }
 
-        private void OnLanded() => Squash(landSquash);
+        private void OnLanded() { Squash(landSquash); Dust(); }
+
+        private void Dust()
+        {
+            if (dust != null && controller != null) dust.Play(controller.transform.position + Vector3.up * feetOffset);
+        }
 
         private void Squash(Vector3 peak)
         {

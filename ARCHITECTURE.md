@@ -200,6 +200,8 @@ namespace Jam.Core.Events
 | `EVT_EraChanged` | BoolEventSO | EraShiftAbility | EraVariant, DiggableWall | Kaset 3 (`true` = Antik) |
 | `EVT_FossilCollected` *(v1.4)* | IntEventSO | FossilTracker | FossilGate, FossilBarHud | Kaset 3: bulunan fosilin indeksi (0..3) |
 | `EVT_PlaySfx` | AudioCueEventSO | herkes (2D/UI sesleri) | AudioManager | Konumsuz SFX |
+| `EVT_MusicVolumeChanged` *(v1.6)* | FloatEventSO | AudioSettingsPanel (B-07) | AudioManager | Müzik ses düzeyi, doğrusal 0..1. Mikser yokken AudioSource.volume'a, mikser gelince `MusicVolume` parametresine uygulanır |
+| `EVT_SfxVolumeChanged` *(v1.6)* | FloatEventSO | AudioSettingsPanel (B-07) | AudioManager | SFX ses düzeyi, doğrusal 0..1 (aynı kural, `SfxVolume`) |
 | `EVT_PlayMusic` | AudioCueEventSO | SceneFlow, OfficeDirector | AudioManager | `null` = müziği kıs |
 | `EVT_RewindEnergyChanged` *(v1.2)* | FloatEventSO | RewindEnergy (K2) | RewindEnergyHud | Terebentin oranı 0..1 |
 | `EVT_OsdTextRequested` *(v1.2)* | StringEventSO | Room, PlayerRespawner (kasetler) | OsdView | VHS köşe yazısı (oda adı, "◀◀ REW"); metin Inspector'dan |
@@ -621,3 +623,4 @@ Son SMS ("Mesai bitti. İstifa ettim...") **MP4'ün içindedir**, JSON'da yer al
 | v1.3 | 18.12 | Harici varlık kuralı (CLAUDE.md §8): CC0 > CC-BY, Asset Store yasak, `CREDITS.md` zorunlu. `ThirdParty/<PaketAdı>/` lisans dosyasıyla. `Data/Credits/credits_roll.txt` jenerik metni (B-07 `CreditsRoll` okur). Yeni kanal `EVT_CreditsRequested` (final video → menü → jenerik). Office_3D graybox `Jam > Setup > 9`. |
 | v1.4 | 18.12 | K3 genişledi (4 oda, ~8–10 dk): kazma + 4 gizli fosil (HUD çubuğu) + safari teması (ağaç/çalı/kaya/diken) + Antik'te silahlı/Yıkık'ta kemik muhafızlar. Yeni kanal `EVT_FossilCollected` (IntEventSO, mevcut tipten asset: Core değişikliği yok). Tasarım `docs/CASSETTE_DESIGN.md` §5, iş emri `docs/work-orders/S-05c.md`. |
 | v1.5 | 19.12 | S-07 açılış kilitlenmesi: `Act1Exit`, `ExitDoorInteractable`, `LockPanel`, `LockdownEffect`, `LockUnlockEffect`; `ElevatorDoors.Close`; `OfficeDirector.act1Exit` (boşsa eski akış). Beat eklenmedi. 3D final önerisi ve Core talebi (`A3_Boss/Descent/Street`) `docs/STORY_REVISION.md` §B — onay bekliyor. |
+| v1.6 | 19.12 | B-07 (Bilge): yeni kanallar `EVT_MusicVolumeChanged`, `EVT_SfxVolumeChanged` (FloatEventSO, mevcut tipten asset: Core değişikliği yok). Projede `MainMixer` henüz yok: ses düzeyi doğrudan uygulanır. `Controls_2D_UI` ilerleme tuşuna Enter eklendi (jenerik atla + diyalog ilerletir); Pause açıkken diyalog ilerlemez. |

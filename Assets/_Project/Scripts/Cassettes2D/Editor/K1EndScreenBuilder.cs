@@ -1,4 +1,3 @@
-using Jam.Cassettes2D.Diagnostics;
 using Jam.Core.Events;
 using TMPro;
 using UnityEditor;
@@ -100,13 +99,7 @@ namespace Jam.Cassettes2D.Setup
             K1SetupUtil.SetString(screen, "conversationId", ConversationId);
             K1SetupUtil.Set(screen, "playSfx", K1SetupUtil.Evt<AudioCueEventSO>("EVT_PlaySfx"));
             K1SetupUtil.Set(goal, "endScreen", screen);
-
-            var stubGo = new GameObject("CassetteReturnStub (GEÇİCİ - B-03 gelince kapat)");
-            stubGo.transform.SetParent(root, false);
-            var stub = stubGo.AddComponent<CassetteReturnStub>();
-            K1SetupUtil.Set(stub, "cassetteCompleted", K1SetupUtil.Evt<CassetteEventSO>("EVT_CassetteCompleted"));
-            K1SetupUtil.Set(stub, "timeline", K1SetupUtil.Load<Jam.Core.State.TimelineStateSO>(K1SetupUtil.Root + "/ScriptableObjects/State/TimelineState.asset"));
-            K1SetupUtil.Set(stub, "officeActiveChanged", K1SetupUtil.Evt<BoolEventSO>("EVT_OfficeActiveChanged"));
+            // Ofise dönüş: CassetteGoal → EVT_CassetteCompleted → SceneFlowController (_Boot, B-03).
         }
 
         /// <summary>Kaset çizimi: gövde, etiket (kaset adı burada yazar), renk şeritleri, pencere ve dönen iki makara.</summary>

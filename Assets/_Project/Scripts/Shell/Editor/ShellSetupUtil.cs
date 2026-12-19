@@ -53,6 +53,7 @@ namespace Jam.Shell.Setup
         // --- SerializedObject ile private [SerializeField] alanlarını doldurma ---
         public static void Set(Object t, string field, Object value) => Edit(t, field, p => p.objectReferenceValue = value);
         public static void SetFloat(Object t, string field, float v) => Edit(t, field, p => p.floatValue = v);
+        public static void SetString(Object t, string field, string v) => Edit(t, field, p => p.stringValue = v);
 
         public static void SetArray(Object t, string field, params Object[] values) => Edit(t, field, p =>
         {

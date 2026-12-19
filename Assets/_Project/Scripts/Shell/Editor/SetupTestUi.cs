@@ -9,7 +9,7 @@ using U = Jam.Shell.Setup.ShellSetupUtil;
 namespace Jam.Shell.Setup
 {
     /// <summary>
-    /// B-02 test sahnesi: Test_UI'ı sıfırdan kurar (kamera + PF_DialogueUI). Play'deyken Jam > Shell > Test menüsü
+    /// B-02 test sahnesi: Test_UI'ı sıfırdan kurar (yalnız kamera; diyalog arayüzü _Boot'tan gelir). Play'deyken Jam > Shell > Test menüsü
     /// konuşmaları tetikler; Test_UI açıkken InputLock ve DialogueFinished olayları Console'a yazılır.
     /// </summary>
     [InitializeOnLoad]
@@ -31,7 +31,7 @@ namespace Jam.Shell.Setup
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) { U.Error("Önce Play'den çık."); return; }
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
-            if (!DialogueUiBuilder.Build()) return;
+            if (!BootSceneBuilder.Build()) return; // diyalog arayüzü artık _Boot'ta (Play'de otomatik eklenir)
 
             Scene scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
             foreach (GameObject old in scene.GetRootGameObjects()) Object.DestroyImmediate(old);
@@ -42,9 +42,6 @@ namespace Jam.Shell.Setup
             cam.backgroundColor = UiKit.Hex("#3B2519"); // masa ahşabı: UI'ın okunurluğunu koyu zeminde görmek için
             cam.orthographic = true;
             cameraGo.AddComponent<AudioListener>();
-
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(DialogueUiBuilder.PrefabPath);
-            PrefabUtility.InstantiatePrefab(prefab, scene);
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
@@ -83,7 +80,7 @@ namespace Jam.Shell.Setup
         }
 
         // Menüler hep tıklanabilir; Play dışında yalnız uyarı yazar (gri menü kafa karıştırıyordu).
-        private static bool InPlayMode()
+        internal static bool InPlayMode()
         {
             if (EditorApplication.isPlaying) return true;
             U.Error("Test menüleri yalnız Play'deyken çalışır: önce Play'e bas (Test_UI sahnesi açıkken).");

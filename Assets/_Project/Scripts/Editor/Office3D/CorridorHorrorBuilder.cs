@@ -39,7 +39,8 @@ namespace Jam.Editor.Office3D
         };
 
         private static readonly Vector3 ApparitionPosition = new Vector3(0.85f, 0f, -2.7f);
-        private const float ApparitionHeight = 1.78f;
+        private const float BodyHeight = 1.55f; // modelin kafası yok: gövde omza kadar, baş ayrıca eklenir
+        private static readonly Color GhostTint = new Color(0.62f, 0.76f, 0.92f, 0.2f);
 
         [MenuItem(JamSetupUtil.MenuRoot + "19 - Koridor Korkusu (Isik + Siluet)", priority = 119)]
         public static void Run()
@@ -157,11 +158,14 @@ namespace Jam.Editor.Office3D
             var model = (GameObject)PrefabUtility.InstantiatePrefab(suit, visual);
             model.transform.SetPositionAndRotation(ApparitionPosition, holder.transform.rotation);
             Bounds b = OfficeDressingBuilder.WorldBounds(model);
-            model.transform.localScale = Vector3.one * (b.size.y > 0.01f ? ApparitionHeight / b.size.y : 1f);
+            model.transform.localScale = Vector3.one * (b.size.y > 0.01f ? BodyHeight / b.size.y : 1f);
             b = OfficeDressingBuilder.WorldBounds(model);
             model.transform.position += ApparitionPosition - new Vector3(b.center.x, b.min.y, b.center.z);
 
             Material ghost = GhostMaterial();
+            Vector3 neck = ApparitionPosition + Vector3.up * (BodyHeight + 0.02f);
+            Part(model.transform, PrimitiveType.Cylinder, "Neck", neck + Vector3.up * 0.02f, new Vector3(0.1f, 0.05f, 0.1f));
+            Part(model.transform, PrimitiveType.Sphere, "Head", neck + Vector3.up * 0.14f, new Vector3(0.18f, 0.23f, 0.2f));
             Renderer[] renderers = model.GetComponentsInChildren<Renderer>(true);
             foreach (Renderer r in renderers)
             {
@@ -173,6 +177,7 @@ namespace Jam.Editor.Office3D
 
             var so = new SerializedObject(holder.AddComponent<CorridorApparition>());
             so.FindProperty("viewer").objectReferenceValue = player;
+            so.FindProperty("tint").colorValue = GhostTint;
             SerializedProperty list = so.FindProperty("renderers");
             list.arraySize = renderers.Length;
             for (int i = 0; i < renderers.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = renderers[i];
@@ -196,10 +201,24 @@ namespace Jam.Editor.Office3D
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
+        private static void Part(Transform parent, PrimitiveType type, string name, Vector3 worldPos, Vector3 worldSize)
+        {
+            GameObject go = GameObject.CreatePrimitive(type);
+            go.name = name;
+            Object.DestroyImmediate(go.GetComponent<Collider>());
+            go.transform.position = worldPos;
+            go.transform.localScale = worldSize;
+            go.transform.SetParent(parent, true);
+        }
+
         private static Material GhostMaterial()
         {
             var m = AssetDatabase.LoadAssetAtPath<Material>(GhostMaterialPath);
-            if (m != null) return m;
+            if (m != null)
+            {
+                m.SetColor("_BaseColor", GhostTint);
+                return m;
+            }
             m = new Material(Shader.Find("Universal Render Pipeline/Unlit")) { name = "M_CorridorApparition" };
             m.SetFloat("_Surface", 1f);
             m.SetFloat("_Blend", 0f);
@@ -211,7 +230,7 @@ namespace Jam.Editor.Office3D
             m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
             m.SetOverrideTag("RenderType", "Transparent");
             m.renderQueue = (int)RenderQueue.Transparent;
-            m.SetColor("_BaseColor", new Color(0.62f, 0.76f, 0.92f, 0.3f));
+            m.SetColor("_BaseColor", GhostTint);
             AssetDatabase.CreateAsset(m, GhostMaterialPath);
             return m;
         }

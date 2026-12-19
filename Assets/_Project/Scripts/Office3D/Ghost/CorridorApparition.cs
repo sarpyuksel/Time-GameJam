@@ -13,7 +13,7 @@ namespace Jam.Office3D.Ghost
 
         [SerializeField] private Transform viewer;
         [SerializeField] private Renderer[] renderers;
-        [SerializeField] private Color tint = new Color(0.62f, 0.76f, 0.92f, 0.3f);
+        [SerializeField] private Color tint = new Color(0.62f, 0.76f, 0.92f, 0.2f);
         [SerializeField] private float fullDistance = 7f;
         [SerializeField] private float goneDistance = 4.5f;
         [SerializeField, Range(0f, 1f)] private float shimmer = 0.35f;

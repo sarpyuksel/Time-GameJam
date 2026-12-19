@@ -51,6 +51,8 @@ namespace Jam.Editor.Office3D
             new Shot("office_12_pillar_clock.png", StoryBeat.A1_Chores, new Vector3(1.6f, 0.05f, 2.4f), -12f, -3f),
             new Shot("office_13_vending.png", StoryBeat.A1_Chores, new Vector3(-5.2f, 0.05f, 8.7f), -90f, 5f),
             new Shot("office_14_door_ghost.png", StoryBeat.A3_Confrontation, new Vector3(5f, 0.05f, 2.2f), 70f, 3f),
+            new Shot("office_15_desk_clutter.png", StoryBeat.A1_Chores, new Vector3(-3.3f, 0.05f, 3.0f), 10f, 28f),
+            new Shot("office_16_back_wall.png", StoryBeat.A1_Chores, new Vector3(1.2f, 0.05f, 8.5f), 50f, 8f),
         };
 
         private static int index;

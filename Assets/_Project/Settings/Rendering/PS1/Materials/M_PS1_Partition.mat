@@ -43,7 +43,7 @@ Material:
     - _WorldTiling: 1.5
     - _WorldUV: 1
     m_Colors:
-    - _BaseColor: {r: 0.55, g: 0.6, b: 0.66, a: 1}
+    - _BaseColor: {r: 0.55, g: 0.57, b: 0.6, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 0}
     - _SnapGrid: {r: 160, g: 90, b: 0, a: 0}
   m_BuildTextureStacks: []

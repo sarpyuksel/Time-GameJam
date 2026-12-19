@@ -18,6 +18,7 @@ Shader "Jam/PS1_Lit"
         _DitherStrength ("Dither Strength", Range(0, 1)) = 0.6
         _ColorLevels ("Color Levels", Float) = 32
         [Enum(UnityEngine.Rendering.CullMode)] _Cull ("Cull", Float) = 2
+        _FogAmount ("Fog Amount (1 = sahne sisi tam)", Range(0, 1)) = 1
     }
 
     SubShader
@@ -40,6 +41,7 @@ Shader "Jam/PS1_Lit"
             half _DitherStrength;
             half _ColorLevels;
             half _Cull;
+            half _FogAmount;
         CBUFFER_END
 
         // Klip uzayında NDC'yi _SnapGrid ızgarasına yuvarlar (PS1'in tamsayı vertex titremesi).
@@ -137,7 +139,7 @@ Shader "Jam/PS1_Lit"
                 half4 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_point_repeat, input.uv) * _BaseColor;
                 half3 emission = _EmissionColor.rgb * SAMPLE_TEXTURE2D(_EmissionMap, sampler_point_repeat, input.uv).rgb;
                 half3 color = albedo.rgb * input.lighting + emission;
-                color = MixFog(color, input.fogFactor);
+                color = lerp(color, MixFog(color, input.fogFactor), _FogAmount);
 
                 uint2 pixel = (uint2)input.positionCS.xy & 3u;
                 half threshold = (Bayer4[pixel.y * 4u + pixel.x] + 0.5h) / 16.0h - 0.5h;

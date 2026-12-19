@@ -70,8 +70,9 @@ namespace Jam.Office3D.Director
             {
                 smsRoutine = StartCoroutine(RequestSmsAfterDelay());
             }
-            if (elevatorDoors != null && beat >= StoryBeat.A1_Coworker && beat <= StoryBeat.A1_Chores) elevatorDoors.Open(instant);
-            else if (elevatorDoors != null && beat > StoryBeat.A1_Chores) elevatorDoors.Close(instant);
+            // A1_Chores'ta kapıyı CoworkerExit kapatır (Murat asansöre binince); sahne o beat'te açılırsa anında kapalı.
+            if (elevatorDoors != null && beat == StoryBeat.A1_Coworker) elevatorDoors.Open(instant);
+            else if (elevatorDoors != null && (beat > StoryBeat.A1_Chores || (beat == StoryBeat.A1_Chores && instant))) elevatorDoors.Close(instant);
             if (beat > StoryBeat.A1_Chores)
             {
                 foreach (ChoreInteractable chore in chores) if (chore != null && !chore.IsDone) chore.MarkDone(0f);

@@ -35,12 +35,18 @@ namespace Jam.Office3D.Director
             Slide(rightDoor, rightClosed + Vector3.right * openDistance, instant, openDuration, ease);
         }
 
-        public void Close(bool instant)
+        /// <summary>Hızlı "çarpma" kapanışı (closeDuration).</summary>
+        public void Close(bool instant) => Close(instant, closeDuration, Ease.InQuad);
+
+        /// <summary>Normal asansör kapanışı (openDuration, açılışla aynı yumuşaklık): Murat binince.</summary>
+        public void CloseGently() => Close(false, openDuration, ease);
+
+        private void Close(bool instant, float seconds, Ease curve)
         {
             if (!IsOpen) return;
             IsOpen = false;
-            Slide(leftDoor, leftClosed, instant, closeDuration, Ease.InQuad);
-            Slide(rightDoor, rightClosed, instant, closeDuration, Ease.InQuad);
+            Slide(leftDoor, leftClosed, instant, seconds, curve);
+            Slide(rightDoor, rightClosed, instant, seconds, curve);
         }
 
         private static void Slide(Transform door, Vector3 target, bool instant, float duration, Ease curve)

@@ -20,7 +20,7 @@ namespace Jam.Editor.Office3D
     {
         private const string ScenePath = JamSetupPaths.Scenes + "/Office_3D.unity";
         private const string BeatChangedPath = JamSetupPaths.Events + "/EVT_BeatChanged.asset";
-        private const string SuitModel = "Assets/ThirdParty/Sketchfab_ManInSuit/source/suit_character.fbx";
+        internal const string SuitModel = "Assets/ThirdParty/Sketchfab_ManInSuit/source/suit_character.fbx";
         private const string GhostMaterialPath = JamSetupPaths.Root + "/Settings/Rendering/PS1/Materials/M_CorridorApparition.mat";
 
         private static readonly float[] LampZ = { -8.5f, -6f, -3.5f };
@@ -154,26 +154,7 @@ namespace Jam.Editor.Office3D
             var holder = new GameObject("Apparition");
             holder.transform.SetParent(horror, false);
             holder.transform.SetPositionAndRotation(ApparitionPosition, Quaternion.Euler(0f, 180f, 0f));
-            Transform visual = OfficeDressingBuilder.Group(holder.transform, OfficeDressingBuilder.VisualName);
-            var model = (GameObject)PrefabUtility.InstantiatePrefab(suit, visual);
-            model.transform.SetPositionAndRotation(ApparitionPosition, holder.transform.rotation);
-            Bounds b = OfficeDressingBuilder.WorldBounds(model);
-            model.transform.localScale = Vector3.one * (b.size.y > 0.01f ? BodyHeight / b.size.y : 1f);
-            b = OfficeDressingBuilder.WorldBounds(model);
-            model.transform.position += ApparitionPosition - new Vector3(b.center.x, b.min.y, b.center.z);
-
-            Material ghost = GhostMaterial();
-            Vector3 neck = ApparitionPosition + Vector3.up * (BodyHeight + 0.02f);
-            Part(model.transform, PrimitiveType.Cylinder, "Neck", neck + Vector3.up * 0.02f, new Vector3(0.1f, 0.05f, 0.1f));
-            Part(model.transform, PrimitiveType.Sphere, "Head", neck + Vector3.up * 0.14f, new Vector3(0.18f, 0.23f, 0.2f));
-            Renderer[] renderers = model.GetComponentsInChildren<Renderer>(true);
-            foreach (Renderer r in renderers)
-            {
-                var mats = new Material[r.sharedMaterials.Length];
-                for (int i = 0; i < mats.Length; i++) mats[i] = ghost;
-                r.sharedMaterials = mats;
-                r.shadowCastingMode = ShadowCastingMode.Off;
-            }
+            Renderer[] renderers = SuitFigure(holder.transform, suit, TransparentMaterial(GhostMaterialPath, GhostTint));
 
             var so = new SerializedObject(holder.AddComponent<CorridorApparition>());
             so.FindProperty("viewer").objectReferenceValue = player;
@@ -201,6 +182,31 @@ namespace Jam.Editor.Office3D
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
+        /// <summary>Takım elbiseli insan figürü (kafasız model + boyun + baş), tüm parçalar tek malzemeyle; ayak ucu tutucuda.</summary>
+        internal static Renderer[] SuitFigure(Transform holder, GameObject suit, Material material)
+        {
+            Vector3 feet = holder.position;
+            Transform visual = OfficeDressingBuilder.Group(holder, OfficeDressingBuilder.VisualName);
+            var model = (GameObject)PrefabUtility.InstantiatePrefab(suit, visual);
+            model.transform.SetPositionAndRotation(feet, holder.rotation);
+            Bounds b = OfficeDressingBuilder.WorldBounds(model);
+            model.transform.localScale = Vector3.one * (b.size.y > 0.01f ? BodyHeight / b.size.y : 1f);
+            b = OfficeDressingBuilder.WorldBounds(model);
+            model.transform.position += feet - new Vector3(b.center.x, b.min.y, b.center.z);
+            Vector3 neck = feet + Vector3.up * (BodyHeight + 0.02f);
+            Part(model.transform, PrimitiveType.Cylinder, "Neck", neck + Vector3.up * 0.02f, new Vector3(0.1f, 0.05f, 0.1f));
+            Part(model.transform, PrimitiveType.Sphere, "Head", neck + Vector3.up * 0.14f, new Vector3(0.18f, 0.23f, 0.2f));
+            Renderer[] renderers = model.GetComponentsInChildren<Renderer>(true);
+            foreach (Renderer r in renderers)
+            {
+                var mats = new Material[r.sharedMaterials.Length];
+                for (int i = 0; i < mats.Length; i++) mats[i] = material;
+                r.sharedMaterials = mats;
+                r.shadowCastingMode = ShadowCastingMode.Off;
+            }
+            return renderers;
+        }
+
         private static void Part(Transform parent, PrimitiveType type, string name, Vector3 worldPos, Vector3 worldSize)
         {
             GameObject go = GameObject.CreatePrimitive(type);
@@ -211,15 +217,17 @@ namespace Jam.Editor.Office3D
             go.transform.SetParent(parent, true);
         }
 
-        private static Material GhostMaterial()
+        /// <summary>URP Unlit, saydam (alfa karışımlı) malzeme; varsa rengi güncellenir.</summary>
+        internal static Material TransparentMaterial(string path, Color color)
         {
-            var m = AssetDatabase.LoadAssetAtPath<Material>(GhostMaterialPath);
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (m != null)
             {
-                m.SetColor("_BaseColor", GhostTint);
+                m.SetColor("_BaseColor", color);
+                EditorUtility.SetDirty(m);
                 return m;
             }
-            m = new Material(Shader.Find("Universal Render Pipeline/Unlit")) { name = "M_CorridorApparition" };
+            m = new Material(Shader.Find("Universal Render Pipeline/Unlit")) { name = System.IO.Path.GetFileNameWithoutExtension(path) };
             m.SetFloat("_Surface", 1f);
             m.SetFloat("_Blend", 0f);
             m.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
@@ -230,8 +238,8 @@ namespace Jam.Editor.Office3D
             m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
             m.SetOverrideTag("RenderType", "Transparent");
             m.renderQueue = (int)RenderQueue.Transparent;
-            m.SetColor("_BaseColor", GhostTint);
-            AssetDatabase.CreateAsset(m, GhostMaterialPath);
+            m.SetColor("_BaseColor", color);
+            AssetDatabase.CreateAsset(m, path);
             return m;
         }
     }

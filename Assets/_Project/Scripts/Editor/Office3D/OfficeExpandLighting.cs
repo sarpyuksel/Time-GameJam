@@ -51,7 +51,7 @@ namespace Jam.Editor.Office3D
             RenderSettings.ambientProbe = probe;
         }
 
-        private static void WirePreset(Transform officeRoot, Transform lights)
+        internal static void WirePreset(Transform officeRoot, Transform lights)
         {
             Transform lighting = officeRoot.Find("Lighting");
             if (lighting == null || !lighting.TryGetComponent(out BeatLightPreset preset)) return;

@@ -38,6 +38,7 @@ namespace Jam.Editor.Office3D
         {
             new Shot("office_1_elevator.png", StoryBeat.A1_Coworker, new Vector3(0f, 0.05f, -7.8f), 180f, 2f),
             new Shot("office_2_corridor.png", StoryBeat.A1_Coworker, new Vector3(0f, 0.05f, -9.6f), 0f, 2f),
+            new Shot("office_2b_corridor_ghost.png", StoryBeat.A1_Coworker, new Vector3(0f, 0.05f, -11f), 0f, 3f),
             new Shot("office_3_desk_cold.png", StoryBeat.A1_Chores, new Vector3(-0.6f, 0.05f, 0.9f), 20f, 18f),
             new Shot("office_4_desk_warm.png", StoryBeat.A2_C3_Return, new Vector3(-0.6f, 0.05f, 0.9f), 20f, 18f),
             new Shot("office_5_window_city.png", StoryBeat.A1_Chores, new Vector3(-6.4f, 0.05f, 3.1f), -90f, 8f),

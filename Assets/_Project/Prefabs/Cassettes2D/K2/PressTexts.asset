@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75d6f599869252b489d219b1a4db844c, type: 3}
+  m_Name: PressTexts
+  m_EditorClassIdentifier: Jam.Cassettes2D::Jam.Cassettes2D.PressTextsSO
+  <SetupKicker>k__BackingField: HAZIRLIK
+  <SetupText>k__BackingField: "Bir m\xFCrekkep ve bir kal\u0131p se\xE7"
+  <PickInkKicker>k__BackingField: "M\xDCREKKEP SE\xC7"
+  <PickInkText>k__BackingField: "Kal\u0131ba \xF6nce renk laz\u0131m"
+  <PickStencilKicker>k__BackingField: "KALIP SE\xC7"
+  <PickStencilText>k__BackingField: "Bas\u0131lacak \u015Fekli se\xE7"
+  <SheetFullKicker>k__BackingField: "KA\u011EIT DOLU"
+  <ReadyKicker>k__BackingField: HAZIR
+  <DeliverText>k__BackingField: Tuvali teslim et (Enter)
+  <WrongColorKicker>k__BackingField: "YANLI\u015E RENK"
+  <WrongStencilKicker>k__BackingField: "YANLI\u015E KALIP"
+  <WrongLayerKicker>k__BackingField: "YANLI\u015E KATMAN"
+  <NeedFormat>k__BackingField: 'Gereken: {0} {1}   (-2 sn)'
+  <ClearedKicker>k__BackingField: "TEM\u0130ZLEND\u0130"
+  <ClearedText>k__BackingField: "Yeni ka\u011F\u0131t"
+  <EmptyKicker>k__BackingField: "EKS\u0130K"
+  <EmptyText>k__BackingField: "\xD6nce t\xFCm katmanlar\u0131 bas"
+  <FirstLayerKicker>k__BackingField: "\u0130LK KATMAN"
+  <LoadedKicker>k__BackingField: "Y\xDCKL\xDC"
+  <TimeUpKicker>k__BackingField: "S\xDCRE DOLDU"
+  <TimeUpText>k__BackingField: "Boya kurudu, resim ba\u015Ftan"
+  <MemoryKicker>k__BackingField: EZBERLE
+  <MemoryText>k__BackingField: Resim 5 saniye sonra kaybolacak!
+  <PairFormat>k__BackingField: '{0} {1}'
+  <CleanName>k__BackingField: KUSURSUZ
+  <PerfectName>k__BackingField: TAMAMLANDI
+  <ShortName>k__BackingField: "EKS\u0130K BASKI"
+  <LateName>k__BackingField: "S\xDCRE DOLDU"
+  <ResultDetailFormat>k__BackingField: '{0} katman  +{1}  -{2}'
+  <StreakFormat>k__BackingField: "SER\u0130 x{0}"
+  <TopBarFormat>k__BackingField: "TUR {0}/{1}  {2}   \xB7   KA\u011EIT {3}/{4}"
+  <TotalFormat>k__BackingField: PUAN {0}
+  <ProgressFormat>k__BackingField: "DO\u011ERU {0}/{1}"
+  <TaskCounterFormat>k__BackingField: "RES\u0130M {0}/{1}"
+  <MistakesFormat>k__BackingField: HATALI BASKI {0}
+  <HeaderSelectedFormat>k__BackingField: "{0}  \xB7  {1}"
+  <InksHeader>k__BackingField: "M\xDCREKKEPLER"
+  <StencilsHeader>k__BackingField: KALIPLAR
+  <RoundHeaderFormat>k__BackingField: "{0}. A\u015EAMA"
+  <RoundInfoFormat>k__BackingField: "{0} resim \xB7 her biri {2} sn \xB7 s\xFCre biterse ba\u015Ftan"
+  <RoundPassed>k__BackingField: TUR TAMAM
+  <RoundFailed>k__BackingField: "YETERS\u0130Z \u2014 TUR TEKRAR"
+  <RoundSummaryFormat>k__BackingField: "{0}/{1} do\u011Fru teslim   \xB7   {2} puan"
+  <ContinueLabel>k__BackingField: DEVAM
+  <RetryLabel>k__BackingField: TEKRAR

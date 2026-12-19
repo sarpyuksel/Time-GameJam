@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8355d0951e0effd4dbe4d04f568e80f1, type: 3}
+  m_Name: TUT_K1
+  m_EditorClassIdentifier: Jam.Cassettes2D::Jam.Cassettes2D.CassetteTutorialSO
+  header: KASET 1  -  NASIL OYNANIR
+  pages:
+  - title: Hareket
+    rows:
+    - keys:
+      - A
+      - D
+      text: "Sa\u011Fa sola y\xFCr\xFC (ok tu\u015Flar\u0131 da olur)."
+    - keys:
+      - W
+      text: "Z\u0131pla (yukar\u0131 ok da olur)."
+    - keys: []
+      text: "Odalar\u0131 ge\xE7, en sondaki potaya basket at."
+  - title: Top ve Zaman
+    rows:
+    - keys:
+      - Space
+      - "Sol t\u0131k"
+      text: "Bas\u0131l\u0131 tut: ni\u015Fan al (fareyle y\xF6n ve g\xFC\xE7). B\u0131rak: topu at."
+    - keys:
+      - Q
+      text: "Son att\u0131\u011F\u0131n topu havada dondur. Donmu\u015F topun \xFCst\xFCne bas\u0131p y\xFCkselebilirsin."
+    - keys:
+      - Q
+      text: "Donmu\u015F top varken tekrar bas: toplar\u0131 \xE7\xF6z."
+    - keys: []
+      text: "Yerdeki topun \xFCst\xFCne y\xFCr\xFCy\xFCnce geri al\u0131rs\u0131n."
+  - title: Rakipler
+    rows:
+    - keys: []
+      text: "Rakiplere de\u011Fersen odan\u0131n ba\u015F\u0131na d\xF6nersin."
+    - keys:
+      - W
+      text: "\xDCstlerine z\u0131plarsan sersemlerler, i\xE7lerinden ge\xE7ebilirsin."
+    - keys: []
+      text: "Savunmac\u0131 \xF6nden gelen topu bloklar: \xFCstten ya da arkadan at."
+    - keys: []
+      text: "Son odada 24 saniyen var: s\xFCre bitmeden basket at!"
+  nextHint: "Devam  \u25BA   Space / Enter"
+  startHint: "Ba\u015Fla  \u25BA   Space / Enter"
+  pageFormat: '{0} / {1}'

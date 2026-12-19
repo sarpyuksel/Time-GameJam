@@ -4,7 +4,7 @@
 > Bu listedeki hiçbir şey **Sarp onaylamadan indirilmez.** Onaylanınca: indir → `Assets/ThirdParty/<PaketAdı>/` (lisans dosyasıyla) → `CREDITS.md` satırı → commit.
 > Lisanslar 18.12.2026'da paketlerin kendi sayfasından doğrulandı. İndirirken sayfadaki lisans yazısına bir kez daha bak.
 
-Durum (18.12 01:40: M1, T1, F1, F2, A1, A2 onaylandı ve indirildi): ⏳ Öneri (onay bekliyor) · ✅ Onaylandı · ⬇️ İndirildi + CREDITS'te · ❌ Reddedildi
+Durum (18.12 01:40: M1, T1, F1, F2, A1, A2 onaylandı ve indirildi; 19.12: C2, C3, C5 onaylandı, indirme ertelendi): ⏳ Öneri (onay bekliyor) · ✅ Onaylandı · ⬇️ İndirildi + CREDITS'te · ❌ Reddedildi
 
 ---
 
@@ -91,6 +91,24 @@ Kenney *Pixel Platformer* serisi **18×18**, bizim ızgaraya uymaz → listeye a
 
 Floresan vızıltısı, asansör "ding", fısıltı, gece rüzgârı: **Freesound'da yalnız "Creative Commons 0" filtresiyle** ara. Her ses için tek tek URL + yazar bu tabloya eklenir ve onaya sunulur. **CC-BY** seçersen yazar adı CREDITS'e zorunlu.
 Müzik: OpenGameArt'ta CC0 filtresi. Bulunan her parça ayrı satır.
+
+---
+
+## 6. 3D cila ve final adayları (Seçenek A "Premium PS1", 19.12)
+
+Lisanslar 19.12.2026'da paketlerin kendi sayfasından doğrulandı. **Sarp onayladı ama indirme ertelendi:** önce S-05c kapanışı ve S-07 testi; C2/C3 asıl olarak S-08'de (Core onayı + SceneFlow main'e girince) gerekir.
+
+| # | Paket | Yazar | URL | Lisans | İçerik | Ne için | Durum |
+|---|---|---|---|---|---|---|---|
+| C2 | Downtown City MegaKit | Quaternius | https://quaternius.com/packs/downtowncitymegakit.html | CC0 1.0 | 315 modüler şehir parçası (bina, sokak), FBX / glTF / Blend, dokulu | S-08 sokak + lobi; ofis penceresinden görünen şehir | ✅ (indirilmedi) |
+| C3 | Universal Base Characters | Quaternius | https://quaternius.com/packs/universalbasecharacters.html | CC0 1.0 | 6 temel karakter (erkek/kadın, 3 oran), 20 saç, ~13k üçgen, Humanoid rig, FBX / OBJ / glTF / Blend, animasyonsuz | Patron, kız arkadaş, iş arkadaşı | ✅ (indirilmedi) |
+| C5 | Clarens Night 01 (HDRI) | Dimitrios Savva, Jarod Guest / Poly Haven | https://polyhaven.com/a/clarens_night_01 | CC0 1.0 | Ay ışıklı tepe, vadide kasaba ışıkları, bulut + yıldız; 1K–24K HDR/EXR | Gece gökyüzü (skybox) ve ortam ışığı | ✅ (indirilmedi) |
+
+Notlar:
+- **C2 / C3:** Ücretsiz "Standard" sürüm paketin **bir kısmıdır**; Unity URP projesi, özel shader'lar ve rig'li .blend yalnız ücretli "Source" sürümünde (Patreon/itch). **Ücretsiz Standard FBX yeter**: PS1 materyallerimizi zaten kendimiz atıyoruz. Ücretli sürüm alınacaksa karar Sarp'ın. İndirmeden önce Standard paketin hangi modelleri içerdiğine bak.
+- **C3:** Animasyon yok; Humanoid rig olduğu için Quaternius "Universal Animation Library" (ayrı paket, ayrıca lisans kontrolü) ya da basit idle yeter. Mixamo **kullanılmaz** (CC lisansı değil, §8).
+- **C5:** Sahne bir **tepe / kasaba**, şehir sokağı değil. Gökyüzü ve uzak ışıklar için uygun; "şehir içi" görünümü C2 binalarıyla verilir. 480×270/640×360'ta **1K ya da 2K** yeter (build boyutu).
+- Poly Haven: atıf zorunlu değil, ama CREDITS satırı yine yazılır (§8).
 
 ---
 

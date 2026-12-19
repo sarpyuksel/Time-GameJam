@@ -1,8 +1,15 @@
 ﻿<Solution>
+  <Project Path="Jam.Cassettes2D.csproj" />
+  <Project Path="Jam.Editor.csproj" />
+  <Project Path="Jam.Cassettes2D.Editor.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Jam.Shell.csproj" />
+  <Project Path="Jam.Office3D.csproj" />
+  <Project Path="Jam.Shell.Editor.csproj" />
   <Project Path="Jam.Core.csproj" />
   <Project Path="DOTween.Modules.csproj" />
-  <Project Path="Jam.Editor.csproj" />
-  <Project Path="Jam.Office3D.csproj" />
-  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="ALP8310_ControllerGlobal.Editor.csproj" />
+  <Project Path="Jam.Cassettes2D.C3.Editor.csproj" />
+  <Project Path="ALP8310_ControllerGlobal.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
 </Solution>

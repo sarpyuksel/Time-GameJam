@@ -25,8 +25,8 @@ namespace Jam.Editor.Office3D
         private const string SilhouetteName = "CitySilhouette";
 
         // Pencere batı duvarında (x = -5.05), dışarısı -x yönü. Şehrin en yakın kenarı buradan başlar.
-        private const float NearEdgeX = -14f;
-        private const float WindowCenterZ = 1.4f;
+        private const float NearEdgeX = -17f; // pencere (büyük oda) x = -8.05
+        private const float WindowCenterZ = 3.1f; // büyük odadaki uzun cam duvarın ortası
         // Ofis yüksek bir katta: sokak seviyesi pencerenin bu kadar altında.
         private const float StreetY = -24f;
         // Paket modeli 1/10 ölçekli içe aktarılıyor (binalar oyuncak boyu): gerçek şehir boyuna büyütülür.

@@ -1,0 +1,19 @@
+{
+  "_note": "PLACEHOLDER — Kaset 4 (Eski Ben) sonu hayalet repliği. Metin gelince [PLACEHOLDER] satırları değişecek. Faruk act3 json'unu yazınca buraya taşınır; silmeden önce sor.",
+  "version": 1,
+  "speakers": [
+    { "id": "ghost", "displayName": "???", "color": "#B3D9FF" }
+  ],
+  "conversations": [
+    {
+      "id": "c4_ghost_end",
+      "type": "dialogue",
+      "contact": "",
+      "clock": "",
+      "lines": [
+        { "speaker": "ghost", "text": "[PLACEHOLDER] Hayaletin son kasetteki repliği buraya gelecek.", "delay": 0.0 },
+        { "speaker": "ghost", "text": "[PLACEHOLDER] İkinci replik (gerekirse).", "delay": 0.0 }
+      ]
+    }
+  ]
+}

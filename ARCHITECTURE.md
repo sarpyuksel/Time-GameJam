@@ -184,7 +184,7 @@ namespace Jam.Core.Events
 
 | Asset | Tip | Yayınlayan | Dinleyen | Anlamı |
 |---|---|---|---|---|
-| `EVT_BeatChanged` | StoryBeatEventSO | **yalnız** TimelineStateSO | OfficeDirector, GhostController, BeatVisibility, AudioManager | Hikâye ilerledi |
+| `EVT_BeatChanged` | StoryBeatEventSO | **yalnız** TimelineStateSO | OfficeDirector, GhostController, BeatVisibility, AudioManager, SaveRecorder (v1.5) | Hikâye ilerledi |
 | `EVT_DialogueRequested` | StringEventSO | OfficeDirector, DialogueTrigger, Cassette scriptleri | DialogueService | `conversationId` oynat |
 | `EVT_DialogueFinished` | StringEventSO | DialogueService | OfficeDirector, (gerekirse) kaset scriptleri | `conversationId` bitti |
 | `EVT_InteractPromptChanged` | StringEventSO | PlayerInteractor | InteractPromptView | Gösterilecek metin; `""` = gizle |
@@ -203,6 +203,9 @@ namespace Jam.Core.Events
 | `EVT_PlayMusic` | AudioCueEventSO | SceneFlow, OfficeDirector | AudioManager | `null` = müziği kıs |
 | `EVT_RewindEnergyChanged` *(v1.2)* | FloatEventSO | RewindEnergy (K2) | RewindEnergyHud | Terebentin oranı 0..1 |
 | `EVT_OsdTextRequested` *(v1.2)* | StringEventSO | Room, PlayerRespawner (kasetler) | OsdView | VHS köşe yazısı (oda adı, "◀◀ REW"); metin Inspector'dan |
+| `EVT_MusicVolumeChanged` *(v1.5)* | FloatEventSO | AudioSettingsPanel | AudioManager | Müzik düzeyi 0..1 (ses paneli; asset B-07'de açılmıştı, kataloğa sonradan yazıldı) |
+| `EVT_SfxVolumeChanged` *(v1.5)* | FloatEventSO | AudioSettingsPanel | AudioManager | Efekt düzeyi 0..1 (ses paneli) |
+| `EVT_ContinueRequested` *(v1.5)* | GameEventSO | MainMenuController (Kayıt çekmecesi → Devam Et) | SceneFlowController | Kayıttan devam: ofis `SaveSlot`'taki beat'ten açılır |
 
 ### 5.3 Durum — `Core/State/`
 
@@ -620,3 +623,4 @@ Son SMS ("Mesai bitti. İstifa ettim...") **MP4'ün içindedir**, JSON'da yer al
 | v1.2 | 17.12 | K3 sahipliği Sarp'a (`Cassette_3`, `Scripts/Cassettes2D/C3/`). Yeni kanallar `EVT_RewindEnergyChanged`, `EVT_OsdTextRequested`. TimeAbilityBase imzası genişledi (Core değil). BallThrower 2 top. `Jam/Setup` menüleri. Kaset tasarımı → `docs/CASSETTE_DESIGN.md`. |
 | v1.3 | 18.12 | Harici varlık kuralı (CLAUDE.md §8): CC0 > CC-BY, Asset Store yasak, `CREDITS.md` zorunlu. `ThirdParty/<PaketAdı>/` lisans dosyasıyla. `Data/Credits/credits_roll.txt` jenerik metni (B-07 `CreditsRoll` okur). Yeni kanal `EVT_CreditsRequested` (final video → menü → jenerik). Office_3D graybox `Jam > Setup > 9`. |
 | v1.4 | 18.12 | K3 genişledi (4 oda, ~8–10 dk): kazma + 4 gizli fosil (HUD çubuğu) + safari teması (ağaç/çalı/kaya/diken) + Antik'te silahlı/Yıkık'ta kemik muhafızlar. Yeni kanal `EVT_FossilCollected` (IntEventSO, mevcut tipten asset: Core değişikliği yok). Tasarım `docs/CASSETTE_DESIGN.md` §5, iş emri `docs/work-orders/S-05c.md`. |
+| v1.5 | 20.12 | Ana menü çekmece tasarımı (`Art/UI/MainMenu`) + kayıt: `SaveSlot` (PlayerPrefs, son beat; kaset içindeyse hazır noktası, finalde silinir), `SaveRecorder` (_Boot, `EVT_BeatChanged` dinler). Yeni kanal `EVT_ContinueRequested` (mevcut GameEventSO tipinden asset: Core değişikliği yok). Ses kanalları `EVT_MusicVolumeChanged` / `EVT_SfxVolumeChanged` kataloğa yazıldı. Sarp onayı bekliyor. |

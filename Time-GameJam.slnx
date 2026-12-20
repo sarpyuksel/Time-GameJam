@@ -2,8 +2,8 @@
   <Project Path="Jam.Cassettes2D.csproj" />
   <Project Path="Jam.Editor.csproj" />
   <Project Path="Jam.Cassettes2D.Editor.csproj" />
-  <Project Path="Assembly-CSharp.csproj" />
   <Project Path="Jam.Shell.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
   <Project Path="Jam.Office3D.csproj" />
   <Project Path="Jam.Shell.Editor.csproj" />
   <Project Path="Jam.Core.csproj" />

@@ -140,9 +140,7 @@ namespace Jam.Editor.Office3D
             CorridorHorrorBuilder.SuitFigure(figure, suit, CorridorHorrorBuilder.TransparentMaterial(GhostMaterialPath, GhostTint));
             visual.gameObject.SetActive(wasActive);
 
-            Material cardboard = L.Flat("Cardboard", new Color(0.8f, 0.58f, 0.34f));
-            Act1Props.Local(figure, "CarriedBox", new Vector3(0f, 1.0f, 0.3f), new Vector3(0.46f, 0.3f, 0.34f), cardboard);
-            // Kutu boş: hayalet kasetleri getirmez, kasetler odada saklıdır (Jam > Setup > 25).
+            // Elinde kutu yok: hayalet kasetleri getirmez, kasetler odada saklıdır (Jam > Setup > 25).
         }
 
         private static Transform Descendant(Transform root, string name) =>

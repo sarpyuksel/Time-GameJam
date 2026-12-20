@@ -4,7 +4,8 @@
   "speakers": [
     { "id": "player", "displayName": "Ben", "color": "#E8D9B5" },
     { "id": "girlfriend", "displayName": "Ela", "color": "#F2A07B" },
-    { "id": "coworker", "displayName": "Murat", "color": "#9FB4C7" }
+    { "id": "coworker", "displayName": "Murat", "color": "#9FB4C7" },
+    { "id": "ghost", "displayName": "???", "color": "#B3D9FF" }
   ],
   "conversations": [
     {
@@ -25,18 +26,8 @@
       "lines": [
         { "speaker": "coworker", "text": "[PLACEHOLDER] Hâlâ burada mısın? Bu tablolar insanı bitiriyor.", "delay": 0.0 },
         { "speaker": "player", "text": "[PLACEHOLDER] Çocukken başka şeyler hayal ederdim. Ama faturalar ödenmeli.", "delay": 0.0 },
-        { "speaker": "coworker", "text": "[PLACEHOLDER] Hepimiz öyle. Çok geçe kalma.", "delay": 0.0 },
-        { "speaker": "coworker", "text": "[PLACEHOLDER] Bu arada... güvenlik dün gece seni koridorda görmüş. Saat biri buçuk gibi. Kendi kendine konuşuyormuşsun.", "delay": 0.0 },
-        { "speaker": "player", "text": "[PLACEHOLDER] Dün gece mi? Ben dün erken çıktım.", "delay": 0.0 }
-      ]
-    },
-    {
-      "id": "a1_chore_vending",
-      "type": "dialogue",
-      "contact": "",
-      "clock": "",
-      "lines": [
-        { "speaker": "player", "text": "[PLACEHOLDER] Yine aynı içecek. Yine aynı gece.", "delay": 0.0 }
+        { "speaker": "coworker", "text": "[PLACEHOLDER] Hepimiz öyle. Giderken şu üç işi bitir ama: masandaki evrakları mühürle, sebile su gelmiş, bir de raporları yazıcıdan çıkar.", "delay": 0.0 },
+        { "speaker": "coworker", "text": "[PLACEHOLDER] Çok geçe kalma. İyi geceler.", "delay": 0.0 }
       ]
     },
     {
@@ -45,17 +36,28 @@
       "contact": "",
       "clock": "",
       "lines": [
-        { "speaker": "player", "text": "[PLACEHOLDER] Mühür, imza, mühür... Bunun için mi büyüdüm?", "delay": 0.0 }
+        { "speaker": "player", "text": "[PLACEHOLDER] Mühür, imza, mühür... Bunun için mi büyüdüm?", "delay": 0.0 },
+        { "speaker": "player", "text": "[PLACEHOLDER] ...Bu ses de nereden geliyor? Herkes gitti sanıyordum.", "delay": 2.4 }
       ]
     },
     {
-      "id": "a1_chore_phone",
+      "id": "a1_chore_water",
       "type": "dialogue",
       "contact": "",
       "clock": "",
       "lines": [
-        { "speaker": "player", "text": "[PLACEHOLDER] Alo? ...Kimse yok. Sadece hışırtı.", "delay": 0.0 },
-        { "speaker": "player", "text": "[PLACEHOLDER] Hışırtının arasında bir nefes var... Sanki kendi nefesimi dinliyorum.", "delay": 0.0 }
+        { "speaker": "player", "text": "[PLACEHOLDER] Soğuk su. Biraz kendime geleyim.", "delay": 0.0 },
+        { "speaker": "player", "text": "[PLACEHOLDER] Yine o tıkırtı! Duvarın içinden mi geliyor? Kendi kendime konuşmaya başladım...", "delay": 2.4 }
+      ]
+    },
+    {
+      "id": "a1_chore_printer",
+      "type": "dialogue",
+      "contact": "",
+      "clock": "",
+      "lines": [
+        { "speaker": "player", "text": "[PLACEHOLDER] Hadi, çalış artık... Tamam. Raporlar çıkıyor.", "delay": 0.0 },
+        { "speaker": "player", "text": "[PLACEHOLDER] İşte bu kadar. Artık eve gidebilirim.", "delay": 0.0 }
       ]
     },
     {
@@ -64,10 +66,13 @@
       "contact": "",
       "clock": "",
       "lines": [
-        { "speaker": "player", "text": "[PLACEHOLDER] Kapı... kendi kendine çarptı. Kilitli!", "delay": 0.8 },
-        { "speaker": "player", "text": "[PLACEHOLDER] Işıklar söndü. Burada benden başka biri var.", "delay": 0.0 },
-        { "speaker": "player", "text": "[PLACEHOLDER] Masamda bir not. Benim el yazım: 'Kaybettiğin ilk şey camın dibinde.' Bunu ne zaman yazdım?", "delay": 0.0 },
-        { "speaker": "player", "text": "[PLACEHOLDER] Çıkış yok. O şeyleri bulmam gerekiyor.", "delay": 0.0 }
+        { "speaker": "player", "text": "[PLACEHOLDER] Kapı! ...Kilitlendi!", "delay": 0.8 },
+        { "speaker": "ghost", "text": "[PLACEHOLDER] Kaçmaya çalışma. Bu gece bu odadan kimse çıkmıyor.", "delay": 0.0 },
+        { "speaker": "ghost", "text": "[PLACEHOLDER] Saat 01:29'da durdu. Ben izin verene kadar da ilerlemeyecek.", "delay": 0.0 },
+        { "speaker": "ghost", "text": "[PLACEHOLDER] Bu odaya kasetler sakladım. Her birinin içinde kaybolmuş bir zaman var.", "delay": 0.0 },
+        { "speaker": "ghost", "text": "[PLACEHOLDER] Bul onları. Teker teker. Gir içlerine.", "delay": 0.0 },
+        { "speaker": "player", "text": "[PLACEHOLDER] Sen... sen kimsin?", "delay": 0.0 },
+        { "speaker": "ghost", "text": "[PLACEHOLDER] Ara.", "delay": 0.0 }
       ]
     },
     {
@@ -76,9 +81,16 @@
       "contact": "",
       "clock": "",
       "lines": [
-        { "speaker": "player", "text": "[PLACEHOLDER] Elimde top yok... sadece buruşmuş bir fatura. Çöpe gitsin.", "delay": 0.0 },
-        { "speaker": "player", "text": "[PLACEHOLDER] Faturanın arkasında yine benim yazım: 'Kahveni hep soğuttuğun masa.'", "delay": 0.0 },
-        { "speaker": "player", "text": "[PLACEHOLDER] Az önce camda bir yansıma gördüm. Kravatı... benimkinin aynısıydı.", "delay": 0.0 }
+        { "speaker": "player", "text": "[PLACEHOLDER] Elimde top yok... sadece buruşmuş bir fatura. Çöpe gitsin.", "delay": 0.0 }
+      ]
+    },
+    {
+      "id": "a2_c2_hint",
+      "type": "dialogue",
+      "contact": "",
+      "clock": "",
+      "lines": [
+        { "speaker": "ghost", "text": "[PLACEHOLDER] Bir tane daha var... kahvenin soğuyup unutulduğu yerde.", "delay": 0.0 }
       ]
     },
     {
@@ -87,11 +99,16 @@
       "contact": "girlfriend",
       "clock": "01:29",
       "lines": [
-        { "speaker": "girlfriend", "text": "[PLACEHOLDER] Hâlâ ofiste misin? Saat çok geç oldu.", "delay": 0.0 },
-        { "speaker": "girlfriend", "text": "[PLACEHOLDER] Az önce ofisi aradım. Biri açtı ama konuşmadı, sadece nefes sesi vardı. Sen miydin?", "delay": 1.5 },
-        { "speaker": "player", "text": "[PLACEHOLDER] Telefonu ben açtım. 'Alo' dedim. Beni duymadın mı?", "delay": 1.5 },
-        { "speaker": "player", "text": "[PLACEHOLDER] Burada garip şeyler oluyor. Girişteki eşya kutusunun üstünde benim adım yazıyor.", "delay": 1.5 },
-        { "speaker": "girlfriend", "text": "[PLACEHOLDER] Hangi kutu? Sen işten ayrılmadın ki... değil mi?", "delay": 1.5 }
+        { "speaker": "girlfriend", "text": "[PLACEHOLDER] Hâlâ ofiste misin? Saat çok geç oldu.", "delay": 0.0 }
+      ]
+    },
+    {
+      "id": "a2_c3_hint",
+      "type": "dialogue",
+      "contact": "",
+      "clock": "",
+      "lines": [
+        { "speaker": "ghost", "text": "[PLACEHOLDER] Sonuncusu... kapının yanındaki kutuda. Eşyaların arasında.", "delay": 0.0 }
       ]
     },
     {
@@ -100,9 +117,7 @@
       "contact": "",
       "clock": "",
       "lines": [
-        { "speaker": "player", "text": "[PLACEHOLDER] Antik kalıntı aramak isterken bu klasörlerin altında kendim fosilleştim.", "delay": 0.0 },
-        { "speaker": "player", "text": "[PLACEHOLDER] Kapıdaki o siluet... aynı boy, aynı omuzlar, aynı kravat.", "delay": 0.0 },
-        { "speaker": "player", "text": "[PLACEHOLDER] Saat hâlâ 01:29. Belki de her gece bu saatte buradayım. Belki de bu ofisten hiç çıkmadım.", "delay": 0.0 }
+        { "speaker": "player", "text": "[PLACEHOLDER] Antik kalıntı aramak isterken bu klasörlerin altında kendim fosilleştim.", "delay": 0.0 }
       ]
     },
     {

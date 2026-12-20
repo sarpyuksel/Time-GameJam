@@ -55,8 +55,9 @@ namespace Jam.Cassettes2D.Setup
             root.transform.localScale = Vector3.one * 0.75f; // 12 px top
 
             var sr = K1SetupUtil.GetOrAdd<SpriteRenderer>(root);
-            sr.sprite = K1SetupUtil.PlaceholderSprite("PH_Circle", true);
-            sr.color = BallColor;
+            Sprite art = K1CharacterArt.BallArt(); // basketbol resmi varsa o, yoksa turuncu daire
+            sr.sprite = art != null ? art : K1SetupUtil.PlaceholderSprite("PH_Circle", true);
+            sr.color = art != null ? Color.white : BallColor;
             sr.sortingLayerName = "Props";
 
             var body = K1SetupUtil.GetOrAdd<Rigidbody2D>(root);

@@ -175,7 +175,7 @@ namespace Jam.Editor.Office3D
             so.FindProperty("timeline").objectReferenceValue = AssetDatabase.LoadAssetAtPath<TimelineStateSO>(JamSetupPaths.TimelineState);
             so.FindProperty("beatChanged").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Jam.Core.Events.StoryBeatEventSO>(BeatChangedPath);
             so.FindProperty("showFrom").intValue = (int)StoryBeat.A1_Elevator;
-            so.FindProperty("hideFrom").intValue = (int)StoryBeat.A1_Chores;
+            so.FindProperty("hideFrom").intValue = (int)StoryBeat.A1_Elevator; // kapalı: hayalet ilk kez görevler bitince gelir (Jam > Setup > 26)
             SerializedProperty targets = so.FindProperty("targets");
             targets.arraySize = 1;
             targets.GetArrayElementAtIndex(0).objectReferenceValue = target;

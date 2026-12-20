@@ -7,6 +7,7 @@ namespace Jam.Office3D.Ghost
     /// <summary>
     /// GhostStage'e göre hayaletin ofisteki davranışı (ARCHITECTURE §5.3 tablosu):
     /// Hidden/Silent = görünmez · Fear = GhostHaunting (siluet, adım, titreme) · Support = uzakta sakin · Waiting = kapıda bekler.
+    /// Fear evresinde GhostHaunting yalnız hauntFrom beat'inden sonra çalışır (görevler bitip oda kilitlenince gelir).
     /// Yüzün açılması ve [E] etkileşimi S-06'dır.
     /// </summary>
     public sealed class GhostController : MonoBehaviour
@@ -17,6 +18,7 @@ namespace Jam.Office3D.Ghost
         [SerializeField] private GhostHaunting haunting;
         [SerializeField] private Transform supportSpot;
         [SerializeField] private Transform waitSpot;
+        [SerializeField] private StoryBeat hauntFrom = StoryBeat.A2_C1_Ready;
 
         private GhostStage? applied;
 
@@ -33,7 +35,7 @@ namespace Jam.Office3D.Ghost
         private void OnEnable()
         {
             if (beatChanged != null) beatChanged.Raised += OnBeatChanged;
-            if (timeline != null) Apply(timeline.GhostStage);
+            if (timeline != null) Apply(timeline.CurrentBeat);
         }
 
         private void OnDisable()
@@ -42,14 +44,15 @@ namespace Jam.Office3D.Ghost
             applied = null;
         }
 
-        private void OnBeatChanged(StoryBeat beat) => Apply(StoryBeats.GhostStageOf(beat));
+        private void OnBeatChanged(StoryBeat beat) => Apply(beat);
 
         /// <summary>İdempotent: aynı evre tekrar gelirse hiçbir şey yapmaz.</summary>
-        private void Apply(GhostStage stage)
+        private void Apply(StoryBeat beat)
         {
+            GhostStage stage = StoryBeats.GhostStageOf(beat);
+            if (haunting != null) haunting.enabled = stage == GhostStage.Fear && beat >= hauntFrom;
             if (applied == stage) return;
             applied = stage;
-            if (haunting != null) haunting.enabled = stage == GhostStage.Fear;
             if (visual == null) return;
             switch (stage)
             {

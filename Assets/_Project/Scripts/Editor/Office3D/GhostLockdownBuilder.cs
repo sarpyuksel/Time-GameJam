@@ -239,10 +239,10 @@ namespace Jam.Editor.Office3D
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        /// <summary>Hayalet kasetleri getirmez: taşıdığı kutu boş ("toplanacak eşyalar").</summary>
+        /// <summary>Hayalet kasetleri getirmez: elindeki kutu ve içindeki kasetler kaldırılır.</summary>
         private static void StripGhostCassettes(Transform sceneRoot)
         {
-            foreach (Transform t in sceneRoot.GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith("BoxCassette")).ToArray())
+            foreach (Transform t in sceneRoot.GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith("BoxCassette") || t.name == "CarriedBox").ToArray())
             {
                 if (t != null && t.parent != null && t.parent.name == "Figure") Object.DestroyImmediate(t.gameObject);
             }

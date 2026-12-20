@@ -11026,6 +11026,7 @@ GameObject:
   - component: {fileID: 637388580}
   - component: {fileID: 637388582}
   - component: {fileID: 637388578}
+  - component: {fileID: 637388588}
   m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
@@ -11302,6 +11303,47 @@ Transform:
   - {fileID: 236562148}
   m_Father: {fileID: 309973854}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &637388588
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 637388577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d63c6de30f8a094da04fc44ed64c018, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Jam.Cassettes2D::Jam.Cassettes2D.Player2DSpriteAnimator
+  controller: {fileID: 637388581}
+  target: {fileID: 1477345701}
+  idle:
+  - {fileID: 21300000, guid: 5b755b0710b420e49ba9c56f8359d75f, type: 3}
+  - {fileID: 21300000, guid: 469bc024f4df25b45ae0ca80d1d14d9c, type: 3}
+  idleFps: 2
+  walk:
+  - {fileID: 21300000, guid: 4b04303f3daad114e9c8fdf90c8955e2, type: 3}
+  - {fileID: 21300000, guid: 145a89858b9a5154cb97181fa813f7c0, type: 3}
+  - {fileID: 21300000, guid: f36b428f4312111439365626b0b96456, type: 3}
+  - {fileID: 21300000, guid: 77b1a336b4a2c4a499e0ab393f3a3afc, type: 3}
+  - {fileID: 21300000, guid: 2228cab45d1b57f41a7149db26239bf3, type: 3}
+  - {fileID: 21300000, guid: 82a131505134fce4bb41142ece2a34c6, type: 3}
+  - {fileID: 21300000, guid: 68864621180e6c14f83519c24d56d689, type: 3}
+  - {fileID: 21300000, guid: 3b48b797c52d2fe4097df0f2ca980335, type: 3}
+  walkFps: 12
+  fullWalkSpeed: 7
+  walkThreshold: 0.4
+  rise:
+  - {fileID: 21300000, guid: af00d2fec07e6bc4aabd4f94bd1f9ec5, type: 3}
+  - {fileID: 21300000, guid: a9098076acbb08e48a402967950a8534, type: 3}
+  riseFps: 14
+  peak: {fileID: 21300000, guid: b2df8c1b2f6e1c2409902c6ee043d345, type: 3}
+  fall: {fileID: 21300000, guid: 269ab2e6648ee6a4bba4cf75d5043c25, type: 3}
+  peakBand: 3
+  land:
+  - {fileID: 21300000, guid: c5890c70b98cb2245bd72dfb3bcd902a, type: 3}
+  - {fileID: 21300000, guid: d3cd74e01eab7374299e67185273028c, type: 3}
+  landFps: 16
 --- !u!1 &645814526
 GameObject:
   m_ObjectHideFlags: 0
@@ -18438,7 +18480,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
     - serializedVersion: 2
       time: 0.25
@@ -18460,7 +18502,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -27957,8 +27999,8 @@ SpriteRenderer:
   m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: d90cc4b55e858134db96629c308d5ec6, type: 3}
-  m_Color: {r: 0.2, g: 0.75, b: 0.8, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 5b755b0710b420e49ba9c56f8359d75f, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -27977,8 +28019,8 @@ Transform:
   m_GameObject: {fileID: 1477345700}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.9, y: 1.5, z: 1}
+  m_LocalPosition: {x: 0, y: -0.75, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 816476250}
@@ -31631,7 +31673,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
     - serializedVersion: 2
       time: 0.4
@@ -31653,7 +31695,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0

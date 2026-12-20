@@ -87,6 +87,7 @@ namespace Jam.Cassettes2D.Setup
             K1SetupUtil.Set(feedback, "visual", visual);
             K1SetupUtil.Set(feedback, "spriteRenderer", body);
             K1SetupUtil.Set(feedback, "dust", fx.Dust);
+            K1CharacterArt.Dress(go); // çizim animasyonları (durma / yürüme / zıplama)
 
             var impulse = go.AddComponent<CinemachineImpulseSource>();
 

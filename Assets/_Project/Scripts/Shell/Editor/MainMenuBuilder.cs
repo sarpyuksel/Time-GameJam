@@ -12,7 +12,8 @@ namespace Jam.Shell.Setup
 {
     /// <summary>
     /// B-07 kurulumu: _Boot'u (Pause dahil) yeniden kurar ve MainMenu sahnesini sıfırdan doldurur: kamera + dinleyici,
-    /// VHS başlık, Başla / Ayarlar / Jenerik / Çıkış, ses paneli, jenerik. EventSystem _Boot'tan gelir.
+    /// çekmece tasarımı (Art/UI/MainMenu: arka plan + her çekmeceye "aralık"/"açık" katmanı) ile Oyna / Kayıt / Ayarlar / Çıkış,
+    /// kayıt paneli, ses paneli, jenerik (final sonrası kendiliğinden akar). EventSystem _Boot'tan gelir.
     /// Yazılar TMP bileşenlerinde durur; sonradan sahnede elle değiştirilebilir (menü yeniden çalışırsa sıfırlanır).
     /// </summary>
     internal static class MainMenuBuilder
@@ -39,25 +40,22 @@ namespace Jam.Shell.Setup
             var cam = new GameObject("MenuCamera", typeof(Camera), typeof(AudioListener)).GetComponent<Camera>();
             cam.tag = "MainCamera";
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = Navy;
+            cam.backgroundColor = Abyss;
             cam.orthographic = true;
 
             GameObject canvas = MenuKit.Canvas("MenuCanvas", 50, true);
             var rt = (RectTransform)canvas.transform;
-            Image(Stretch(rt, "Background"), Navy);
-            Image(Rect(rt, "Glow", new Vector2(0, 0), new Vector2(0.55f, 1), new Vector2(0, 0.5f), Vector2.zero, Vector2.zero), WithAlpha(NavyLight, 0.9f));
-            Label(Rect(rt, "Clock", Vector2.one, Vector2.one, Vector2.one, new Vector2(-80, -60), new Vector2(500, 160)), 150, Amber, TextAlignmentOptions.TopRight, "01:29");
-            Label(Rect(rt, "Osd", new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, 1), new Vector2(120, -70), new Vector2(600, 70)), 56, PaleFluo, TextAlignmentOptions.TopLeft, "STOP");
+            UnityEngine.UI.Image background = Image(Stretch(rt, "Background"), Color.white);
+            background.sprite = Art("T_MainMenu_Background");
 
-            RectTransform title = Rect(rt, "Title", new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, 1), new Vector2(120, -170), new Vector2(1100, 200));
-            var titleGroup = title.gameObject.AddComponent<CanvasGroup>();
-            Label(title, 190, Cream, TextAlignmentOptions.TopLeft, "ZAMAN", MenuKit.Body);
+            RectTransform drawers = Stretch(rt, "Drawers");
+            Button start = Drawer(drawers, "Play", new RectInt(70, 166, 456, 252), new RectInt(74, 158, 492, 263));
+            Button save = Drawer(drawers, "Save", new RectInt(76, 397, 442, 193), new RectInt(78, 395, 482, 238));
+            Button settings = Drawer(drawers, "Settings", new RectInt(78, 580, 444, 216), new RectInt(86, 578, 474, 226));
+            Button quit = Drawer(drawers, "Quit", new RectInt(78, 765, 438, 237), new RectInt(84, 759, 476, 250));
+            Chain(start, save, settings, quit);
 
-            RectTransform column = MenuKit.Column(Rect(rt, "Buttons", new Vector2(0, 0), new Vector2(0, 0), new Vector2(0, 0), new Vector2(130, 130), new Vector2(560, 420)), 6, TextAnchor.LowerLeft);
-            Button start = MenuKit.TextButton(column, "Start", "Başla", 84, TextAlignmentOptions.Left);
-            Button settings = MenuKit.TextButton(column, "Settings", "Ayarlar", 84, TextAlignmentOptions.Left);
-            Button credits = MenuKit.TextButton(column, "Credits", "Jenerik", 84, TextAlignmentOptions.Left);
-            Button quit = MenuKit.TextButton(column, "Quit", "Çıkış", 84, TextAlignmentOptions.Left);
+            (GameObject savePanel, Button saveBack) = SavePanel(rt);
             AudioSettingsPanel audioPanel = MenuKit.SettingsPanel(rt);
             CreditsRoll roll = Credits(rt);
 
@@ -65,15 +63,15 @@ namespace Jam.Shell.Setup
             U.Set(menu, "newGameRequested", U.Evt<GameEventSO>("EVT_NewGameRequested"));
             U.Set(menu, "creditsRequested", U.Evt<GameEventSO>("EVT_CreditsRequested"));
             U.Set(menu, "startButton", start);
+            U.Set(menu, "saveButton", save);
+            U.Set(menu, "savePanel", savePanel);
+            U.Set(menu, "saveBackButton", saveBack);
             U.Set(menu, "settingsButton", settings);
-            U.Set(menu, "creditsButton", credits);
             U.Set(menu, "quitButton", quit);
             U.Set(menu, "settingsPanel", audioPanel);
             U.Set(menu, "creditsRoll", roll);
             U.Set(menu, "firstSelected", start);
             U.Set(menu, "cancelAction", U.ActionRef("UI/Pause"));
-            U.Set(menu, "title", title);
-            U.Set(menu, "titleGroup", titleGroup);
 
             EditorSceneManager.MarkSceneDirty(scene);
             return EditorSceneManager.SaveScene(scene);
@@ -85,14 +83,14 @@ namespace Jam.Shell.Setup
             var group = root.gameObject.AddComponent<CanvasGroup>();
             group.alpha = 0f;
             group.blocksRaycasts = false;
-            Image(root, WithAlpha(Navy, 0.97f)).raycastTarget = true;
+            Image(root, WithAlpha(Abyss, 0.97f)).raycastTarget = true;
             RectTransform viewport = Stretch(root, "Viewport", 160, 160, 90, 110);
             viewport.gameObject.AddComponent<RectMask2D>();
             RectTransform content = Rect(viewport, "Content", new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(1400, 100));
-            TextMeshProUGUI body = Text(Stretch(content, "Body"), MenuKit.Body, 42, Cream, TextAlignmentOptions.Top);
+            TextMeshProUGUI body = Text(Stretch(content, "Body"), MenuKit.Body, 42, Parchment, TextAlignmentOptions.Top);
             body.richText = true;
             body.lineSpacing = 12f;
-            Label(Rect(root, "Hint", new Vector2(1, 0), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-70, 36), new Vector2(700, 60)), 44, PaleFluo, TextAlignmentOptions.BottomRight, "ENTER / ESC: GEÇ");
+            Label(Rect(root, "Hint", new Vector2(1, 0), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-70, 36), new Vector2(700, 60)), 44, Lamp, TextAlignmentOptions.BottomRight, "ENTER / ESC: GEÇ");
 
             var roll = root.gameObject.AddComponent<CreditsRoll>();
             U.Set(roll, "creditsText", U.Load<TextAsset>(CreditsPath));
@@ -102,6 +100,89 @@ namespace Jam.Shell.Setup
             U.Set(roll, "group", group);
             U.SetArray(roll, "skipActions", U.ActionRef("UI/Advance"), U.ActionRef("UI/Pause"));
             return roll;
+        }
+
+        // --- Çekmece teması ---
+        private const string ArtFolder = U.Root + "/Art/UI/MainMenu";
+        private static readonly Vector2 Design = new Vector2(1920f, 1080f);
+
+        /// <summary>Tasarım resmindeki piksel dikdörtgeni (sol üst köşe, 1920×1080) ekrana oranlı çapalarla yerleştirir.</summary>
+        private static RectTransform Pixel(Transform parent, string name, RectInt px)
+        {
+            RectTransform r = Rect(parent, name, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+            r.anchorMin = new Vector2(px.x / Design.x, 1f - (px.y + px.height) / Design.y);
+            r.anchorMax = new Vector2((px.x + px.width) / Design.x, 1f - px.y / Design.y);
+            r.offsetMin = r.offsetMax = Vector2.zero;
+            return r;
+        }
+
+        private static Button Drawer(RectTransform parent, string key, RectInt hoverPx, RectInt pressedPx)
+        {
+            RectTransform hit = Pixel(parent, key, hoverPx);
+            UnityEngine.UI.Image hitImage = Image(hit, Color.clear);
+            hitImage.raycastTarget = true;
+            var button = hit.gameObject.AddComponent<Button>();
+            button.transition = Selectable.Transition.None;
+            button.targetGraphic = hitImage;
+            UnityEngine.UI.Image hover = Overlay(parent, key + "_Hover", hoverPx, $"T_Drawer_{key}_Hover");
+            UnityEngine.UI.Image pressed = Overlay(parent, key + "_Pressed", pressedPx, $"T_Drawer_{key}_Pressed");
+            var drawer = hit.gameObject.AddComponent<DrawerButton>();
+            U.Set(drawer, "hoverImage", hover);
+            U.Set(drawer, "pressedImage", pressed);
+            return button;
+        }
+
+        private static UnityEngine.UI.Image Overlay(RectTransform parent, string name, RectInt px, string texture)
+        {
+            UnityEngine.UI.Image image = Image(Pixel(parent, name, px), Color.white);
+            image.sprite = Art(texture);
+            image.enabled = false;
+            return image;
+        }
+
+        // Yukarı/aşağı ok tuşları çekmeceler arasında döner.
+        private static void Chain(params Button[] buttons)
+        {
+            for (int i = 0; i < buttons.Length; i++)
+            {
+                Navigation nav = new Navigation { mode = Navigation.Mode.Explicit };
+                nav.selectOnUp = buttons[(i + buttons.Length - 1) % buttons.Length];
+                nav.selectOnDown = buttons[(i + 1) % buttons.Length];
+                buttons[i].navigation = nav;
+            }
+        }
+
+        private static (GameObject panel, Button back) SavePanel(RectTransform parent)
+        {
+            RectTransform panel = Rect(parent, "SavePanel", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(820, 420));
+            Image(panel, Maroon).raycastTarget = true;
+            Frame(panel, Rust, 4);
+            Label(Rect(panel, "Title", new Vector2(0, 1), Vector2.one, new Vector2(0.5f, 1), new Vector2(0, -28), new Vector2(0, 80)), 76, Glow, TextAlignmentOptions.Center, "KAYIT");
+            Label(Rect(panel, "Empty", new Vector2(0, 0.5f), new Vector2(1, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 10), new Vector2(-80, 80)), 56, Parchment, TextAlignmentOptions.Center, "Henüz kayıtlı oyun yok.");
+            RectTransform row = MenuKit.Column(Rect(panel, "Buttons", new Vector2(0, 0), new Vector2(1, 0), new Vector2(0.5f, 0), new Vector2(0, 36), new Vector2(-80, 80)), 0, TextAnchor.MiddleCenter);
+            Button back = MenuKit.TextButton(row, "Back", "Geri", 60, TextAlignmentOptions.Center);
+            return (panel.gameObject, back);
+        }
+
+        /// <summary>Tasarım dokusunu sprite olarak alır (nokta filtre, sıkıştırmasız: piksel sanat bozulmasın).</summary>
+        private static Sprite Art(string file)
+        {
+            string path = $"{ArtFolder}/{file}.png";
+            if (AssetImporter.GetAtPath(path) is TextureImporter ti &&
+                (ti.textureType != TextureImporterType.Sprite || ti.filterMode != FilterMode.Point || ti.mipmapEnabled))
+            {
+                ti.textureType = TextureImporterType.Sprite;
+                ti.spriteImportMode = SpriteImportMode.Single;
+                ti.filterMode = FilterMode.Point;
+                ti.mipmapEnabled = false;
+                ti.maxTextureSize = 2048;
+                ti.textureCompression = TextureImporterCompression.Uncompressed;
+                ti.alphaIsTransparency = true;
+                ti.SaveAndReimport();
+            }
+            Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            if (sprite == null) U.Error($"Ana menü görseli yok: {path}");
+            return sprite;
         }
 
         private static void Label(RectTransform rt, float size, Color color, TextAlignmentOptions align, string text, TMP_FontAsset font = null)

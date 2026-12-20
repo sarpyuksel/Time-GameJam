@@ -8,8 +8,8 @@ using UnityEngine.UI;
 namespace Jam.Shell
 {
     /// <summary>
-    /// Ana menü (B-07, MainMenu sahnesi): Başla → EVT_NewGameRequested (bir kez, butonlar kilitlenir), Ayarlar → ses paneli,
-    /// Jenerik → CreditsRoll, Çıkış → Application.Quit. EVT_CreditsRequested (final sonrası) gelince jenerik kendiliğinden akar.
+    /// Ana menü (B-07, MainMenu sahnesi): Başla → EVT_NewGameRequested (bir kez, butonlar kilitlenir), Kayıt → kayıt paneli,
+    /// Ayarlar → ses paneli, Jenerik → CreditsRoll (buton yoksa yalnız final sonrası), Çıkış → Application.Quit. EVT_CreditsRequested (final sonrası) gelince jenerik kendiliğinden akar.
     /// Klavyeyle gezilir (EventSystem _Boot'ta); jenerik/panel kapanınca seçim geri gelir. Başlık VHS gibi titrer.
     /// </summary>
     public sealed class MainMenuController : MonoBehaviour
@@ -17,6 +17,9 @@ namespace Jam.Shell
         [SerializeField] private GameEventSO newGameRequested;
         [SerializeField] private GameEventSO creditsRequested;
         [SerializeField] private Button startButton;
+        [SerializeField] private Button saveButton;
+        [SerializeField] private GameObject savePanel;
+        [SerializeField] private Button saveBackButton;
         [SerializeField] private Button settingsButton;
         [SerializeField] private Button creditsButton;
         [SerializeField] private Button quitButton;
@@ -36,6 +39,9 @@ namespace Jam.Shell
             if (creditsRoll == null) Debug.LogError($"{name}: creditsRoll atanmamış", this);
             if (startButton != null) startButton.onClick.AddListener(StartGame);
             if (settingsButton != null) settingsButton.onClick.AddListener(OpenSettings);
+            if (saveButton != null) saveButton.onClick.AddListener(OpenSave);
+            if (saveBackButton != null) saveBackButton.onClick.AddListener(CloseSave);
+            if (savePanel != null) savePanel.SetActive(false);
             if (creditsButton != null) creditsButton.onClick.AddListener(PlayCredits);
             if (quitButton != null) quitButton.onClick.AddListener(Quit);
         }
@@ -61,8 +67,13 @@ namespace Jam.Shell
 
         private void Update()
         {
-            bool panelOpen = settingsPanel != null && settingsPanel.IsOpen;
-            if (cancelAction != null && cancelAction.action.WasPressedThisFrame() && panelOpen) settingsPanel.Close();
+            bool saveOpen = savePanel != null && savePanel.activeSelf;
+            bool panelOpen = (settingsPanel != null && settingsPanel.IsOpen) || saveOpen;
+            if (cancelAction != null && cancelAction.action.WasPressedThisFrame() && panelOpen)
+            {
+                if (saveOpen) CloseSave();
+                else settingsPanel.Close();
+            }
             // Seçim boşsa (_Boot'un EventSystem'i menüden sonra geldi ya da boşluğa tıklandı) klavye için ilk butonu seç
             bool idle = !panelOpen && !started && (creditsRoll == null || !creditsRoll.IsPlaying);
             if (idle && EventSystem.current != null && EventSystem.current.currentSelectedGameObject == null) SelectFirst();
@@ -72,7 +83,7 @@ namespace Jam.Shell
         {
             if (started || newGameRequested == null) return;
             started = true;
-            foreach (Button button in new[] { startButton, settingsButton, creditsButton, quitButton })
+            foreach (Button button in new[] { startButton, saveButton, settingsButton, creditsButton, quitButton })
                 if (button != null) button.interactable = false;
             newGameRequested.Raise();
         }
@@ -80,6 +91,19 @@ namespace Jam.Shell
         private void OpenSettings()
         {
             if (settingsPanel != null && !started) settingsPanel.Open();
+        }
+
+        private void OpenSave()
+        {
+            if (savePanel == null || started) return;
+            savePanel.SetActive(true);
+            if (saveBackButton != null) saveBackButton.Select();
+        }
+
+        private void CloseSave()
+        {
+            if (savePanel != null) savePanel.SetActive(false);
+            if (saveButton != null) saveButton.Select();
         }
 
         private void OnSettingsClosed()

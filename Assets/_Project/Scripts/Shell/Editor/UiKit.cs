@@ -17,6 +17,17 @@ namespace Jam.Shell.Setup
         public static readonly Color Amber = Hex("#F0A04B");
         public static readonly Color Cream = Hex("#FFE6B8");
 
+        // Çekmece teması (ana menü tasarımı, "Ana menü tasarım.zip"): kırmızı lambalı karanlık oda, bordo ahşap, kehribar yazı.
+        // Ana menü, Pause, ses paneli ve kasetlerin menü/tutorial kartları bu paleti kullanır.
+        public static readonly Color Abyss = Hex("#11040E");
+        public static readonly Color Maroon = Hex("#25090F");
+        public static readonly Color Wine = Hex("#3E0D15");
+        public static readonly Color Rust = Hex("#7A2E1E");
+        public static readonly Color Lamp = Hex("#E69A64");
+        public static readonly Color Glow = Hex("#F6C274");
+        public static readonly Color Parchment = Hex("#E3C9A2");
+        public static readonly Color Blood = Hex("#8C1A1A");
+
         // ASCII + Türkçe + sık noktalama: font asset'e önceden eklenir; eksik glif varsa Console'a yazılır.
         private const string Charset =
             " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~" +

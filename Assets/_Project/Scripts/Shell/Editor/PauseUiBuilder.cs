@@ -26,13 +26,13 @@ namespace Jam.Shell.Setup
             var group = root.AddComponent<CanvasGroup>();
             group.alpha = 0f;
             group.interactable = group.blocksRaycasts = false;
-            Image(Stretch(rt, "Dim"), WithAlpha(Navy, 0.82f)).raycastTarget = true;
+            Image(Stretch(rt, "Dim"), WithAlpha(Abyss, 0.86f)).raycastTarget = true;
 
             RectTransform panel = Rect(rt, "Panel", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(720, 560));
-            Image(panel, NavyLight);
-            Frame(panel, Steel, 4);
+            Image(panel, Maroon);
+            Frame(panel, Rust, 4);
             TextMeshProUGUI title = Text(Rect(panel, "Title", new Vector2(0, 1), Vector2.one, new Vector2(0.5f, 1), new Vector2(0, -36), new Vector2(0, 90)),
-                                         MenuKit.Hud, 92, Amber, TextAlignmentOptions.Center);
+                                         MenuKit.Hud, 92, Glow, TextAlignmentOptions.Center);
             title.text = "|| DURAKLATILDI";
             RectTransform column = MenuKit.Column(Stretch(panel, "Buttons", 80, 80, 170, 50), 14, TextAnchor.UpperCenter);
             Button resume = MenuKit.TextButton(column, "Resume", "Devam", 72, TextAlignmentOptions.Center);

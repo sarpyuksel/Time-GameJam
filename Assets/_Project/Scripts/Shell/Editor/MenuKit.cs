@@ -55,7 +55,7 @@ namespace Jam.Shell.Setup
             return rt;
         }
 
-        /// <summary>Zeminsiz yazı butonu: seçiliyken/üstündeyken kehribar, normalde soluk floresan.</summary>
+        /// <summary>Zeminsiz yazı butonu: seçiliyken/üstündeyken kehribar parıltı, normalde soluk parşömen.</summary>
         public static Button TextButton(RectTransform parent, string name, string label, float size, TextAlignmentOptions align)
         {
             RectTransform rt = Rect(parent, name, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
@@ -67,7 +67,7 @@ namespace Jam.Shell.Setup
             text.textWrappingMode = TextWrappingModes.NoWrap;
             var button = rt.gameObject.AddComponent<Button>();
             button.targetGraphic = text;
-            button.colors = Tint(PaleFluo);
+            button.colors = Tint(WithAlpha(Parchment, 0.75f));
             return button;
         }
 
@@ -75,17 +75,17 @@ namespace Jam.Shell.Setup
         {
             RectTransform rt = Rect(parent, name, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
             rt.gameObject.AddComponent<LayoutElement>().preferredHeight = 44f;
-            Image(Stretch(rt, "Background", 0, 0, 16, 16), Steel);
+            Image(Stretch(rt, "Background", 0, 0, 16, 16), Wine);
             RectTransform fill = Rect(Stretch(rt, "Fill Area", 6, 6, 16, 16), "Fill", Vector2.zero, new Vector2(0, 1), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(12, 0));
-            Image(fill, Amber);
+            Image(fill, Lamp);
             RectTransform handle = Rect(Stretch(rt, "Handle Slide Area", 12, 12), "Handle", Vector2.zero, new Vector2(0, 1), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(24, 0));
-            Image knob = Image(handle, Color.white);
+            Image knob = Image(handle, Parchment);
             knob.raycastTarget = true;
             var slider = rt.gameObject.AddComponent<Slider>();
             slider.fillRect = fill;
             slider.handleRect = handle;
             slider.targetGraphic = knob;
-            slider.colors = Tint(Cream);
+            slider.colors = Tint(Parchment);
             slider.minValue = 0f;
             slider.maxValue = 1f;
             slider.value = 1f;
@@ -96,9 +96,9 @@ namespace Jam.Shell.Setup
         public static AudioSettingsPanel SettingsPanel(Transform parent)
         {
             RectTransform panel = Rect(parent, "AudioSettings", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(820, 470));
-            Image(panel, NavyLight).raycastTarget = true;
-            Frame(panel, Steel, 4);
-            TextMeshProUGUI title = Text(Rect(panel, "Title", new Vector2(0, 1), Vector2.one, new Vector2(0.5f, 1), new Vector2(0, -28), new Vector2(0, 80)), Hud, 76, Amber, TextAlignmentOptions.Center);
+            Image(panel, Maroon).raycastTarget = true;
+            Frame(panel, Rust, 4);
+            TextMeshProUGUI title = Text(Rect(panel, "Title", new Vector2(0, 1), Vector2.one, new Vector2(0.5f, 1), new Vector2(0, -28), new Vector2(0, 80)), Hud, 76, Glow, TextAlignmentOptions.Center);
             title.text = "SES";
             RectTransform rows = Column(Stretch(panel, "Rows", 70, 70, 130, 40), 18, TextAnchor.UpperCenter);
             Slider music = Row(rows, "Müzik");
@@ -119,7 +119,7 @@ namespace Jam.Shell.Setup
         {
             RectTransform row = Rect(parent, label, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
             row.gameObject.AddComponent<LayoutElement>().preferredHeight = 72f;
-            TextMeshProUGUI text = Text(Rect(row, "Label", Vector2.zero, new Vector2(0.32f, 1), new Vector2(0, 0.5f), Vector2.zero, Vector2.zero), Hud, 60, Cream, TextAlignmentOptions.Left);
+            TextMeshProUGUI text = Text(Rect(row, "Label", Vector2.zero, new Vector2(0.32f, 1), new Vector2(0, 0.5f), Vector2.zero, Vector2.zero), Hud, 60, Parchment, TextAlignmentOptions.Left);
             text.text = label;
             RectTransform holder = Rect(row, "SliderHolder", new Vector2(0.34f, 0), Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
             return Slider(holder, "Slider");
@@ -129,10 +129,10 @@ namespace Jam.Shell.Setup
         {
             ColorBlock colors = ColorBlock.defaultColorBlock;
             colors.normalColor = normal;
-            colors.highlightedColor = Amber;
-            colors.selectedColor = Amber;
-            colors.pressedColor = Cream;
-            colors.disabledColor = WithAlpha(Steel, 0.8f);
+            colors.highlightedColor = Glow;
+            colors.selectedColor = Glow;
+            colors.pressedColor = Lamp;
+            colors.disabledColor = WithAlpha(Rust, 0.8f);
             colors.fadeDuration = 0.06f;
             return colors;
         }
@@ -144,6 +144,18 @@ namespace Jam.Shell.Setup
             var existing = AssetDatabase.LoadAssetAtPath<FloatEventSO>(path);
             if (existing != null) return existing;
             var created = ScriptableObject.CreateInstance<FloatEventSO>();
+            AssetDatabase.CreateAsset(created, path);
+            U.Log($"Yeni kanal: {path} (ARCHITECTURE §5.2 kataloğuna satır eklenmeli)");
+            return created;
+        }
+
+        /// <summary>Katalogda olmayan parametresiz kanal (ör. EVT_ContinueRequested): mevcut GameEventSO tipinden asset.</summary>
+        public static GameEventSO EnsureGameEvent(string assetName)
+        {
+            string path = $"{U.Events}/{assetName}.asset";
+            var existing = AssetDatabase.LoadAssetAtPath<GameEventSO>(path);
+            if (existing != null) return existing;
+            var created = ScriptableObject.CreateInstance<GameEventSO>();
             AssetDatabase.CreateAsset(created, path);
             U.Log($"Yeni kanal: {path} (ARCHITECTURE §5.2 kataloğuna satır eklenmeli)");
             return created;

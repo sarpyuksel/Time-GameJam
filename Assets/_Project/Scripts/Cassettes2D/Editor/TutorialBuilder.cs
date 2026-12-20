@@ -19,11 +19,11 @@ namespace Jam.Cassettes2D.Setup
     {
         private const string Folder = U.PrefabFolder + "/Tutorial";
         private const string RootName = "UI_Tutorial";
-        private static readonly Color Orange = new Color(1f, 0.55f, 0.2f);
-        private static readonly Color Pink = new Color(1f, 0.45f, 0.65f);
-        private static readonly Color Yellow = new Color(1f, 0.85f, 0.3f);
-        private static readonly Color Ink = new Color(0.11f, 0.07f, 0.16f);
-        private static readonly Color Cream = new Color(0.97f, 0.91f, 0.78f);
+        private static readonly Color Orange = CassetteMenuTheme.Lamp; // çekmece teması (ana menü)
+        private static readonly Color Pink = CassetteMenuTheme.Glow;
+        private static readonly Color Yellow = CassetteMenuTheme.Parchment;
+        private static readonly Color Ink = CassetteMenuTheme.Maroon;
+        private static readonly Color Cream = CassetteMenuTheme.Parchment;
 
         [MenuItem("Jam/Tutorial/Kasetlere Tutorial Ekle (Kaset 1-2-3)", priority = 1)]
         private static void Run()
@@ -79,13 +79,13 @@ namespace Jam.Cassettes2D.Setup
             group.alpha = 0f;
             Transform c = canvasGo.transform;
 
-            RectTransform dim = Box(c, "Dim", Vector2.zero, Vector2.zero, new Color(0.07f, 0.03f, 0.12f, 0.9f)).rectTransform;
+            RectTransform dim = Box(c, "Dim", Vector2.zero, Vector2.zero, CassetteMenuTheme.WithAlpha(CassetteMenuTheme.Abyss, 0.9f)).rectTransform;
             dim.anchorMin = Vector2.zero;
             dim.anchorMax = Vector2.one;
             dim.offsetMin = dim.offsetMax = Vector2.zero;
 
             Image panel = Box(c, "Panel", Vector2.zero, new Vector2(1360f, 820f), Ink);
-            Effect<Shadow>(panel, new Color(1f, 0.35f, 0.55f, 0.55f), 16f);
+            Effect<Shadow>(panel, CassetteMenuTheme.WithAlpha(CassetteMenuTheme.Blood, 0.55f), 16f);
             Effect<Outline>(panel, Orange, 4f);
             Transform p = panel.transform;
 

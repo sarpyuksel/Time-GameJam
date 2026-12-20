@@ -149,6 +149,18 @@ namespace Jam.Shell.Setup
             return created;
         }
 
+        /// <summary>Katalogda olmayan parametresiz kanal (ör. EVT_ContinueRequested): mevcut GameEventSO tipinden asset.</summary>
+        public static GameEventSO EnsureGameEvent(string assetName)
+        {
+            string path = $"{U.Events}/{assetName}.asset";
+            var existing = AssetDatabase.LoadAssetAtPath<GameEventSO>(path);
+            if (existing != null) return existing;
+            var created = ScriptableObject.CreateInstance<GameEventSO>();
+            AssetDatabase.CreateAsset(created, path);
+            U.Log($"Yeni kanal: {path} (ARCHITECTURE §5.2 kataloğuna satır eklenmeli)");
+            return created;
+        }
+
         /// <summary>UI/Advance'e Enter ekler (jenerik "Enter/Esc atlar"). Action ID'leri korunur.</summary>
         public static void EnsureEnterOnAdvance()
         {

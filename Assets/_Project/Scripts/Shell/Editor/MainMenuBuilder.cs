@@ -1,4 +1,5 @@
 using Jam.Core.Events;
+using Jam.Core.State;
 using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -55,7 +56,7 @@ namespace Jam.Shell.Setup
             Button quit = Drawer(drawers, "Quit", new RectInt(78, 765, 438, 237), new RectInt(84, 759, 476, 250));
             Chain(start, save, settings, quit);
 
-            (GameObject savePanel, Button saveBack) = SavePanel(rt);
+            SaveMenuPanel savePanel = SavePanel(rt);
             AudioSettingsPanel audioPanel = MenuKit.SettingsPanel(rt);
             CreditsRoll roll = Credits(rt);
 
@@ -65,7 +66,7 @@ namespace Jam.Shell.Setup
             U.Set(menu, "startButton", start);
             U.Set(menu, "saveButton", save);
             U.Set(menu, "savePanel", savePanel);
-            U.Set(menu, "saveBackButton", saveBack);
+            U.Set(menu, "continueRequested", MenuKit.EnsureGameEvent(BootSceneBuilder.ContinueEvent));
             U.Set(menu, "settingsButton", settings);
             U.Set(menu, "quitButton", quit);
             U.Set(menu, "settingsPanel", audioPanel);
@@ -152,16 +153,45 @@ namespace Jam.Shell.Setup
             }
         }
 
-        private static (GameObject panel, Button back) SavePanel(RectTransform parent)
+        private static SaveMenuPanel SavePanel(RectTransform parent)
         {
-            RectTransform panel = Rect(parent, "SavePanel", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(820, 420));
+            RectTransform panel = Rect(parent, "SavePanel", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(860, 470));
             Image(panel, Maroon).raycastTarget = true;
             Frame(panel, Rust, 4);
             Label(Rect(panel, "Title", new Vector2(0, 1), Vector2.one, new Vector2(0.5f, 1), new Vector2(0, -28), new Vector2(0, 80)), 76, Glow, TextAlignmentOptions.Center, "KAYIT");
-            Label(Rect(panel, "Empty", new Vector2(0, 0.5f), new Vector2(1, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 10), new Vector2(-80, 80)), 56, Parchment, TextAlignmentOptions.Center, "Henüz kayıtlı oyun yok.");
-            RectTransform row = MenuKit.Column(Rect(panel, "Buttons", new Vector2(0, 0), new Vector2(1, 0), new Vector2(0.5f, 0), new Vector2(0, 36), new Vector2(-80, 80)), 0, TextAnchor.MiddleCenter);
-            Button back = MenuKit.TextButton(row, "Back", "Geri", 60, TextAlignmentOptions.Center);
-            return (panel.gameObject, back);
+            TextMeshProUGUI info = Text(Rect(panel, "Info", new Vector2(0, 0.5f), new Vector2(1, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 40), new Vector2(-80, 130)),
+                                        MenuKit.Hud, 54, Parchment, TextAlignmentOptions.Center);
+            info.textWrappingMode = TextWrappingModes.Normal;
+            RectTransform column = MenuKit.Column(Rect(panel, "Buttons", new Vector2(0, 0), new Vector2(1, 0), new Vector2(0.5f, 0), new Vector2(0, 30), new Vector2(-80, 140)), 4, TextAnchor.LowerCenter);
+            Button cont = MenuKit.TextButton(column, "Continue", "Devam Et", 60, TextAlignmentOptions.Center);
+            Button back = MenuKit.TextButton(column, "Back", "Geri", 60, TextAlignmentOptions.Center);
+
+            var save = panel.gameObject.AddComponent<SaveMenuPanel>();
+            U.Set(save, "infoLabel", info);
+            U.Set(save, "continueButton", cont);
+            U.Set(save, "backButton", back);
+            var so = new SerializedObject(save);
+            so.FindProperty("emptyText").stringValue = "Henüz kayıtlı oyun yok.";
+            so.FindProperty("savedFormat").stringValue = "Kaldığın yer:\n{0}";
+            (StoryBeat beat, string label)[] labels =
+            {
+                (StoryBeat.A1_Elevator, "Asansör"), (StoryBeat.A1_Coworker, "İş arkadaşıyla konuşma"), (StoryBeat.A1_Chores, "Mesai işleri"),
+                (StoryBeat.A2_C1_Ready, "Kaset 1 masada"), (StoryBeat.A2_C1_Return, "Kaset 1 bitti"),
+                (StoryBeat.A2_C2_Ready, "Kaset 2 masada"), (StoryBeat.A2_C2_Return, "Kaset 2 bitti"),
+                (StoryBeat.A2_C3_Ready, "Kaset 3 masada"), (StoryBeat.A2_C3_Return, "Kaset 3 bitti"),
+                (StoryBeat.A3_Confrontation, "Kapıdaki hayalet"),
+            };
+            SerializedProperty list = so.FindProperty("labels");
+            list.arraySize = labels.Length;
+            for (int i = 0; i < labels.Length; i++)
+            {
+                SerializedProperty e = list.GetArrayElementAtIndex(i);
+                e.FindPropertyRelative("beat").intValue = (int)labels[i].beat;
+                e.FindPropertyRelative("label").stringValue = labels[i].label;
+            }
+            so.ApplyModifiedPropertiesWithoutUndo();
+            panel.gameObject.SetActive(false);
+            return save;
         }
 
         /// <summary>Tasarım dokusunu sprite olarak alır (nokta filtre, sıkıştırmasız: piksel sanat bozulmasın).</summary>

@@ -26,9 +26,9 @@ namespace Jam.Editor.Office3D
 
         private static readonly (string box, string conversation, string prompt)[] Chores =
         {
-            ("GB_Vending", "a1_chore_vending", "[E] İçecek al"),
-            ("GB_Papers", "a1_chore_stamp", "[E] Mühürle"),
-            ("GB_Phone", "a1_chore_phone", "[E] Telefona bak"),
+            ("GB_Vending", "a1_chore_water", "[E] Su al"),       // Jam > Setup > 26 sebilin önüne taşır
+            ("GB_Papers", "a1_chore_stamp", "[E] Evrakları mühürle"),
+            ("GB_Phone", "a1_chore_printer", "[E] Yazıcıyı çalıştır"), // Jam > Setup > 26 yazıcının önüne taşır
         };
         private const string CassettePrompt = "[E] Kaseti tak";
 

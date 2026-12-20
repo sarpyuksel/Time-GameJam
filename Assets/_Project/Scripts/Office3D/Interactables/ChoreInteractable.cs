@@ -7,7 +7,8 @@ using UnityEngine.Events;
 namespace Jam.Office3D.Interactables
 {
     /// <summary>
-    /// Perde 1'in monoton görevleri (otomat, mühür, telefon). Yalnız A1_Chores'ta ve bir kez yapılır.
+    /// Perde 1'in monoton görevleri (mühür → su → yazıcı). Yalnız A1_Chores'ta ve bir kez yapılır;
+    /// "requires" doluysa önce o görev bitmelidir (sıra).
     /// Bitince soluklaşır ve OfficeDirector'a UnityEvent ile bildirir (aynı sahne, ARCHITECTURE §6.1).
     /// </summary>
     public sealed class ChoreInteractable : InteractableBase
@@ -18,6 +19,7 @@ namespace Jam.Office3D.Interactables
 
         [SerializeField] private TimelineStateSO timeline;
         [SerializeField] private string conversationId;
+        [SerializeField] private ChoreInteractable requires;
         [SerializeField] private Renderer[] fadeRenderers;
         [SerializeField] private Color doneTint = new Color(0.45f, 0.45f, 0.5f);
         [SerializeField] private float fadeDuration = 0.6f;
@@ -39,7 +41,7 @@ namespace Jam.Office3D.Interactables
 
         public override bool CanInteract(GameObject interactor)
         {
-            return !IsDone && timeline != null && timeline.CurrentBeat == StoryBeat.A1_Chores;
+            return !IsDone && timeline != null && timeline.CurrentBeat == StoryBeat.A1_Chores && (requires == null || requires.IsDone);
         }
 
         protected override void OnInteract(GameObject interactor)

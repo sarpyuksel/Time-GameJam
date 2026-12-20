@@ -3,6 +3,7 @@ using Jam.Core.Data;
 using Jam.Core.Events;
 using Jam.Core.State;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 
 namespace Jam.Office3D.Diagnostics
@@ -47,6 +48,13 @@ namespace Jam.Office3D.Diagnostics
 
         private void OnEnable()
         {
+            // Oyun _Boot'tan açıldıysa gerçek DialogueService orada; ikisi birden çalışırsa satırlar iki kez görünür
+            // ve stub'ın erken "bitti"si hikâyeyi öne alır. Yalnız Office_3D tek başına oynatılınca çalışır.
+            if (SceneManager.GetSceneByName(SceneNames.Boot).isLoaded)
+            {
+                enabled = false;
+                return;
+            }
             if (dialogueRequested != null) dialogueRequested.Raised += OnRequested;
             if (advanceAction == null) return;
             advanceAction.action.Enable();

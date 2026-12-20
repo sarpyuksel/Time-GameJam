@@ -63,6 +63,33 @@
       "lines": [
         { "speaker": "player", "text": "[PLACEHOLDER] Bu kaset... az önce burada değildi. Üstünde bir top çizimi var.", "delay": 0.0 }
       ]
+    },
+    {
+      "id": "a2_c1_return",
+      "type": "dialogue",
+      "contact": "",
+      "clock": "",
+      "lines": [
+        { "speaker": "player", "text": "[PLACEHOLDER] Elimde top yok... sadece buruşmuş bir fatura. Çöpe gitsin.", "delay": 0.0 }
+      ]
+    },
+    {
+      "id": "a2_c2_return_sms",
+      "type": "sms",
+      "contact": "girlfriend",
+      "clock": "01:29",
+      "lines": [
+        { "speaker": "girlfriend", "text": "[PLACEHOLDER] Hâlâ ofiste misin? Saat çok geç oldu.", "delay": 0.0 }
+      ]
+    },
+    {
+      "id": "a2_c3_return",
+      "type": "dialogue",
+      "contact": "",
+      "clock": "",
+      "lines": [
+        { "speaker": "player", "text": "[PLACEHOLDER] Antik kalıntı aramak isterken bu klasörlerin altında kendim fosilleştim.", "delay": 0.0 }
+      ]
     }
   ]
 }

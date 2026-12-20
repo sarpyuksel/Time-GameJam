@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8355d0951e0effd4dbe4d04f568e80f1, type: 3}
+  m_Name: TUT_K2
+  m_EditorClassIdentifier: Jam.Cassettes2D::Jam.Cassettes2D.CassetteTutorialSO
+  header: "KASET 2  -  SANAT AT\xD6LYES\u0130"
+  pages:
+  - title: "G\xF6rev"
+    rows:
+    - keys: []
+      text: "Gelen fi\u015Fteki resmi katman katman, alttan \xFCste bas."
+    - keys: []
+      text: "Fi\u015F 5 saniye sonra kaybolur: resmi akl\u0131nda tut!"
+    - keys: []
+      text: '5 resim var: Kolay, Orta, Zor. Hepsini bitirince kaset biter.'
+  - title: "Tu\u015Flar"
+    rows:
+    - keys:
+      - 1 - 7
+      text: "Renk se\xE7."
+    - keys:
+      - Q - I
+      text: "Kal\u0131p se\xE7 (Q W E R T Y U I)."
+    - keys:
+      - Space
+      text: "Se\xE7ti\u011Fin renk ve kal\u0131b\u0131 ka\u011F\u0131da bas."
+    - keys:
+      - Enter
+      text: Biten resmi teslim et.
+    - keys:
+      - Backspace
+      text: "Ka\u011F\u0131d\u0131 temizle, ba\u015Ftan ba\u015Fla."
+  - title: Dikkat
+    rows:
+    - keys: []
+      text: "Yanl\u0131\u015F bask\u0131 2 saniye g\xF6t\xFCr\xFCr, fi\u015F bir anl\u0131\u011F\u0131na g\xF6r\xFCn\xFCr."
+    - keys: []
+      text: "S\xFCre biterse ayn\u0131 resim ba\u015Ftan ba\u015Flar."
+    - keys: []
+      text: Eksik resim teslim edilmez.
+  nextHint: "Devam  \u25BA   Space / Enter"
+  startHint: "Ba\u015Fla  \u25BA   Space / Enter"
+  pageFormat: '{0} / {1}'

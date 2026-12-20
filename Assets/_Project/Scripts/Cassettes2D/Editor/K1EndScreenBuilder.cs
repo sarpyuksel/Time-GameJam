@@ -15,12 +15,12 @@ namespace Jam.Cassettes2D.Setup
     {
         private const string DialoguePath = K1SetupUtil.Root + "/Data/Dialogue/_placeholder_c1.json";
         private const string ConversationId = "c1_ghost_end";
-        private static readonly Color Orange = new Color(1f, 0.55f, 0.2f);
-        private static readonly Color Pink = new Color(1f, 0.45f, 0.65f);
-        private static readonly Color Yellow = new Color(1f, 0.85f, 0.3f);
-        private static readonly Color Purple = new Color(0.45f, 0.2f, 0.6f);
-        private static readonly Color Ink = new Color(0.11f, 0.07f, 0.16f);
-        private static readonly Color Cream = new Color(0.97f, 0.91f, 0.78f);
+        private static readonly Color Orange = CassetteMenuTheme.Lamp; // çekmece teması (ana menü)
+        private static readonly Color Pink = CassetteMenuTheme.Glow;
+        private static readonly Color Yellow = CassetteMenuTheme.Parchment;
+        private static readonly Color Purple = CassetteMenuTheme.Blood;
+        private static readonly Color Ink = CassetteMenuTheme.Maroon;
+        private static readonly Color Cream = CassetteMenuTheme.Parchment;
         private static readonly Color GhostBlue = new Color(0.7f, 0.85f, 1f);
 
         public static void Build(Transform root, CassetteGoal goal)
@@ -40,7 +40,7 @@ namespace Jam.Cassettes2D.Setup
             Transform c = canvasGo.transform;
 
             // --- Arka plan: karartma, gün batımı şeritleri, köşe OSD'si ---
-            Stretch(Box(c, "Dim", Vector2.zero, Vector2.zero, new Color(0.07f, 0.03f, 0.12f, 0.88f)).rectTransform);
+            Stretch(Box(c, "Dim", Vector2.zero, Vector2.zero, CassetteMenuTheme.WithAlpha(CassetteMenuTheme.Abyss, 0.88f)).rectTransform);
             Color[] bands = { Yellow, Orange, Pink, Purple };
             for (int i = 0; i < bands.Length; i++) Band(c, "SunsetBand" + i, 40f + i * 22f, 12f, bands[i]);
             Corner(Text(c, "OSD_Play", Vector2.zero, new Vector2(400f, 70f), 46, Color.white, TextAlignmentOptions.Left, "► PLAY"),
@@ -50,7 +50,7 @@ namespace Jam.Cassettes2D.Setup
 
             // --- Panel ---
             Image panel = Box(c, "Panel", new Vector2(0f, 20f), new Vector2(1360f, 760f), Ink);
-            Effect<Shadow>(panel, new Color(1f, 0.35f, 0.55f, 0.55f), 16f);
+            Effect<Shadow>(panel, CassetteMenuTheme.WithAlpha(CassetteMenuTheme.Blood, 0.55f), 16f);
             Effect<Outline>(panel, Orange, 4f);
             Transform p = panel.transform;
 
@@ -105,7 +105,7 @@ namespace Jam.Cassettes2D.Setup
         /// <summary>Kaset çizimi: gövde, etiket (kaset adı burada yazar), renk şeritleri, pencere ve dönen iki makara.</summary>
         private static TMP_Text BuildCassette(Transform parent, Vector2 pos)
         {
-            Image body = Box(parent, "Cassette", pos, new Vector2(460f, 290f), new Color(0.22f, 0.17f, 0.27f));
+            Image body = Box(parent, "Cassette", pos, new Vector2(460f, 290f), CassetteMenuTheme.Wine);
             Effect<Outline>(body, new Color(0f, 0f, 0f, 0.6f), 4f);
             Transform b = body.transform;
             Box(b, "Label", new Vector2(0f, 62f), new Vector2(410f, 130f), Cream);
@@ -117,10 +117,10 @@ namespace Jam.Cassettes2D.Setup
             name.fontSizeMin = 20f;
             name.fontSizeMax = 40f;
 
-            Box(b, "Window", new Vector2(0f, -60f), new Vector2(250f, 80f), new Color(0.07f, 0.04f, 0.1f));
+            Box(b, "Window", new Vector2(0f, -60f), new Vector2(250f, 80f), CassetteMenuTheme.Abyss);
             Reel(b, new Vector2(-80f, -60f));
             Reel(b, new Vector2(80f, -60f));
-            Box(b, "Bottom", new Vector2(0f, -128f), new Vector2(300f, 34f), new Color(0.3f, 0.24f, 0.36f));
+            Box(b, "Bottom", new Vector2(0f, -128f), new Vector2(300f, 34f), CassetteMenuTheme.Bark);
             return name;
         }
 
@@ -140,7 +140,7 @@ namespace Jam.Cassettes2D.Setup
 
         private static void BuildGhostPortrait(Transform parent, Vector2 pos)
         {
-            Image frame = Box(parent, "GhostPortrait", pos, new Vector2(150f, 150f), new Color(0.16f, 0.12f, 0.24f));
+            Image frame = Box(parent, "GhostPortrait", pos, new Vector2(150f, 150f), CassetteMenuTheme.Wine);
             Effect<Outline>(frame, GhostBlue, 3f);
             Image ghost = Box(frame.transform, "Ghost", new Vector2(0f, -8f), new Vector2(96f, 116f), GhostBlue);
             ghost.color = new Color(GhostBlue.r, GhostBlue.g, GhostBlue.b, 0.85f);

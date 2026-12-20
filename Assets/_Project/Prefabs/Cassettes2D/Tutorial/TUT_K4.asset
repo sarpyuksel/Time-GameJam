@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8355d0951e0effd4dbe4d04f568e80f1, type: 3}
+  m_Name: TUT_K4
+  m_EditorClassIdentifier: Jam.Cassettes2D::Jam.Cassettes2D.CassetteTutorialSO
+  header: KASET 4  -  NASIL OYNANIR
+  pages:
+  - title: Hareket
+    rows:
+    - keys:
+      - W
+      - A
+      - S
+      - D
+      text: "Y\xFCr\xFC."
+    - keys:
+      - Fare
+      text: "Etraf\u0131na bak."
+    - keys: []
+      text: "Bah\xE7ede onu bul ve ona sar\u0131l: \xFCst\xFCne y\xFCr\xFCmen yeterli."
+  - title: Eski Ben
+    rows:
+    - keys: []
+      text: "Her 6 saniyede bir, son 6 saniyelik y\xFCr\xFCy\xFC\u015F\xFCn bir g\xF6lgeye d\xF6n\xFC\u015F\xFCr ve ayn\u0131 yolu tekrar tekrar y\xFCr\xFCr."
+    - keys: []
+      text: "En fazla 4 g\xF6lge olur; yenisi gelince en eskisi kaybolur."
+    - keys: []
+      text: "G\xF6lgene de\u011Fersen eski h\xE2line yakalan\u0131rs\u0131n ve kaset ba\u015Ftan ba\u015Flar."
+  - title: Hedef
+    rows:
+    - keys: []
+      text: "10 kez sar\u0131l, kaset biter."
+    - keys: []
+      text: "Her sar\u0131lmadan sonra bah\xE7ede ba\u015Fka bir yere ge\xE7er."
+    - keys: []
+      text: "Sol \xFCstte: sar\u0131lma say\u0131s\u0131, g\xF6lge say\u0131s\u0131, yeni g\xF6lgeye kalan s\xFCre."
+  nextHint: "Devam  \u25BA   Space / Enter"
+  startHint: "Ba\u015Fla  \u25BA   Space / Enter"
+  pageFormat: '{0} / {1}'

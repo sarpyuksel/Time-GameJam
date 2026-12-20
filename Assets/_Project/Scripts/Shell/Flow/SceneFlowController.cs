@@ -7,7 +7,7 @@ using UnityEngine;
 namespace Jam.Shell
 {
     /// <summary>
-    /// Sahne akışı (B-03): menü → ofis, ofis ↔ kaset (ARCHITECTURE §7.1/§7.2), final → menü. AdvanceTo çağırabilen 2. yönetmen.
+    /// Sahne akışı (B-03): menü → ofis (yeni oyun ya da kayıttan devam: SaveSlot'taki beat), ofis ↔ kaset (ARCHITECTURE §7.1/§7.2), final → menü. AdvanceTo çağırabilen 2. yönetmen.
     /// Aynı anda tek geçiş: meşgulken gelen istek uyarıyla yok sayılır. Geçiş boyunca input kilitli.
     /// </summary>
     public sealed class SceneFlowController : MonoBehaviour
@@ -17,6 +17,7 @@ namespace Jam.Shell
         [SerializeField] private GameBootstrap bootstrap;
         [SerializeField] private VhsTransition vhs;
         [SerializeField] private GameEventSO newGameRequested;
+        [SerializeField] private GameEventSO continueRequested;
         [SerializeField] private GameEventSO gameFinished;
         [SerializeField] private GameEventSO creditsRequested;
         [SerializeField] private CassetteEventSO cassetteEnterRequested;
@@ -43,6 +44,7 @@ namespace Jam.Shell
         private void OnEnable()
         {
             if (newGameRequested != null) newGameRequested.Raised += OnNewGame;
+            if (continueRequested != null) continueRequested.Raised += OnContinue;
             if (gameFinished != null) gameFinished.Raised += OnGameFinished;
             if (cassetteEnterRequested != null) cassetteEnterRequested.Raised += OnCassetteEnter;
             if (cassetteCompleted != null) cassetteCompleted.Raised += OnCassetteCompleted;
@@ -51,6 +53,7 @@ namespace Jam.Shell
         private void OnDisable()
         {
             if (newGameRequested != null) newGameRequested.Raised -= OnNewGame;
+            if (continueRequested != null) continueRequested.Raised -= OnContinue;
             if (gameFinished != null) gameFinished.Raised -= OnGameFinished;
             if (cassetteEnterRequested != null) cassetteEnterRequested.Raised -= OnCassetteEnter;
             if (cassetteCompleted != null) cassetteCompleted.Raised -= OnCassetteCompleted;
@@ -63,7 +66,8 @@ namespace Jam.Shell
 
         public void LoadMainMenu() => Run(MainMenuRoutine(), "ana menü");
 
-        private void OnNewGame() => Run(NewGameRoutine(), "yeni oyun");
+        private void OnNewGame() => Run(NewGameRoutine(StoryBeat.A1_Elevator), "yeni oyun");
+        private void OnContinue() => Run(NewGameRoutine(SaveSlot.HasSave ? SaveSlot.Load() : StoryBeat.A1_Elevator), "kayıttan devam");
         private void OnGameFinished() => Run(FinalRoutine(), "final");
         private void OnCassetteEnter(CassetteDefinitionSO cassette) => Run(EnterRoutine(cassette), "kasete giriş");
         private void OnCassetteCompleted(CassetteDefinitionSO cassette) => Run(ReturnRoutine(cassette != null ? cassette : currentCassette), "kasetten dönüş");
@@ -92,14 +96,14 @@ namespace Jam.Shell
         private void Lock() { if (inputLock != null) inputLock.Acquire(this); }
 
         // --- Akışlar (adımlar FlowSteps'te) ---
-        private IEnumerator NewGameRoutine()
+        private IEnumerator NewGameRoutine(StoryBeat start)
         {
             yield return steps.Insert();
             yield return SceneOps.Unload(SceneNames.MainMenu);
             bootstrap.ResetStory();
             Lock(); // ResetStory kilidi sıfırladı; geçiş bitene kadar yeniden kilitle
             yield return steps.OpenOffice();
-            timeline.AdvanceTo(StoryBeat.A1_Elevator);
+            timeline.AdvanceTo(start); // ofis her beat'ten kurulabilir (OfficeDirector.ApplyBeat idempotent)
             yield return steps.Reveal(officeMusic);
         }
 

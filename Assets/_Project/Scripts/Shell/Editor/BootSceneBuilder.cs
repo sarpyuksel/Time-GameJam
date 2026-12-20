@@ -20,6 +20,8 @@ namespace Jam.Shell.Setup
     /// </summary>
     internal static class BootSceneBuilder
     {
+        public const string ContinueEvent = "EVT_ContinueRequested";
+
         private const string BootPath = U.Root + "/Scenes/_Boot.unity";
         private const string TimelinePath = U.Root + "/ScriptableObjects/State/TimelineState.asset";
 
@@ -67,6 +69,8 @@ namespace Jam.Shell.Setup
             U.Set(flow, "bootstrap", bootstrap);
             U.Set(flow, "vhs", vhs);
             U.Set(flow, "newGameRequested", U.Evt<GameEventSO>("EVT_NewGameRequested"));
+            U.Set(flow, "continueRequested", MenuKit.EnsureGameEvent(ContinueEvent));
+            U.Set(flow.gameObject.AddComponent<SaveRecorder>(), "beatChanged", U.Evt<StoryBeatEventSO>("EVT_BeatChanged"));
             U.Set(flow, "gameFinished", U.Evt<GameEventSO>("EVT_GameFinished"));
             U.Set(flow, "creditsRequested", U.Evt<GameEventSO>("EVT_CreditsRequested"));
             U.Set(flow, "cassetteEnterRequested", U.Evt<CassetteEventSO>("EVT_CassetteEnterRequested"));

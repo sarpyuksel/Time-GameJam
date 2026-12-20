@@ -11,7 +11,7 @@ using U = Jam.Cassettes2D.Setup.K1SetupUtil;
 namespace Jam.Cassettes2D.Setup
 {
     /// <summary>
-    /// "Jam > Tutorial > Kasetlere Tutorial Ekle": Cassette_1/2/3 sahnelerine kaset başı "Nasıl oynanır" kartını kurar
+    /// "Jam > Tutorial > Kasetlere Tutorial Ekle": Cassette_1/2/3/4 sahnelerine kaset başı "Nasıl oynanır" kartını kurar
     /// (Overlay canvas, Sort Order 110: HUD 50 &lt; bu &lt; kaset sonu 120 &lt; VHS 200). Metinler TutorialContent'ten
     /// TUT_K{n}.asset'e yazılır. Tekrar çalıştırılabilir: eski UI_Tutorial silinip yeniden kurulur.
     /// </summary>
@@ -25,7 +25,7 @@ namespace Jam.Cassettes2D.Setup
         private static readonly Color Ink = CassetteMenuTheme.Maroon;
         private static readonly Color Cream = CassetteMenuTheme.Parchment;
 
-        [MenuItem("Jam/Tutorial/Kasetlere Tutorial Ekle (Kaset 1-2-3)", priority = 1)]
+        [MenuItem("Jam/Tutorial/Kasetlere Tutorial Ekle (Kaset 1-2-3-4)", priority = 1)]
         private static void Run()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) { U.Error("Önce Play'den çık."); return; }
@@ -33,12 +33,14 @@ namespace Jam.Cassettes2D.Setup
             string previous = SceneManager.GetActiveScene().path;
             U.EnsureFolder(Folder);
 
-            Build("Cassette_1", Content("TUT_K1", TutorialContent.K1Header, TutorialContent.K1()), false);
-            Build("Cassette_2", Content("TUT_K2", TutorialContent.K2Header, TutorialContent.K2()), true);
-            Build("Cassette_3", Content("TUT_K3", TutorialContent.K3Header, TutorialContent.K3()), false);
+            Build("Cassette_1", Content("TUT_K1", TutorialContent.K1Header, TutorialContent.K1()), null);
+            Build("Cassette_2", Content("TUT_K2", TutorialContent.K2Header, TutorialContent.K2()), typeof(PressGame));
+            Build("Cassette_3", Content("TUT_K3", TutorialContent.K3Header, TutorialContent.K3()), null);
+            // K4: kart açıkken oyuncu durur; gölge kaydı çalışırsa 6 sn sonra gölge oyuncunun üstünde doğup onu yakalar.
+            Build("Cassette_4", Content("TUT_K4", TutorialContent.K4Header, TutorialContent.K4()), typeof(C4.C4ShadowRecorder));
 
             if (!string.IsNullOrEmpty(previous)) EditorSceneManager.OpenScene(previous, OpenSceneMode.Single);
-            U.Log("Tutorial kuruldu: Cassette_1, Cassette_2, Cassette_3.");
+            U.Log("Tutorial kuruldu: Cassette_1, Cassette_2, Cassette_3, Cassette_4.");
         }
 
         private static CassetteTutorialSO Content(string assetName, string header, CassetteTutorialSO.Page[] pages)
@@ -56,7 +58,7 @@ namespace Jam.Cassettes2D.Setup
             return so;
         }
 
-        private static void Build(string sceneName, CassetteTutorialSO content, bool holdPressGame)
+        private static void Build(string sceneName, CassetteTutorialSO content, System.Type hold)
         {
             string contentPath = AssetDatabase.GetAssetPath(content);
             Scene scene = EditorSceneManager.OpenScene($"{U.Root}/Scenes/{sceneName}.unity", OpenSceneMode.Single);
@@ -124,12 +126,12 @@ namespace Jam.Cassettes2D.Setup
             U.Set(tutorial, "advanceAction", SetupControls2D.Ref("UI/Advance"));
             U.Set(tutorial, "inputLock", U.Load<InputLockSO>(U.Root + "/ScriptableObjects/State/InputLock.asset"));
             U.Set(tutorial, "playSfx", U.Evt<AudioCueEventSO>("EVT_PlaySfx"));
-            PressGame press = null;
-            if (holdPressGame)
+            Behaviour held = null;
+            if (hold != null)
                 foreach (GameObject go in scene.GetRootGameObjects())
-                    if ((press = go.GetComponentInChildren<PressGame>(true)) != null) break;
-            if (holdPressGame && press == null) U.Error($"{sceneName}: PressGame bulunamadı, süre tutulamayacak.");
-            if (press != null) U.SetArray(tutorial, "holdUntilClosed", press);
+                    if ((held = go.GetComponentInChildren(hold, true) as Behaviour) != null) break;
+            if (hold != null && held == null) U.Error($"{sceneName}: {hold.Name} bulunamadı, kart açıkken durdurulamayacak.");
+            if (held != null) U.SetArray(tutorial, "holdUntilClosed", held);
             else U.SetArray(tutorial, "holdUntilClosed");
 
             EditorSceneManager.MarkSceneDirty(scene);

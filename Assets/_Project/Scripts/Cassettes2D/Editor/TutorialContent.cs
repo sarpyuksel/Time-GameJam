@@ -6,7 +6,7 @@ namespace Jam.Cassettes2D.Setup
 {
     /// <summary>
     /// Kaset tutorial metinleri (editor builder: metin burada yazılır, asset'e aktarılır). Tuşlar Controls_2D_UI'dan;
-    /// K3 şu an C3DebugMover tuşlarıyla (Sarp'ın test hareketi) — tuşlar değişirse burayı güncelle ve menüyü yeniden çalıştır.
+    /// K4 Controls_3D (WASD + fare); K3 şu an C3DebugMover tuşlarıyla (Sarp'ın test hareketi) — tuşlar değişirse burayı güncelle ve menüyü yeniden çalıştır.
     /// </summary>
     internal static class TutorialContent
     {
@@ -70,6 +70,23 @@ namespace Jam.Cassettes2D.Setup
                 R("Duvarların içinde gizli fosiller var. Hepsini bulunca sunak kapısı açılır."),
                 R("Antik çağda dikenler ve ok atan muhafızlar tehlikeli; Yıkık çağda zararsızlar."),
                 R("Bir şeyin içine düşecek şekilde çağ değiştiremezsin.")),
+        };
+
+        public const string K4Header = "KASET 4  -  NASIL OYNANIR";
+        public static Page[] K4() => new[]
+        {
+            P("Hareket",
+                R("Yürü.", "W", "A", "S", "D"),
+                R("Etrafına bak.", "Fare"),
+                R("Bahçede onu bul ve ona sarıl: üstüne yürümen yeterli.")),
+            P("Eski Ben",
+                R("Her 6 saniyede bir, son 6 saniyelik yürüyüşün bir gölgeye dönüşür ve aynı yolu tekrar tekrar yürür."),
+                R("En fazla 4 gölge olur; yenisi gelince en eskisi kaybolur."),
+                R("Gölgene değersen eski hâline yakalanırsın ve kaset baştan başlar.")),
+            P("Hedef",
+                R("10 kez sarıl, kaset biter."),
+                R("Her sarılmadan sonra bahçede başka bir yere geçer."),
+                R("Sol üstte: sarılma sayısı, gölge sayısı, yeni gölgeye kalan süre.")),
         };
     }
 }

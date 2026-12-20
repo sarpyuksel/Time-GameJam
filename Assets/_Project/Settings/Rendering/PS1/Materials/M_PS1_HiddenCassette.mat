@@ -43,7 +43,7 @@ Material:
     - _WorldUV: 0
     m_Colors:
     - _BaseColor: {r: 0.9411765, g: 0.627451, b: 0.29411766, a: 1}
-    - _EmissionColor: {r: 0.42352942, g: 0.28235295, b: 0.13235295, a: 1}
+    - _EmissionColor: {r: 0.09411765, g: 0.0627451, b: 0.029411767, a: 1}
     - _SnapGrid: {r: 160, g: 90, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

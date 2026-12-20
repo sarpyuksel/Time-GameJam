@@ -142,8 +142,7 @@ namespace Jam.Editor.Office3D
 
             Material cardboard = L.Flat("Cardboard", new Color(0.8f, 0.58f, 0.34f));
             Act1Props.Local(figure, "CarriedBox", new Vector3(0f, 1.0f, 0.3f), new Vector3(0.46f, 0.3f, 0.34f), cardboard);
-            for (int i = 0; i < 3; i++)
-                Act1Props.Local(figure, $"BoxCassette{i}", new Vector3(-0.12f + i * 0.12f, 1.18f, 0.3f + (i - 1) * 0.04f), new Vector3(0.1f, 0.07f, 0.02f), OfficeMaterials.Get("Housing"));
+            // Kutu boş: hayalet kasetleri getirmez, kasetler odada saklıdır (Jam > Setup > 25).
         }
 
         private static Transform Descendant(Transform root, string name) =>

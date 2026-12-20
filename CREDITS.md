@@ -38,6 +38,7 @@
 | Interface Sounds | Kenney | https://kenney.nl/assets/interface-sounds | CC0 1.0 | `Assets/ThirdParty/Kenney_InterfaceSounds/` (lisans: `License.txt`) | 2026-12-18 |
 | Impact Sounds | Kenney | https://kenney.nl/assets/impact-sounds | CC0 1.0 | `Assets/ThirdParty/Kenney_ImpactSounds/` (lisans: `License.txt`) | 2026-12-18 |
 | Hayalet uğultusu (AMB_GhostDrone, ffmpeg ile sentezlendi) | Bilge (ekip, kendi üretimi) | - | Ekibin kendi işi | `Assets/_Project/Audio/Ambience/AMB_GhostDrone.wav` (oda kilitlenince çalar) | 2026-12-20 |
+| Kaset 1 oyuncu animasyonları (durma 2, yürüme 8, zıplama 14 kare) ve basketbol topu | Ekip (Bilge'nin paylaştığı çizimler) | - | Ekibin kendi işi | `Assets/_Project/Art/Cassettes2D/C1_Basketball/` (Jam > Kaset 1 > Karakter Animasyonlarini Kur) | 2026-12-20 |
 | VT323 (font) | Peter Hull | https://fonts.google.com/specimen/VT323 | SIL Open Font License 1.1 | `Assets/ThirdParty/GoogleFonts_VT323/` (lisans: `OFL.txt`) | 2026-12-18 |
 | Pixelify Sans (font) | Stefie Justprince | https://fonts.google.com/specimen/Pixelify+Sans | SIL Open Font License 1.1 | `Assets/ThirdParty/GoogleFonts_PixelifySans/` (lisans: `OFL.txt`) | 2026-12-18 |
 | Carpet016 (doku, ofis halısı) | ambientCG (Lennart Demes) | https://ambientcg.com/view?id=Carpet016 | CC0 1.0 | `Assets/ThirdParty/AmbientCG_OfficeTextures/T_Carpet016.png` (lisans: `LICENSE.txt`) | 2026-12-18 |

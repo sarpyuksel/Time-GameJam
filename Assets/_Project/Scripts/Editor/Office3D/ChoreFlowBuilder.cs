@@ -85,6 +85,8 @@ namespace Jam.Editor.Office3D
             BuildHints(group, a);
             PromptCassettes(graybox);
             HideEarlyApparition(sceneRoot.transform);
+            foreach (Transform box in sceneRoot.GetComponentsInChildren<Transform>(true).Where(t => t.name == "CarriedBox").ToArray())
+                Object.DestroyImmediate(box.gameObject); // hayalet kasetleri getirmez: elinde kutu olmasın
             SuspendWithOffice(sceneRoot, canvas);
 
             EditorSceneManager.MarkSceneDirty(scene);

@@ -1,0 +1,5 @@
+GAME READY OFFICE ASSET PACK - Oxygen (oxygen3d)
+https://oxygen3d.itch.io/game-ready-office-pack
+Asset license: Creative Commons Zero v1.0 Universal (CC0) - itch.io sayfasindaki "Asset license" alani.
+Paketin kendi notu: dokular ambientCG (CC0) kaynakli, modeller elle yapilmis, grafiklerde yapay zeka destegi var.
+Projeye yalnizca FBX model ve iki renk (Basecolor) dokusu alindi; materyalleri PS1 shader ile kod uretir.

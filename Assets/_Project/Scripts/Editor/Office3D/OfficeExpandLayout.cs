@@ -85,7 +85,7 @@ namespace Jam.Editor.Office3D
             ("GB_Light_RoomBL", V(-4f, 2.9f, 7.5f)),
             ("GB_Light_RoomBR", V(4f, 2.9f, 7.5f)),
         };
-        public const float RoomLightIntensity = 2.6f;
+        public const float RoomLightIntensity = 1.9f;
         public const float RoomLightRange = 9.5f;
         public static readonly Color Ambient = new Color(0.34f, 0.38f, 0.45f);
         public const float RoomFog = 0.018f;

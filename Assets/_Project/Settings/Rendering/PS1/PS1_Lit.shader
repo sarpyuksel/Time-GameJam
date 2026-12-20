@@ -13,10 +13,10 @@ Shader "Jam/PS1_Lit"
         [Toggle] _Unlit ("Unlit (ışıktan etkilenmez)", Float) = 0
         [Toggle] _WorldUV ("World UV (kutu eşleme)", Float) = 0
         _WorldTiling ("World UV Tiling (1/m)", Float) = 0.5
-        _SnapStrength ("Vertex Snap Strength", Range(0, 1)) = 1
+        _SnapStrength ("Vertex Snap Strength", Range(0, 1)) = 0
         _SnapGrid ("Snap Grid (x, y)", Vector) = (160, 90, 0, 0)
-        _DitherStrength ("Dither Strength", Range(0, 1)) = 0.6
-        _ColorLevels ("Color Levels", Float) = 32
+        _DitherStrength ("Dither Strength", Range(0, 1)) = 0
+        _ColorLevels ("Color Levels", Float) = 256
         [Enum(UnityEngine.Rendering.CullMode)] _Cull ("Cull", Float) = 2
         _FogAmount ("Fog Amount (1 = sahne sisi tam)", Range(0, 1)) = 1
     }

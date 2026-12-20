@@ -10,7 +10,7 @@ namespace Jam.Editor.Office3D
 {
     /// <summary>
     /// Kasetler masada değil, odanın farklı yerlerinde: 1 cam duvarın pervazında, 2 oturma köşesindeki sehpada,
-    /// 3 giriş köşesindeki açık karton kutunun içinde. Her kaset yalnız kendi "Ready" beat'inde görünür (BeatVisibility)
+    /// 3 giriş köşesindeki açık karton kutunun içinde. Parlamaları çok hafiftir (saklı); Jam > Setup > 25 oda kilitlenince aranır. Her kaset yalnız kendi "Ready" beat'inde görünür (BeatVisibility)
     /// ve bulununca [E] ile doğrudan oynatılır. Masadaki kasetçalar artık kaset başlatmaz (etkileşim katmanından çıkar).
     /// </summary>
     internal static class HiddenCassettes
@@ -52,7 +52,7 @@ namespace Jam.Editor.Office3D
             var template = new SerializedObject(firstVis);
             Object timeline = template.FindProperty("timeline").objectReferenceValue;
             Object beatChanged = template.FindProperty("beatChanged").objectReferenceValue;
-            Material material = L.Ensure("HiddenCassette", new L.Spec(null, P.Amber, 0f, P.Hdr(P.Amber, 0.45f)));
+            Material material = L.Ensure("HiddenCassette", new L.Spec(null, P.Amber, 0f, P.Hdr(P.Amber, 0.1f)));
 
             foreach (Hide hide in Hides)
             {

@@ -33,17 +33,17 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _ColorLevels: 32
+    - _ColorLevels: 256
     - _Cull: 2
-    - _DitherStrength: 0.6
+    - _DitherStrength: 0
     - _FogAmount: 1
-    - _SnapStrength: 1
+    - _SnapStrength: 0
     - _Unlit: 0
     - _WorldTiling: 0.5
     - _WorldUV: 0
     m_Colors:
     - _BaseColor: {r: 0.9411765, g: 0.627451, b: 0.29411766, a: 1}
-    - _EmissionColor: {r: 0.42352942, g: 0.28235295, b: 0.13235295, a: 1}
+    - _EmissionColor: {r: 0.09411765, g: 0.0627451, b: 0.029411767, a: 1}
     - _SnapGrid: {r: 160, g: 90, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

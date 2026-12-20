@@ -23,7 +23,7 @@ namespace Jam.Editor.Office3D
         // Kendi kuralıyla elle ayarlanan ya da kaydırılmaması gereken dallar.
         private static readonly HashSet<string> Skip = new HashSet<string>
         {
-            "Shell", "Cubicles", ExpansionName, Act1ReferenceBuilder.GroupName, "Dust", "ENV_City", "Player", "Lights", "Lighting", "Main Camera", "RetroCanvas", "ScreenClearCamera",
+            "Shell", "Cubicles", ExpansionName, Act1ReferenceBuilder.GroupName, "PackRoom", "PackCorridor", "Dust", "ENV_City", "Player", "Lights", "Lighting", "Main Camera", "RetroCanvas", "ScreenClearCamera",
         };
 
         [MenuItem(JamSetupUtil.MenuRoot + "18 - Ofisi Buyut + Kasetleri Sakla", priority = 118)]

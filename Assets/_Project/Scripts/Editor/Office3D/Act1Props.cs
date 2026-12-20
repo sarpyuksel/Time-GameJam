@@ -6,17 +6,13 @@ namespace Jam.Editor.Office3D
 {
     /// <summary>
     /// Perde 1 referans görsellerine yakın, kutulardan yapılmış PS1 eşyaları (yer tutucu; sonra modelle değişir):
-    /// ahşap kaplı asansör + kubbe lamba + kat göstergesi, koridor kapıları, çıkış tabelası, yangın tüpü, tüplü monitör,
-    /// mühür, çekmece dolabı, otomat kutuları, kırmızı ışıklı kilitli kapı paneli, saat sütunu.
+    /// ahşap kaplı asansör + kubbe lamba + kat göstergesi, çıkış tabelası, yangın tüpü, otomat kutuları,
+    /// kırmızı ışıklı kilitli kapı paneli, saat sütunu.
     /// </summary>
     internal static class Act1Props
     {
-        public static Material CrtBeige => L.Flat("CrtBeige", new Color(0.78f, 0.74f, 0.63f));
         public static Material DoorMetal => L.Flat("DoorMetal", new Color(0.2f, 0.21f, 0.23f));
         public static Material Red => L.Glow("AlarmRed", new Color(1f, 0.12f, 0.08f), 2.4f);
-
-        public const float CrtFrontZ = -0.35f;
-        public const float CrtGlassY = 0.25f;
 
         private static Vector3 V(float x, float y, float z) => new Vector3(x, y, z);
 
@@ -42,7 +38,7 @@ namespace Jam.Editor.Office3D
         /// <summary>Asansör içi: ahşap kaplama, metal süpürgelik, kubbe lamba. Kubbe döner (titreme bunu söndürür).</summary>
         public static Renderer Elevator(Transform parent)
         {
-            Material wood = OfficeMaterials.Get("Wood");
+            Material wood = L.Ensure("ElevatorWood", new L.Spec(L.Wood, new Color(0.85f, 0.55f, 0.32f), 1.2f));
             Material metal = OfficeMaterials.Get("Metal");
             Box(parent, "Wood_Back", V(0f, 1.4f, -11.985f), V(1.9f, 2.1f, 0.02f), wood);
             Box(parent, "Wood_Left", V(-0.985f, 1.4f, -11f), V(0.02f, 2.1f, 1.9f), wood);
@@ -70,17 +66,6 @@ namespace Jam.Editor.Office3D
             Box(g, "Seg_G", V(center.x, center.y, z), V(w, t, 0.006f), seg);
         }
 
-        /// <summary>Koridor yan duvarına kapalı ofis kapısı: kasa + koyu ahşap kanat + kol. side = -1 sol, +1 sağ duvar.</summary>
-        public static void CorridorDoor(Transform parent, string name, float side, float z)
-        {
-            Transform g = B.Group(parent, name);
-            float x = side * 1.19f;
-            Box(g, "Frame", V(x, 1.08f, z), V(0.03f, 2.16f, 1.02f), OfficeMaterials.Get("Metal"));
-            Box(g, "Slab", V(x - side * 0.012f, 1.03f, z), V(0.02f, 2.04f, 0.9f), OfficeMaterials.Get("Wood"));
-            Box(g, "Handle", V(x - side * 0.035f, 1.0f, z + 0.33f), V(0.03f, 0.03f, 0.14f), OfficeMaterials.Get("Metal"));
-            Box(g, "Sign", V(x - side * 0.025f, 1.6f, z), V(0.01f, 0.12f, 0.3f), OfficeMaterials.Get("Paper"));
-        }
-
         public static void ExitSign(Transform parent, Vector3 center)
         {
             Transform g = B.Group(parent, "ExitSign");
@@ -104,20 +89,6 @@ namespace Jam.Editor.Office3D
             Box(g, "Placard", floor + V(side * 0.1f, 1.25f, 0f), V(0.01f, 0.22f, 0.16f), red);
         }
 
-        /// <summary>Tüplü (CRT) monitör: bej kasa, arka çıkıntı, ayak, mavimsi cam. Ön yüz yerel z = 0, -z'ye bakar.</summary>
-        public static void Crt(Transform parent)
-        {
-            Transform g = B.Group(parent, "CRT");
-            g.localPosition = new Vector3(0f, 0f, CrtFrontZ); // bölme paneline girmesin diye öne alınır
-            g.localRotation = Quaternion.identity;
-            Material beige = CrtBeige;
-            Local(g, "Stand", V(0f, 0.015f, 0.16f), V(0.3f, 0.03f, 0.26f), beige);
-            Local(g, "Neck", V(0f, 0.045f, 0.16f), V(0.12f, 0.04f, 0.12f), beige);
-            Local(g, "Case", V(0f, CrtGlassY - 0.01f, 0.15f), V(0.56f, 0.42f, 0.3f), beige);
-            Local(g, "Back", V(0f, CrtGlassY - 0.02f, 0.37f), V(0.38f, 0.3f, 0.16f), beige);
-            Local(g, "Glass", V(0f, CrtGlassY, -0.004f), V(0.44f, 0.32f, 0.01f), OfficeMaterials.Get("MonitorScreen"));
-        }
-
         // Tutucunun yerel uzayında kutu (dönük monitörler için).
         internal static void Local(Transform parent, string name, Vector3 local, Vector3 size, Material material)
         {
@@ -126,22 +97,6 @@ namespace Jam.Editor.Office3D
             go.transform.localPosition = local;
             go.AddComponent<MeshFilter>().sharedMesh = SubdividedBoxMesh.Get(size);
             go.AddComponent<MeshRenderer>().sharedMaterial = material;
-        }
-
-        public static void Stamp(Transform parent, Vector3 deskTop)
-        {
-            Transform g = B.Group(parent, "Stamp");
-            Box(g, "InkPad", deskTop + V(0.12f, 0.01f, 0f), V(0.12f, 0.02f, 0.08f), L.Flat("InkBlue", new Color(0.1f, 0.13f, 0.35f)));
-            Prim(g, PrimitiveType.Cylinder, "Base", deskTop + V(0f, 0.02f, 0f), V(0.06f, 0.02f, 0.06f), OfficeMaterials.Get("Wood"));
-            Prim(g, PrimitiveType.Cylinder, "Grip", deskTop + V(0f, 0.07f, 0f), V(0.025f, 0.035f, 0.025f), OfficeMaterials.Get("Wood"));
-            Prim(g, PrimitiveType.Sphere, "Knob", deskTop + V(0f, 0.115f, 0f), V(0.04f, 0.035f, 0.04f), L.Flat("StampRed", new Color(0.55f, 0.08f, 0.06f)));
-        }
-
-        public static void Pedestal(Transform parent, string name, Vector3 floor)
-        {
-            Transform g = B.Group(parent, name);
-            Box(g, "Body", floor + V(0f, 0.3f, 0f), V(0.4f, 0.6f, 0.5f), CrtBeige);
-            for (int i = 0; i < 3; i++) Box(g, $"Pull{i}", floor + V(0f, 0.14f + i * 0.19f, -0.255f), V(0.12f, 0.015f, 0.01f), OfficeMaterials.Get("Metal"));
         }
 
         /// <summary>Otomat camının arkasında 4 raf × 5 renkli kutu; cam yüzü +x'e bakar.</summary>

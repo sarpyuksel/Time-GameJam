@@ -26,7 +26,7 @@ namespace Jam.Editor.Office3D
         private static readonly float[] LampZ = { -8.5f, -6f, -3.5f };
         private const float LampY = 2.7f;
         private const float LampRange = 2.8f;
-        private const float LampIntensity = 1.5f;
+        private const float LampIntensity = 1.2f;
         private const float CorridorFog = 0.09f;
         private static readonly Color DarkAmbient = new Color(0.05f, 0.06f, 0.08f);
 

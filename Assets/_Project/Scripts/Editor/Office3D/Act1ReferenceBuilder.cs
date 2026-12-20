@@ -10,8 +10,8 @@ namespace Jam.Editor.Office3D
 {
     /// <summary>
     /// Jam > Setup > 23: Perde 1 referans görsellerine yaklaştırır. ENV_Office'e (Act1Ref grubu) ahşap asansör, kat göstergesi,
-    /// koridor kapıları, çıkış tabelası, yangın tüpü, saatli sütun (01:29 saati sütuna taşınır), mühür, otomat kutuları,
-    /// kutuda kasetler, kırmızı lambalı kapı paneli; yeni masalara tüplü monitör ve çekmece. Sahneye otomat/kapı ışıkları ve
+    /// çıkış tabelası, yangın tüpü, saatli sütun (01:29 saati sütuna taşınır), otomat kutuları, kutuda kasetler,
+    /// kırmızı lambalı kapı paneli (kapı, monitör, mühür vb. paket modelleri 24'te). Sahneye otomat/kapı ışıkları ve
     /// kutu taşıyan yarı saydam hayalet. 18 ve 19'dan sonra çalıştır; tekrar çalıştırmak güvenli.
     /// </summary>
     internal static class Act1ReferenceBuilder
@@ -70,22 +70,16 @@ namespace Jam.Editor.Office3D
                 Act1Props.Elevator(OfficeDressingBuilder.Group(g, "Elevator"));
                 Act1Props.FloorIndicator(g, "FloorInside", new Vector3(0f, 2.33f, -10.06f), -1f);
                 Act1Props.FloorIndicator(g, "FloorOutside", new Vector3(0f, 2.33f, -9.94f), 1f);
-                Act1Props.CorridorDoor(g, "CorrDoor_L1", -1f, -7.9f);
-                Act1Props.CorridorDoor(g, "CorrDoor_L2", -1f, -4.6f);
-                Act1Props.CorridorDoor(g, "CorrDoor_R1", 1f, -6.6f);
-                Act1Props.CorridorDoor(g, "CorrDoor_R2", 1f, -3.7f);
                 Act1Props.ExitSign(g, new Vector3(0f, 2.6f, -2.4f));
                 Act1Props.Extinguisher(g, new Vector3(-1.1f, 0f, -5.7f), -1f);
                 Act1Props.Pillar(g, PillarCenter, PillarSize);
                 MoveClockToPillar(root.transform);
-                Act1Props.Stamp(g, new Vector3(-0.15f, 0.75f, 2.2f));
                 Act1Props.AlarmPanel(g, new Vector3(7.98f, 1.3f, 2.2f));
 
                 Transform glow = Descendant(root.transform.Find("Props/Vending"), "Glow");
                 if (glow != null) vendingGlow = glow.position;
                 Act1Props.VendingCans(g, vendingGlow);
                 CassettesInBox(g, root.transform.Find("Props/Box2"));
-                CrtDesks(root.transform.Find("Expansion/Props"));
 
                 PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
                 return true;
@@ -126,29 +120,6 @@ namespace Jam.Editor.Office3D
             }
         }
 
-        // Yeni masalara bej tüplü monitör + çekmece dolabı; Kenney düz ekranı gizlenir (tutucu yerinde kalır).
-        private static void CrtDesks(Transform props)
-        {
-            if (props == null) return;
-            foreach (Transform t in props.Cast<Transform>().ToArray())
-            {
-                if (t.name.StartsWith("Monitor"))
-                {
-                    Transform visual = t.Find(OfficeDressingBuilder.VisualName);
-                    if (visual != null) visual.gameObject.SetActive(false);
-                    Transform oldCrt = t.Find("CRT");
-                    if (oldCrt != null) Object.DestroyImmediate(oldCrt.gameObject);
-                    Act1Props.Crt(t);
-                }
-                else if (t.name.StartsWith("Desk"))
-                {
-                    Transform oldPed = t.Find("Pedestal");
-                    if (oldPed != null) Object.DestroyImmediate(oldPed.gameObject);
-                    Act1Props.Pedestal(t, "Pedestal", t.position + t.rotation * new Vector3(0.5f, 0f, 0.05f));
-                }
-            }
-        }
-
         private static void DressGhost(Transform sceneRoot)
         {
             Transform visual = sceneRoot.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "GhostVisual");
@@ -171,8 +142,7 @@ namespace Jam.Editor.Office3D
 
             Material cardboard = L.Flat("Cardboard", new Color(0.8f, 0.58f, 0.34f));
             Act1Props.Local(figure, "CarriedBox", new Vector3(0f, 1.0f, 0.3f), new Vector3(0.46f, 0.3f, 0.34f), cardboard);
-            for (int i = 0; i < 3; i++)
-                Act1Props.Local(figure, $"BoxCassette{i}", new Vector3(-0.12f + i * 0.12f, 1.18f, 0.3f + (i - 1) * 0.04f), new Vector3(0.1f, 0.07f, 0.02f), OfficeMaterials.Get("Housing"));
+            // Kutu boş: hayalet kasetleri getirmez, kasetler odada saklıdır (Jam > Setup > 25).
         }
 
         private static Transform Descendant(Transform root, string name) =>
